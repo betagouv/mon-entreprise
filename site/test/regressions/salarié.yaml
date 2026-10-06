@@ -225,6 +225,7 @@ avantages:
     salarié . rémunération . avantages en nature: oui
     salarié . rémunération . avantages en nature . autres: oui
     salarié . rémunération . avantages en nature . autres . montant: 100€/mois
+    salarié . rémunération . avantages en nature . ntic: oui
     salarié . rémunération . avantages en nature . ntic . coût appareils: 400€
     salarié . rémunération . avantages en nature . ntic . abonnements: 20€/mois
   - salarié . contrat . salaire brut: 2000 €/mois
