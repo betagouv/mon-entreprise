@@ -2,6 +2,9 @@
 
 ## next
 
+### Nouveautés
+- Taux collectifs AT/MP 2026 par code risque : la règle `établissement . taux ATMP . code risque` permet de choisir le domaine d'activité, dont `établissement . taux ATMP . taux collectif` déduit le taux (le taux moyen reste la valeur par défaut, et `taux collectif` peut toujours être saisi directement)
+
 ## 12.0.0
 
 ### Breaking changes
