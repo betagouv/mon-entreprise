@@ -304,6 +304,12 @@ design-system:
     open-selector: Open date selector
     prev-month: Previous month
     year: Year
+  search-choice-group:
+    aria-label:
+      option: "{{label}}, select"
+      option-avec-détail: "{{label}} ({{detail}}), select"
+    no-result: No results
+    placeholder: Search
 error:
   back: Back to home page
   body0: <0>If you would like to help us correct this problem, please describe the
