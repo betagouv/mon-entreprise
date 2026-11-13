@@ -3,6 +3,7 @@
 ## next
 
 ### Breaking changes
+- Réorganise le calcul de l'impôt sur le revenu
 - Renomme `plafond sécurité sociale . métropole` en `plafond sécurité sociale . cas général`
 - Renomme `durée légale du travail . mensuelle` en `durée légale du travail`
 - Supprime les règles vides `assimilé salarié . cotisations . prévoyances . conventionnelle`
@@ -20,6 +21,10 @@
 - Revalorisation du Smic au 1er décembre 2026
 - Mise à jour de la date (01/12/2026)
 - Mise à jour de la valeur du point de retraite complémentaire Agirc-Arrco
+
+
+### Corrections
+- Corrige le calcul de la CEHR
 
 
 ## 0.1.0
