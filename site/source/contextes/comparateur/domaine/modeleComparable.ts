@@ -92,3 +92,11 @@ export type ÉlémentComparé<K extends CatégorieComparée> = Exclude<
 	keyof ReturnType<ModèleComparable['get'][K]>,
 	'documentation'
 >
+
+type RésultatModèle = ModèleComparable['get']
+
+export type RésultatAvecModèle = RésultatModèle & {
+	nomModèle: NomModèle
+}
+
+export type Comparaison = Array<RésultatAvecModèle>

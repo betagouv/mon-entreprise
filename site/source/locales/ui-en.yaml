@@ -1630,11 +1630,11 @@ pages:
             label: (partial disability)
           invalidité-ATMP:
             body: If your disability is caused by a <2>work-related accident</2>, you may be
-              eligible for a <4>disability pension</4>.
+              eligible for a <5>disability pension</5>.
           pension-réversion:
-            body: In addition to the death benefit, a <2>survivor's pension</2> may be
-              paid to your spouse. It corresponds to the <5>pension benefits you
-              will have accrued</5> during your working life.
+            body: In addition to the death benefit, a <1>survivor's pension</1> may be
+              paid to your spouse. It corresponds to the <5>retirement benefits
+              you have accrued</5> during your working life.
             label: maximum
           rente-décès:
             body: If a death occurs as a result of a <2>work-related accident</2>, your

@@ -9,11 +9,10 @@ import React, {
 } from 'react'
 
 import { PARAMÈTRE_SITUATION, PARAMÈTRE_UNITÉ } from '@/domaine/parametresUrl'
-import { NomModèle } from '@/domaine/PublicodesSimulationConfig'
 import { isPériodeDeCalcul, PériodeDeCalcul } from '@/domaine/Unites'
 import { useNavigation } from '@/lib/navigation'
 
-import { ModèleComparable } from '../domaine/modeleComparable'
+import { Comparaison, ModèleComparable } from '../domaine/modeleComparable'
 import {
 	initialSituationComparée,
 	simulationEstCommencée,
@@ -24,11 +23,6 @@ import {
 	encodeSituation,
 } from '../domaine/situationQueryString'
 
-type Comparaison = Array<
-	ModèleComparable['get'] & {
-		nomModèle: NomModèle
-	}
->
 type SituationContextType = {
 	modèles: ModèleComparable[]
 	situation: SituationComparée

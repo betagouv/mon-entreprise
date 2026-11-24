@@ -22,4 +22,5 @@ export {
 	type MontantDocumenté,
 	type MontantRécurrentDocumenté,
 	type QuantitéDocumentée,
+	type RésultatAvecModèle,
 } from './domaine/modeleComparable'
