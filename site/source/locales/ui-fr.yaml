@@ -1700,9 +1700,9 @@ pages:
             label: (invalidité partielle)
           invalidité-ATMP:
             body: Pour une invalidité causée par un <2>accident professionnel</2>, vous
-              pouvez bénéficier d’une <4>rente d’incapacité</4>.
+              pouvez bénéficier d’une <5>rente d’incapacité</5>.
           pension-réversion:
-            body: En plus du capital décès, une <2>pension de réversion</2> peut être versée
+            body: En plus du capital décès, une <1>pension de réversion</1> peut être versée
               à votre conjoint/conjointe. Elle correspond aux <5>droits à la
               retraite que vous aurez acquis</5> durant sa vie professionnelle.
             label: maximum
