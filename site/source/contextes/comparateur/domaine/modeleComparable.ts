@@ -84,15 +84,6 @@ export interface ModèleComparable {
 	}
 }
 
-export type CatégorieComparée = keyof Omit<
-	ModèleComparable['get'],
-	'statut' | 'warning'
->
-export type ÉlémentComparé<K extends CatégorieComparée> = Exclude<
-	keyof ReturnType<ModèleComparable['get'][K]>,
-	'documentation'
->
-
 type RésultatModèle = ModèleComparable['get']
 
 export type RésultatAvecModèle = RésultatModèle & {
