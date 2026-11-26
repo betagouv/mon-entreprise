@@ -4,6 +4,7 @@
   icônes: 📍
   question: Dans quelle commune votre entreprise est-elle domiciliée ?
   API: commune
+  applicable si: entreprise . salariés . effectif > 10
   variations:
     - si:
         est défini: nom
