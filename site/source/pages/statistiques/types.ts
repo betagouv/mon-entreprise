@@ -53,7 +53,6 @@ interface Site {
 
 export enum PageChapter2 {
 	ChoixDuStatut = 'choix_du_statut',
-	CodeAPE = 'recherche_code_ape',
 }
 
 export type Satisfaction = Array<{
