@@ -167,10 +167,6 @@ export default function SimulateursEtAssistants() {
 						role="listitem"
 					/>
 					<SimulateurCard
-						{...simulators['recherche-code-ape']}
-						role="listitem"
-					/>
-					<SimulateurCard
 						{...simulators['cessation-activité']}
 						role="listitem"
 					/>

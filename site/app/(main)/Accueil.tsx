@@ -217,11 +217,6 @@ export function Accueil() {
 
 						<SimulateurCard
 							role="listitem"
-							{...simulators['recherche-code-ape']}
-						/>
-
-						<SimulateurCard
-							role="listitem"
 							{...simulators['cessation-activité']}
 						/>
 
