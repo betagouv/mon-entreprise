@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import { styled } from 'styled-components'
 
-import { TrackPage } from '@/components/PianoAnalytics'
 import { FromTop } from '@/components/ui/animate'
 import { usePersistingState } from '@/components/utils/persistState'
 import {
@@ -77,18 +76,14 @@ interface ListResult {
 }
 
 interface SearchCodeApeProps {
-	disabled?: boolean
 	hideGuichetUnique?: boolean
 	onCodeAPESelected?: (codeAPE: string) => void
-	trackSearch?: boolean
 	underSelection?: React.ReactNode
 }
 
 export default function SearchCodeAPE({
-	disabled,
 	hideGuichetUnique = false,
 	onCodeAPESelected,
-	trackSearch = false,
 	underSelection,
 }: SearchCodeApeProps) {
 	const { t } = useTranslation()
@@ -261,11 +256,9 @@ export default function SearchCodeAPE({
 			)}
 			{list.length > 0 && (
 				<FromTop>
-					{trackSearch && <TrackPage name="recherche" />}
 					<StyledRadioCardGroup
 						value={selected}
 						onChange={setSelected}
-						isDisabled={disabled}
 						aria-label={t(
 							'pages.assistants.recherche-code-ape.radio-card-group.aria-label',
 							'Liste des activités'
@@ -276,7 +269,6 @@ export default function SearchCodeAPE({
 								<>
 									<Result
 										item={item}
-										disabled={disabled}
 										hideGuichetUnique={hideGuichetUnique}
 										debug={debug}
 									/>
