@@ -30,18 +30,16 @@ interface ResultProps {
 		contenuAnnexe: string[]
 		contenuExclu: string[]
 	}
-	disabled?: boolean
 	hideGuichetUnique: boolean
 }
 
-export const Result = ({ item, disabled, hideGuichetUnique }: ResultProps) => {
+export const Result = ({ item, hideGuichetUnique }: ResultProps) => {
 	const { title, codeApe, contenuCentral, contenuAnnexe, contenuExclu } = item
 	const [open, setOpen] = useState(false)
 	const { t } = useTranslation()
 
 	return (
 		<StyledRadioCardSkeleton
-			isDisabled={disabled}
 			value={item.codeApe}
 			key={item.codeApe}
 			visibleRadioAs="div"
