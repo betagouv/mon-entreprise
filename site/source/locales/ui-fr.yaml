@@ -903,14 +903,6 @@ pages:
     recherche-code-ape:
       alternative: Vous pouvez essayer "{{proposal}}" au lieu de "{{match}}"
       cant-find-my-activity: Je ne trouve pas mon activité
-      description: <0>Cet assistant vous permet de trouver rapidement le code APE
-        (activité principale exercée) qui correspond à votre activité. Ce code
-        est attribué par l'INSEE à chaque entreprise en France afin de les
-        catégoriser.</0><1><0>En cas d'activités multiples, l'activité
-        principale sera celle dont le chiffre d'affaires ou les effectifs sont
-        les plus élevés.</0></1><2><0>Retrouvez plus d'informations sur le code
-        APE sur <2>entreprendre.service-public.fr</2> et
-        <6>economie.gouv.fr</6>.</0></2>
       feedback:
         description: Décrivez-nous votre activité ainsi que les termes de recherche que
           vous avez utilisés qui n'ont pas donné de bons résultats.<1></1>Nous
@@ -919,24 +911,14 @@ pages:
           APE de votre entreprise.
         placeholder: Bonjour, je suis boulanger et je n’ai pas trouvé en cherchant
           "pain" ou "viennoiserie".
+      indisponible: <0>Cet assistant n'est plus disponible.</0><1>Retrouvez plus
+        d'informations sur le code APE sur <2>entreprendre.service-public.fr</2>
+        et <6>economie.gouv.fr</6>.</1>
       meta:
         description: Assistant pour trouver le code APE qui correspond à votre activité.
         title: Recherche de code APE
       radio-card-group:
         aria-label: Liste des activités
-      seo explanation: "<0>Comment fonctionne la recherche de code APE ?</0><1>Pour
-        retrouver le code APE de votre entreprise, saisissez un ou deux
-        mots-clés qui décrivent l'activité exercée. Par exemple : « restauration
-        » ou « coach sportif » La recherche utilise les bases de l'Insee et du
-        Guichet Unique pour trouver les activités qui correspondent. Par
-        ailleurs, les résultats les plus populaires (avec le plus d'entreprise
-        crées) sont affichés en premier.</1><2>Si vous ne retrouvez pas le code
-        APE correspondant à votre activité, vous pouvez nous le signaler avec le
-        bouton « Je ne trouve pas mon activité ». Cela nous permettra
-        d'améliorer la recherche en ajoutant des mots clés au fur et à mesure de
-        vos retours.</2><3>Source</3><4>Les données utilisées pour ce moteur de
-        recherche sont extraites du PDF des nomenclatures d'activités françaises
-        de l'INSEE, qui est disponible sur <2>cette page</2>.</4>"
       shortname: Recherche de code APE
       title: "Quel code APE pour mon activité ? "
     économie-collaborative:

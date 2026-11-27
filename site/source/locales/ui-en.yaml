@@ -868,14 +868,6 @@ pages:
     recherche-code-ape:
       alternative: You can try "{{proposal}}" instead of "{{match}}".
       cant-find-my-activity: I can't find my activity
-      description: <0>This wizard enables you to quickly find the APE (activité
-        principale exercée) code that corresponds to your activity. This code is
-        assigned by INSEE to each company in France, in order to categorize
-        them.</0><1><0>In the case of multiple activities, the main activity
-        will be the one with the highest sales or the highest number of
-        employees.</0></1><2><0>Find out more about the APE code on
-        <2>entreprendre.service-public.fr</2> and
-        <6>economie.gouv.</6>fr.</0></2>
       feedback:
         description: Tell us about your business and any search terms you've used that
           didn't give good results.<1></1>We'll use this information to improve
@@ -883,22 +875,14 @@ pages:
         info: We are unable to answer questions about your company's APE code.
         placeholder: Hello, I'm a baker and I couldn't find "bread" or "viennoiserie"
           when I searched.
+      indisponible: <0>This wizard is no longer available.</0><1>Find out more about
+        the APE code on <2>entreprendre.service-public.fr</2> and
+        <6>economie.gouv.fr</6>.</1>
       meta:
         description: Wizard to find the APE code corresponding to your activity.
         title: APE code search
       radio-card-group:
         aria-label: List of activities
-      seo explanation: "<0>How does the APE code search work?</0><1>To find your
-        company's APE code, enter one or two keywords that describe the business
-        activity. For example: \"catering\" or \"sports coach\". The search uses
-        the Insee and Guichet Unique databases to find matching activities. In
-        addition, the most popular results (with the most companies created) are
-        displayed first.</1><2>If you can't find the APE code corresponding to
-        your activity, please let us know using the \"I can't find my activity\"
-        button. This will enable us to improve the search by adding keywords as
-        we receive your feedback.</2><3>Source</3><4>The data used for this
-        search engine is taken from INSEE's PDF of French activity
-        nomenclatures, available on <2>this page</2>.</4>"
       shortname: APE code search
       title: "Which APE code for my business? "
     économie-collaborative:
