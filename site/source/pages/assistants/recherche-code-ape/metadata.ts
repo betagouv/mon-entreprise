@@ -7,7 +7,8 @@ export function rechercheCodeApeMetadata({ t, sitePaths }: PageMetadataParams) {
 		path: sitePaths.assistants['recherche-code-ape'],
 		iframePath: 'recherche-code-ape',
 		icône: '🔍',
-		beta: true,
+		private: true,
+		hidden: true,
 		tracking: {
 			chapter1: 'assistants',
 			chapter2: 'recherche_code_ape',
