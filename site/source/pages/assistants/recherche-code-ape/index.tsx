@@ -1,13 +1,11 @@
 import { Trans, useTranslation } from 'react-i18next'
 
 import { ACCUEIL, TrackPage } from '@/components/PianoAnalytics'
-import { Body, Link, Message, SmallBody, Spacing } from '@/design-system'
+import { Body, Link, Message } from '@/design-system'
 import { usePageMetadata } from '@/hooks/usePageMetadata'
 import { SimulateurPageLayout } from '@/simulateurs'
 
-import { SeoExplanations } from './components/SeoExplanations'
 import { rechercheCodeApeMetadata } from './metadata'
-import SearchCodeAPE from './SearchCodeAPE'
 
 export default function SearchCodeApePage() {
 	const metadata = usePageMetadata(rechercheCodeApeMetadata)
@@ -17,28 +15,11 @@ export default function SearchCodeApePage() {
 		<>
 			<TrackPage name={ACCUEIL} />
 
-			<SimulateurPageLayout
-				metadata={metadata}
-				seoExplanations={<SeoExplanations />}
-				showDate={false}
-			>
-				<Trans i18nKey="pages.assistants.recherche-code-ape.description">
-					<Body>
-						Cet assistant vous permet de trouver rapidement le code APE
-						(activité principale exercée) qui correspond à votre activité. Ce
-						code est attribué par l'INSEE à chaque entreprise en France afin de
-						les catégoriser.
-					</Body>
-
-					<Message border={false} type="info" icon mini>
-						<SmallBody>
-							En cas d'activités multiples, l'activité principale sera celle
-							dont le chiffre d'affaires ou les effectifs sont les plus élevés.
-						</SmallBody>
-					</Message>
-
-					<Message border={false} icon mini>
-						<SmallBody>
+			<SimulateurPageLayout metadata={metadata} showDate={false}>
+				<Message type="info" icon>
+					<Trans i18nKey="pages.assistants.recherche-code-ape.indisponible">
+						<Body>Cet assistant n'est plus disponible.</Body>
+						<Body>
 							Retrouvez plus d'informations sur le code APE sur{' '}
 							<Link
 								aria-label={t(
@@ -60,11 +41,9 @@ export default function SearchCodeApePage() {
 								economie.gouv.fr
 							</Link>
 							.
-						</SmallBody>
-					</Message>
-				</Trans>
-				<Spacing md />
-				<SearchCodeAPE disabled trackSearch />
+						</Body>
+					</Trans>
+				</Message>
 			</SimulateurPageLayout>
 		</>
 	)
