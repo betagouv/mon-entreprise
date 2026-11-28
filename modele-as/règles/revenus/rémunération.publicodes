@@ -35,13 +35,15 @@ assimilé salarié . rémunération . brute:
 assimilé salarié . rémunération . salaire brut:
   unité: €/mois
   inversion numérique:
-    - rémunération . totale
-    - rémunération . brute
-    - rémunération . nette
-    - rémunération . nette . avec dividendes
-    - rémunération . nette . à payer avant impôt
-    - rémunération . nette . après impôt
-    - rémunération . nette . après impôt . avec dividendes
+    avec:
+      - rémunération . totale
+      - rémunération . brute
+      - rémunération . nette
+      - rémunération . nette . avec dividendes
+      - rémunération . nette . à payer avant impôt
+      - rémunération . nette . après impôt
+      - rémunération . nette . après impôt . avec dividendes
+    min: 0
 
 assimilé salarié . rémunération . nette:
   titre: Rémunération nette
