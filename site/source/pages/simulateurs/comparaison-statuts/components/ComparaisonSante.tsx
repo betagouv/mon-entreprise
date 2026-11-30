@@ -2,7 +2,14 @@ import { Trans, useTranslation } from 'react-i18next'
 import { styled } from 'styled-components'
 
 import { useComparateur } from '@/contextes/comparateur'
-import { Body, CircledPlusIcon, H4, Strong } from '@/design-system'
+import {
+	Body,
+	BodyWithoutBottomMargin,
+	BodyWithoutMargins,
+	CircledPlusIcon,
+	H4,
+	Strong,
+} from '@/design-system'
 import { toEurosParJour } from '@/domaine/MontantRecurrent'
 import { quantitéToString } from '@/domaine/Quantite'
 
@@ -44,12 +51,12 @@ export const ComparaisonSanté = () => {
 				footer: maladie.indemnitésArrêtMaladie.valeur && (
 					<StyledDiv>
 						<CircledPlusIcon />
-						<BodyNoMargin>
+						<BodyWithoutMargins>
 							<Trans i18nKey="pages.simulateurs.comparaison-statuts.items.santé.arrêt.footer">
 								Pour y prétendre, vous devez avoir cotisé au moins{' '}
 								<Strong>{{ délaiAttente }}</Strong>
 							</Trans>
-						</BodyNoMargin>
+						</BodyWithoutMargins>
 					</StyledDiv>
 				),
 			}
@@ -67,15 +74,15 @@ export const ComparaisonSanté = () => {
 	return (
 		<>
 			<Trans i18nKey="pages.simulateurs.comparaison-statuts.items.santé.body">
-				<BodyNoBottomMargin>
+				<BodyWithoutBottomMargin>
 					Tous les statuts vous ouvrent le droit au{' '}
 					<Strong>remboursement des soins.</Strong>
-				</BodyNoBottomMargin>
-				<BodyNoMargin>
+				</BodyWithoutBottomMargin>
+				<BodyWithoutMargins>
 					Pour tous les statuts, il est conseillé de souscrire à une{' '}
 					<Strong>prévoyance complémentaire (mutuelle)</Strong> pour améliorer
 					le remboursement des frais de santé.
-				</BodyNoMargin>
+				</BodyWithoutMargins>
 			</Trans>
 
 			<H4>
@@ -134,11 +141,4 @@ const StyledDiv = styled.div`
 	svg {
 		width: 2.5rem;
 	}
-`
-
-const BodyNoBottomMargin = styled(Body)`
-	margin-bottom: 0;
-`
-const BodyNoMargin = styled(Body)`
-	margin: 0;
 `

@@ -1,8 +1,13 @@
 import { Trans, useTranslation } from 'react-i18next'
-import { styled } from 'styled-components'
 
 import { useComparateur } from '@/contextes/comparateur'
-import { Body, H4, Strong } from '@/design-system'
+import {
+	Body,
+	BodyWithoutBottomMargin,
+	BodyWithoutTopMargin,
+	H4,
+	Strong,
+} from '@/design-system'
 import { toEurosParJour } from '@/domaine/MontantRecurrent'
 
 import { ComparaisonÉlément } from './ComparaisonElement'
@@ -39,15 +44,15 @@ export const ComparaisonParentalité = () => {
 	return (
 		<>
 			<Trans i18nKey="pages.simulateurs.comparaison-statuts.items.parentalité.body">
-				<BodyNoBottomMargin>
+				<BodyWithoutBottomMargin>
 					Tous les statuts vous ouvrent le droit aux{' '}
 					<Strong>indemnités journalières</Strong> de congé maternité,
 					paternité, adoption.
-				</BodyNoBottomMargin>
-				<BodyNoTopMargin>
+				</BodyWithoutBottomMargin>
+				<BodyWithoutTopMargin>
 					Pour y prétendre, vous devez avoir cotisé{' '}
 					<Strong>au moins 6 mois</Strong>.
-				</BodyNoTopMargin>
+				</BodyWithoutTopMargin>
 			</Trans>
 
 			<ComparaisonÉlément
@@ -107,10 +112,3 @@ export const ComparaisonParentalité = () => {
 		</>
 	)
 }
-
-const BodyNoBottomMargin = styled(Body)`
-	margin-bottom: 0;
-`
-const BodyNoTopMargin = styled(Body)`
-	margin-top: 0;
-`

@@ -7,6 +7,9 @@ import Value from '@/components/EngineValue/Value'
 import {
 	Accordion,
 	Body,
+	BodyWithoutBottomMargin,
+	BodyWithoutMargins,
+	BodyWithoutTopMargin,
 	CircledPlusIcon,
 	Container,
 	Emoji,
@@ -341,7 +344,7 @@ export const Comparaison = ({
 							'point(s) acquis par an'
 						)}
 						footer={(engine) => (
-							<BodyNoMargin>
+							<BodyWithoutMargins>
 								<Trans i18nKey="pages.assistants.choix-statut.items.retraite.complémentaire.valeur-du-point">
 									Valeur du point&nbsp;:{' '}
 									<Strong>
@@ -353,7 +356,7 @@ export const Comparaison = ({
 										/>
 									</Strong>
 								</Trans>
-							</BodyNoMargin>
+							</BodyWithoutMargins>
 						)}
 					/>
 
@@ -396,15 +399,15 @@ export const Comparaison = ({
 					)}
 				>
 					<Trans i18nKey="pages.assistants.choix-statut.items.santé.body">
-						<BodyNoBottomMargin>
+						<BodyWithoutBottomMargin>
 							Tous les statuts vous ouvrent le droit au{' '}
 							<Strong>remboursement des soins.</Strong>
-						</BodyNoBottomMargin>
-						<BodyNoMargin>
+						</BodyWithoutBottomMargin>
+						<BodyWithoutMargins>
 							Pour tous les statuts, il est conseillé de souscrire à une{' '}
 							<Strong>prévoyance complémentaire (mutuelle)</Strong> pour
 							améliorer le remboursement des frais de santé.
-						</BodyNoMargin>
+						</BodyWithoutMargins>
 					</Trans>
 
 					<H4>
@@ -454,7 +457,7 @@ export const Comparaison = ({
 							>
 								<StyledDiv>
 									<CircledPlusIcon />
-									<BodyNoMargin>
+									<BodyWithoutMargins>
 										<Trans i18nKey="pages.assistants.choix-statut.items.santé.arrêt.footer">
 											Pour y prétendre, vous devez avoir cotisé au moins{' '}
 											<Strong>
@@ -464,7 +467,7 @@ export const Comparaison = ({
 												/>
 											</Strong>
 										</Trans>
-									</BodyNoMargin>
+									</BodyWithoutMargins>
 								</StyledDiv>
 							</Condition>
 						)}
@@ -516,15 +519,15 @@ export const Comparaison = ({
 					)}
 				>
 					<Trans i18nKey="pages.assistants.choix-statut.items.parentalité.body">
-						<BodyNoBottomMargin>
+						<BodyWithoutBottomMargin>
 							Tous les statuts vous ouvrent le droit aux{' '}
 							<Strong>indemnités journalières</Strong> de congé maternité,
 							paternité, adoption.
-						</BodyNoBottomMargin>
-						<BodyNoTopMargin>
+						</BodyWithoutBottomMargin>
+						<BodyWithoutTopMargin>
 							Pour y prétendre, vous devez avoir cotisé{' '}
 							<Strong>au moins 6 mois</Strong>.
-						</BodyNoTopMargin>
+						</BodyWithoutTopMargin>
 					</Trans>
 
 					<DetailsRowCards
@@ -624,22 +627,22 @@ export const Comparaison = ({
 						<BoutonDeDocumentation dottedName="protection sociale . invalidité et décès" />
 					</H4>
 					<Trans i18nKey="pages.assistants.choix-statut.items.prévoyance.invalidité.body.1">
-						<BodyNoMargin>
+						<BodyWithoutMargins>
 							Vous pouvez bénéficier d’une pension invalidité{' '}
 							<Strong>
 								en cas de maladie ou d’accident conduisant à une incapacité à
 								poursuivre votre activité professionnelle
 							</Strong>
 							.
-						</BodyNoMargin>
-						<BodyNoTopMargin>
+						</BodyWithoutMargins>
+						<BodyWithoutTopMargin>
 							Pour y prétendre, vous devez respecter{' '}
 							<BlackColoredLink href="https://www.service-public.fr/particuliers/vosdroits/F672">
 								certaines règles
 								<StyledExternalLinkIcon />
 							</BlackColoredLink>
 							.
-						</BodyNoTopMargin>
+						</BodyWithoutTopMargin>
 					</Trans>
 					<DetailsRowCards
 						dottedName="protection sociale . invalidité et décès . pension invalidité . invalidité partielle"
@@ -854,16 +857,6 @@ const StyledDiv = styled.div`
 	svg {
 		width: 2.5rem;
 	}
-`
-
-const BodyNoBottomMargin = styled(Body)`
-	margin-bottom: 0;
-`
-const BodyNoTopMargin = styled(Body)`
-	margin-top: 0;
-`
-const BodyNoMargin = styled(Body)`
-	margin: 0;
 `
 
 const StyledExternalLinkIcon = styled(ExternalLinkIcon)`
