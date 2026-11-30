@@ -1614,7 +1614,7 @@ impôt . revenu . net imposable:
 
     - either by directly applying a given tax rate to it;
 
-    - or by using the standard tax schedule based on the composition of the tax
+    - or by using the standard tax scale based on the composition of the tax
     household.
 
 
@@ -5849,7 +5849,7 @@ paramètres . impôt . revenu d'activité:
     [automatic] This is the taxable amount of wages and similar income to be
     used in calculating
 
-    income tax using the standard tax schedule, to which a
+    income tax using the standard tax scale, to which a
 
     flat-rate deduction of 10% for business expenses is applied.
 

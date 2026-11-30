@@ -10680,6 +10680,35 @@ salarié . convention collective . BTP . catégorie . ouvrier . prévoyance comp
   titre.en: '[automatic] supplementary pension'
   titre.fr: prévoyance complémentaire
 salarié . convention collective . BTP . congés intempéries:
+  note.en: >
+    [automatic] The Centre-Ouest fund has merged with the Centre fund, which
+    also covers the
+
+    Limousin and Dordogne regions: “Centre-Ouest” now applies the Centre rate.
+
+
+    Prior to the first increase in 2026, each credit union applied the most
+    recent rate it
+
+    had posted, as recorded in its page archives. Since the credit unions do not
+    publish the dates
+
+    of their previous changes, these rates are not dated more precisely.
+  note.fr: >
+    La caisse Centre-Ouest a fusionné avec la caisse du Centre, qui couvre aussi
+    le
+
+    Limousin et la Dordogne : « centre ouest » applique désormais le taux du
+    Centre.
+
+
+    Avant la première hausse de 2026, chaque caisse applique le dernier taux
+    qu'elle
+
+    affichait, relevé sur les archives de ses pages. Les caisses ne publiant pas
+    les dates
+
+    de leurs changements antérieurs, ces taux ne sont pas datés plus finement.
   titre.en: '[automatic] bad weather leave'
   titre.fr: congés intempéries
 salarié . convention collective . BTP . congés intempéries . caisse de rattachement:
@@ -12001,8 +12030,8 @@ salarié . cotisations . exonérations . lodeom . régularisation:
     - and you calculate the gross minimum wage (SMIC) for that same period.
 
 
-    The regularization corresponds to the difference between the amount calculated
-    in this way and the cumulative
+    The regularization corresponds to the difference between the amount
+    calculated in this way and the cumulative
 
     amount of reductions applied in the previous months or quarters of the year.
 

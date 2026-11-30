@@ -69,8 +69,8 @@ assimilé salarié . cotisations:
   description.fr: Total des cotisations et contributions à la sécurité sociale
     versées pour ce salarié. Il comprends une part employeur et une part
     employé.
-  titre.en: '[automatic] contributions'
-  titre.fr: cotisations
+  titre.en: '[automatic] Dues and Contributions'
+  titre.fr: Cotisations et contributions
 assimilé salarié . cotisations . ATMP:
   avec:
     seuil taux mixte ou individuel:
@@ -402,22 +402,6 @@ assimilé salarié . cotisations . assiette forfaitaire:
 assimilé salarié . cotisations . autres employeur:
   titre.en: '[automatic] Other employer charges'
   titre.fr: Autres charges dues par l'employeur
-assimilé salarié . cotisations . avec dividendes:
-  description.en: >
-    [automatic] This is the total amount due for mandatory contributions and
-    dues,
-
-    including social security withholdings on
-
-    dividends.
-  description.fr: |
-    C’est le montant total dû au titre des cotisations et contributions
-    obligatoires, y compris le montant des prélèvements sociaux sur les
-    dividendes.
-  résumé.en: '[automatic] Includes social security contributions on dividends'
-  résumé.fr: Inclut les prélèvements sociaux sur les dividendes
-  titre.en: '[automatic] Dues and Contributions'
-  titre.fr: Cotisations et contributions
 assimilé salarié . cotisations . catégories:
   avec:
     CSG-CRDS:
@@ -847,6 +831,10 @@ assimilé salarié . dividendes:
 
     Les dividendes sont soumis aux **prélèvements sociaux** en tant que revenus
     du patrimoine.
+  résumé.en:
+    '[automatic] Gross amount of dividends paid to the executive, before
+    any deductions'
+  résumé.fr: Montant brut des dividendes versés au dirigeant, avant tout prélèvement
   titre.en: '[automatic] dividends'
   titre.fr: dividendes
 assimilé salarié . dividendes . PFU:
@@ -863,11 +851,11 @@ assimilé salarié . dividendes . nets:
     deductions**.
   description.fr: |
     Il s’agit du montant **après prélèvements sociaux** des dividendes perçus.
-  titre.en: '[automatic] Dividends net of social security contributions'
-  titre.fr: Dividendes nets de prélèvements sociaux
+  titre.en: '[automatic] Net dividends'
+  titre.fr: Dividendes nets
 assimilé salarié . dividendes . prélèvements sociaux:
-  titre.en: '[automatic] Social Security Contributions on Dividends'
-  titre.fr: Prélèvements sociaux sur les dividendes
+  titre.en: '[automatic] Social Security Contributions'
+  titre.fr: Prélèvements sociaux
 assimilé salarié . exonérations:
   titre.en: '[automatic] exemptions'
   titre.fr: exonérations
@@ -1190,7 +1178,8 @@ assimilé salarié . régimes spécifiques . taux réduits . profession:
         plusieurs employeurs relevant du régime général.
       titre.en: '[automatic] medical profession'
       titre.fr: profession médicale
-  question.en: '[automatic] Which profession with reduced contribution rates do you practice?'
+  question.en: '[automatic] Which profession with reduced contribution rates do
+    you practice?'
   question.fr: Quelle profession bénéficiant de taux de cotisations réduits exercez-vous ?
   titre.en: '[automatic] profession'
   titre.fr: profession
@@ -1504,39 +1493,33 @@ assimilé salarié . rémunération . avantages en nature:
   titre.fr: Avantages en nature
 assimilé salarié . rémunération . brute:
   description.en: >
-    [automatic] Gross remuneration corresponds to the total amount received by
-    the
+    [automatic] Gross compensation is the total amount received by the
 
-    before deduction of social security contributions, the CSG (general social
-    contribution)
+    executive treated as an employee before deduction of the social security
 
-    social security contributions, the contribution sociale généralisée (CSG)
-    and the contribution
+    contributions for which he or she is responsible, the generalized social
+    contribution (CSG), and the
+
+    social debt repayment contribution (CRDS).
+  description.fr: >
+    La rémunération brute correspond à l’intégralité des sommes perçues par la
+    ou
+
+    le dirigeant assimilé salarié avant déduction des cotisations de sécurité
+
+    sociale à sa charge, de la contribution sociale généralisée (CSG) et de la
 
     contribution au remboursement de la dette sociale (CRDS).
-  description.fr: >
-    La rémunération brute correspond à l'intégralité des sommes perçues par le
-
-    dirigeant assimilé salarié avant déduction des cotisations de sécurité
-    sociale
-
-    à sa charge, de la contribution sociale généralisée (CSG) et de la
-    contribution
-
-    au remboursement de la dette sociale (CRDS).
   titre.en: '[automatic] Gross remuneration'
   titre.fr: Rémunération brute
 assimilé salarié . rémunération . impôt:
   description.en: >
-    [automatic] Amount of income tax on the compensation of an executive treated
-    as an
+    [automatic] Amount of income tax on the compensation of the executive
 
-    employee of a company subject to corporate income tax (IS) and, in the
+    treated as an employee, when calculated using the standard tax scale, based
+    on the other
 
-    case of calculation using the standard tax scale, on other taxable income of
-    the
-
-    tax household.
+    taxable income of the tax household.
 
 
     This amount does not include taxation on dividends, whether they are subject
@@ -1544,10 +1527,9 @@ assimilé salarié . rémunération . impôt:
 
     flat tax rate (PFU) or the progressive tax scale.
   description.fr: |
-    Montant de l’impôt sur le revenu sur la rémunération du dirigeant assimilé
-    salarié d’une entreprise soumise à l’impôt sur les sociétés (IS) et, dans le
-    cas du calcul avec le barème standard, des autres revenus imposables du
-    foyer fiscal.
+    Montant de l’impôt sur le revenu sur la rémunération de la ou du dirigeant
+    assimilé salarié, dans le cas du calcul avec le barème standard, des autres
+    revenus imposables du foyer fiscal.
 
     Ce montant n’inclut pas l’imposition des dividendes, qu’ils soient soumis au
     PFU ou au barème progressif.
@@ -1562,14 +1544,11 @@ assimilé salarié . rémunération . impôt . avec dividendes au barème progre
   description.en: >
     [automatic] Amount of income tax on:
 
-    - the compensation of the executive treated as an employee of a company
-    subject to
-
-    corporate income tax (IS);
+    - the compensation of the executive treated as an employee;
 
     - in the case of dividends taxed at the progressive rate, the
 
-    dividends received by the executive treated as an employee;
+    dividends received by the executive;
 
     - in the case of calculation using the standard tax scale, other taxable
     income
@@ -1578,14 +1557,11 @@ assimilé salarié . rémunération . impôt . avec dividendes au barème progre
   description.fr: >
     Montant de l’impôt sur le revenu sur :
 
-    - la rémunération de la ou du dirigeant assimilé salarié d’une entreprise
-    soumise à
-
-    l’impôt sur les sociétés (IS) ;
+    - la rémunération de la ou du dirigeant assimilé salarié ;
 
     - dans le cas d’une imposition des dividendes au barème progressif, des
 
-    dividendes perçus par la ou le dirigeant assimilé salarié ;
+    dividendes perçus par la ou le dirigeant ;
 
     - dans le cas du calcul avec le barème standard, des autres revenus
     imposables
@@ -1629,52 +1605,65 @@ assimilé salarié . rémunération . nette:
   titre.fr: Rémunération nette
 assimilé salarié . rémunération . nette . après impôt:
   description.en: >
-    [automatic] This is the salary deposited into the employee's bank account
-    after
+    [automatic] This is the salary paid into the bank account of the executive
+    treated as an
 
-    contributions and taxes have been deducted.
+    employee, after deductions for social security contributions and taxes.
+
+
+    This amount does not include dividends.
   description.fr: |
-    C'est le salaire versé sur le compte bancaire du salarié, une fois les
-    cotisations et l'impôt prélevés.
+    C'est le salaire versé sur le compte bancaire de la ou du dirigeant assimilé
+    salarié, une fois les cotisations et l’impôt prélevés.
+
+    Ce montant n’inclut pas les dividendes.
   résumé.en: '[automatic] Net salary paid'
   résumé.fr: Le salaire net payé
   titre.en: '[automatic] Net salary after tax'
   titre.fr: Salaire net après impôt
 assimilé salarié . rémunération . nette . après impôt . avec dividendes:
   description.en: >
-    [automatic] This is the salary deposited into the employee's bank account
-    after deductions for social security contributions and taxes have been made.
-  description.fr: >
-    C'est le salaire versé sur le compte bancaire du salarié, une fois les
-    cotisations et l'impôt prélevés.
-  titre.en: '[automatic] Net compensation after taxes'
-  titre.fr: Rémunération nette après impôt
-assimilé salarié . rémunération . nette . avec dividendes:
-  résumé.en: '[automatic] After deducting social security withholdings,
-    contributions, and other charges'
-  résumé.fr:
-    Après déduction des prélèvements sociaux, cotisations, contributions
-    et charges
-  titre.en: '[automatic] Net pay'
-  titre.fr: Rémunération nette
-assimilé salarié . rémunération . nette . imposable:
-  description.en: |
-    [automatic] This is the base used to calculate income tax.
+    [automatic] This is the amount that a manager treated as an employee
+    receives in his or her
+
+    bank account as compensation and dividends, after contributions and
+
+    taxes have been withheld.
   description.fr: |
-    C'est la base utilisée pour calculer l'impôt sur le revenu.
+    C’est ce que reçoit la ou le dirigeant assimilé salarié sur son compte
+    bancaire pour sa rémunération et ses dividendes, une fois les cotisations et
+    l’impôt prélevés.
+  résumé.en:
+    '[automatic] Total net amount received by the executive after social
+    security contributions and taxes'
+  résumé.fr: Total net reçu par la ou le dirigeant après cotisations et impôt
+  titre.en: '[automatic] Net income after taxes'
+  titre.fr: Revenu net après impôt
+assimilé salarié . rémunération . nette . avec dividendes:
+  résumé.en: |
+    [automatic] Net salary + net dividends
+  résumé.fr: |
+    Salaire net + dividendes nets
+  titre.en: '[automatic] Net Income'
+  titre.fr: Revenu net
+assimilé salarié . rémunération . nette . imposable:
+  description.en: >
+    [automatic] This is the basis used to calculate the tax on the compensation
+    (excluding
+
+    dividends) of the executive treated as an employee.
+  description.fr: |
+    C'est la base utilisée pour calculer l’impôt sur la rémunération (hors
+    dividendes) de la ou du dirigeant assimilé salarié.
   titre.en: '[automatic] Net taxable salary'
   titre.fr: Salaire net imposable
 assimilé salarié . rémunération . nette . à payer avant impôt:
-  description.en: >-
-    [automatic] This is the amount that a salaried executive receives at the end
-    of the month before paying income tax.
-
-    Also known as net salary before tax.
-  description.fr: >-
-    C'est le montant que le dirigeant assimilé salarié touche à la fin du mois
-    avant de payer l'impôt sur le revenu.
-
-    Aussi appelé salaire net à payer avant impôt.
+  description.en: '[automatic] Also known as net pay before taxes, this is the
+    amount that an executive treated as an employee receives at the end of the
+    month before paying income tax.'
+  description.fr: Aussi appelé salaire net à payer avant impôt, c'est le montant
+    que la ou le dirigeant assimilé salarié touche à la fin du mois avant de
+    payer l'impôt sur le revenu.
   résumé.en: '[automatic] Net salary before tax'
   résumé.fr: Salaire net avant impôt
   titre.en: '[automatic] Net salary'
@@ -1684,36 +1673,40 @@ assimilé salarié . rémunération . salaire brut:
   titre.fr: salaire brut
 assimilé salarié . rémunération . totale:
   description.en: >
-    [automatic] This is the total amount the company spends on the executive’s
-    compensation and
+    [automatic] This is the total amount the company spends on compensation for
+    the
 
-    the dividends paid to them.
+    executive treated as an employee. This “super-gross” compensation includes
+    all
 
-    This “super-gross” compensation includes all social security contributions
-    due.
+    social security contributions payable. It can also be considered the
+    monetary
 
-    It can also be viewed as the monetary value of the executive’s work.
+    value of the executive’s work.
+
+
+    > This amount does not include dividends, which are accounted for
+    separately.
   description.fr: >
-    C’est ce que l’entreprise dépense en tout pour la rémunération du dirigeant
-    et
+    C’est ce que l’entreprise dépense en tout pour la rémunération de la ou du
 
-    les dividendes qui lui sont versés.
+    dirigeant assimilé salarié. Cette rémunération "super-brute" inclut toutes
+    les
 
-    Cette rémunération "super-brute" inclut toutes les cotisations sociales à
-    payer.
+    cotisations sociales à payer. On peut aussi considérer que c’est la valeur
 
-    On peut aussi considérer que c’est la valeur monétaire du travail du
-    dirigeant.
+    monétaire du travail de la ou du dirigeant.
+
+
+    > Ce montant n’inclut pas les dividendes qui sont comptés à part.
   résumé.en: >
-    [automatic] Total amount paid by the company for the executive's
-    compensation and dividends,
+    [automatic] Total amount paid by the company for the executive’s
+    compensation (excluding
 
-    including contributions and other payments
-  résumé.fr: >
-    Total payé par l'entreprise pour la rémunération du dirigeant et ses
-    dividendes,
-
-    cotisations et contributions incluses
+    dividends), including social security contributions and other contributions
+  résumé.fr: |
+    Total payé par l’entreprise pour la rémunération de la ou du dirigeant (hors
+    dividendes), cotisations et contributions incluses
   titre.en: '[automatic] Total compensation'
   titre.fr: Rémunération totale
 date:
@@ -2540,7 +2533,7 @@ impôt . revenu . net imposable:
 
     - either by directly applying a given tax rate to it;
 
-    - or by using the standard tax schedule based on the composition of the tax
+    - or by using the standard tax scale based on the composition of the tax
     household.
 
 
@@ -2709,7 +2702,7 @@ paramètres . impôt . revenu d'activité:
     [automatic] This is the taxable amount of wages and similar income to be
     used in calculating
 
-    income tax using the standard tax schedule, to which a
+    income tax using the standard tax scale, to which a
 
     flat-rate deduction of 10% for business expenses is applied.
 
