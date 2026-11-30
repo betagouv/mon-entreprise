@@ -652,16 +652,16 @@ pages:
           title: Maternity, Paternity, and Adoption
         prévoyance:
           body: All membership categories contribute to the <2>disability-and-death
-            pension</2> , which <5>protects you in the event of
-            disability</5> and provides your loved ones with a <8>survivor’s
-            pension and a lump-sum payment in the event of your death</8>.
+            pension</2> , which <5>protects you in the event of disability</5>
+            and provides your loved ones with a <8>survivor’s pension and a
+            lump-sum payment in the event of your death</8>.
           décès:
             body:
               "1": Social Security provides a <2>death benefit for your beneficiaries</2>
                 (dependents) under certain conditions.
-              "2": In addition to the death benefit, a <2>survivor's pension</2> may be
-                paid to your spouse. It corresponds to the <5>retirement
-                benefits you will have accrued</5> during your working life.
+              "2": In addition to the death benefit, a <2>survivor's pension</2> may be paid
+                to your spouse. It corresponds to the <5>retirement benefits you
+                will have accrued</5> during your working life.
               "3": If a death occurs as a result of a <2>work-related accident</2>, your
                 spouse may be eligible for a <4>death benefit</4>.
               "4": In the event of death, an <1>“orphan” benefit</1> is paid to<3> your
@@ -737,8 +737,8 @@ pages:
             h4: Work-Related Accidents and Occupational Diseases
           body: <0>All membership statuses entitle you to <2>reimbursement for medical
             care.</2></0><1>For all categories, it is recommended that you
-            enroll in a <2>supplemental health insurance plan (mutuelle)</2>
-            to improve your reimbursement for healthcare costs.</1>
+            enroll in a <2>supplemental health insurance plan (mutuelle)</2> to
+            improve your reimbursement for healthcare costs.</1>
           title: Your Health Benefits
       meta:
         description: SAS, EURL, EI, auto-entrepreneur…  This guide helps you choose the
@@ -882,32 +882,30 @@ pages:
       title: Documentation
     title: Documentation
   développeur:
-    api: "<0><0>You can easily reuse mycompanyinfrance's calculations on your website
-      or service using our open, authentication-free REST API.</0><1>Access
-      Swagger</1></0><1>How do I perform a calculation using the API?</1><2>To
-      perform a calculation, simply send a <1>POST</1> request to the
-      endpoint corresponding to the rules template you want to use.</2><3>Three
-      rule templates are currently used by
+    api: "<0><0>You can easily reuse mycompanyinfrance's calculations on your
+      website or service using our open, authentication-free REST
+      API.</0><1>Access Swagger</1></0><1>How do I perform a calculation using
+      the API?</1><2>To perform a calculation, simply send a <1>POST</1> request
+      to the endpoint corresponding to the rules template you want to
+      use.</2><3>Three rule templates are currently used by
       mycompanyinfrance:</3><4><0><0>/evaluate</0>: the historical
       <3>modele-social</3> model</0><1><0>/modeles/as/evaluate</0>: the
-      <3>modele-as</3> model, for assimilated-to-employees managers
-      (“assimilés salariés”)</1><2><0>/modeles/ti/evaluate</0>: the
-      <3>modele-ti</3> model, for self-employed workers (“travailleurs
-      indépendants”)</2></4><5>Regardless of the path used,
-      the query parameters are the same:</5><6><0><0>expressions</0>: the
-      names of the rules for which you want to calculate the
-      value</0><1><0>situation</0>: the situation for configuring the
-      calculation</1></6><7><0>See the examples in Swagger</0></7><8>How do I
-      view the available rules?</8><9>The API also allows you to view the rules
-      used by the various models.</9><10>View all rules for a
-      model</10><11><0><0>/rules</0>: <2>modele-social</2>
+      <3>modele-as</3> model, for assimilated-to-employees managers (“assimilés
+      salariés”)</1><2><0>/modeles/ti/evaluate</0>: the <3>modele-ti</3> model,
+      for self-employed workers (“travailleurs
+      indépendants”)</2></4><5>Regardless of the path used, the query parameters
+      are the same:</5><6><0><0>expressions</0>: the names of the rules for
+      which you want to calculate the value</0><1><0>situation</0>: the
+      situation for configuring the calculation</1></6><7><0>See the examples in
+      Swagger</0></7><8>How do I view the available rules?</8><9>The API also
+      allows you to view the rules used by the various models.</9><10>View all
+      rules for a model</10><11><0><0>/rules</0>: <2>modele-social</2>
       rules</0><1><0>/modeles/as/rules</0>: <3>modele-as</3>
       rules</1><2><0>/modeles/ti/rules</0>: <3>modele-ti</3>
-      rules</2></11><12>View a specific
-      rule</12><13><0><0>/rules/{rule}</0>: <3>modele-social</3>
-      rule</0><1><0>/modeles/as/rules/{rule}</0>: <3>modele-as</3>
-      rule</1><2><0>/modeles/ti/rules/{rule}</0>: <3>modele-ti</3>
-      rule</2></13><14><0>Find all routes and their examples in
+      rules</2></11><12>View a specific rule</12><13><0><0>/rules/{rule}</0>:
+      <3>modele-social</3> rule</0><1><0>/modeles/as/rules/{rule}</0>:
+      <3>modele-as</3> rule</1><2><0>/modeles/ti/rules/{rule}</0>:
+      <3>modele-ti</3> rule</2></13><14><0>Find all routes and their examples in
       Swagger</0></14><15>How do I replicate a calculation from a
       simulator?</15><16>To replicate a calculation from a mycompanyinfrance
       simulator using the API, follow these
@@ -928,30 +926,29 @@ pages:
           libraries"
         lancement: "Integration example on codesandbox.io: running a calculation"
         paramétrage: "Integration example on codesandbox.io: configuring the calculation"
-      texte: "<0><0>You can easily reuse the calculations from mycompanyinfrance
-        on your website or service using the open-source JavaScript libraries
+      texte: "<0><0>You can easily reuse the calculations from mycompanyinfrance on
+        your website or service using the open-source JavaScript libraries
         available on npm.</0></0><1>Which library should you choose?</1>
         <2>modele-as</2><3>This library contains the rules and calculations for
-        <2>assimilated-to-employees</2> managers (“assimilés salariés”), such
-        as the managers of SAS and SASU companies. This is the library used in
-        the <5>income simulator for SAS(U) managers</5>.</3><4>modele-ti</4><5>
-        This library contains the rules and calculations for
-        <2>self-employed individuals</2> (“travailleurs indépendants”), such as the
-        managers of sole proprietorships (excluding “auto-entreprise” entities) or
-        EURLs, and members of the liberal professions. This is the library used in
-        the <5>income simulator for the self-employed</5> and its
-        variants.</5><6>modele-social</6><7>This
-        is the historical library, which still contains the rules for employees
-        and employers (including Lodeom), auto-entrepreneurs, dividend
-        recipients, corporate income tax calculations, and the costs of starting
-        a business. It is used in all mycompanyinfrance simulators and wizards
-        except those for SAS(U) and self-employed individuals</7><8>Please
-        note: although they are still present, the rules in this library
-        concerning assimilated-to-employees managers (“assimilés salariés”) and
-        self-employed individuals (“travailleurs indépendants”) are no longer
-        maintained.</8><9>How to use these
-        libraries?</9><10>Installation</10><11><0>npm install --save publicodes
-        modele-xx</0></11><12>Replace <1>modele-xx</1> with
+        <2>assimilated-to-employees</2> managers (“assimilés salariés”), such as
+        the managers of SAS and SASU companies. This is the library used in the
+        <5>income simulator for SAS(U) managers</5>.</3><4>modele-ti</4><5> This
+        library contains the rules and calculations for <2>self-employed
+        individuals</2> (“travailleurs indépendants”), such as the managers of
+        sole proprietorships (excluding “auto-entreprise” entities) or EURLs,
+        and members of the liberal professions. This is the library used in the
+        <5>income simulator for the self-employed</5> and its
+        variants.</5><6>modele-social</6><7>This is the historical library,
+        which still contains the rules for employees and employers (including
+        Lodeom), auto-entrepreneurs, dividend recipients, corporate income tax
+        calculations, and the costs of starting a business. It is used in all
+        mycompanyinfrance simulators and wizards except those for SAS(U) and
+        self-employed individuals</7><8>Please note: although they are still
+        present, the rules in this library concerning assimilated-to-employees
+        managers (“assimilés salariés”) and self-employed individuals
+        (“travailleurs indépendants”) are no longer maintained.</8><9>How to use
+        these libraries?</9><10>Installation</10><11><0>npm install --save
+        publicodes modele-xx</0></11><12>Replace <1>modele-xx</1> with
         <3>modele-as</3>,<5>modele-ti</5> or <7>modele-social</7> depending on
         the calculations you wish to perform.</12><13>To run your own
         calculations, you must install the package <2><0>publicodes</0></2>
@@ -1036,45 +1033,46 @@ pages:
         <1>supplied in return for your call to</1><2>evaluateExperimental rules
         also contain a warning in the \"Reuse this calculation\" section of the
         documentation.</2></4></3><4><0>Reusing data from external
-        APIs</0><1>Some of the data in the mycompanyinfrance simulators comes from
-        external APIs. You'll need to retrieve the value yourself and enter it
-        in the input situation.</1><2>Mobility payment</2><3><0><0>establishment
-        . municipality . mobility payment rate</0></0></3><4>In the
-        <2>employee</2> simulator, all you have to do is enter the commune and
-        the corresponding mobility payment rate is automatically
-        determined.</4><5><0>You will need to specify the rate yourself to
-        recalculate. You can find it :</0><1><0><0>By entering your commune in a
-        simulator, then searching for the \"mobility payment\" rule using the
-        \"search\" button in the top right-hand corner.</0></0><1><0>Using the
-        <2>dedicated service on urssaf.fr</2></0></1></1></5><6>The collective
-        AT/MP rate</6><7><0><0>establishment . rate ATMP . collective
+        APIs</0><1>Some of the data in the mycompanyinfrance simulators comes
+        from external APIs. You'll need to retrieve the value yourself and enter
+        it in the input situation.</1><2>Mobility
+        payment</2><3><0><0>establishment . municipality . mobility payment
+        rate</0></0></3><4>In the <2>employee</2> simulator, all you have to do
+        is enter the commune and the corresponding mobility payment rate is
+        automatically determined.</4><5><0>You will need to specify the rate
+        yourself to recalculate. You can find it :</0><1><0><0>By entering your
+        commune in a simulator, then searching for the \"mobility payment\" rule
+        using the \"search\" button in the top right-hand
+        corner.</0></0><1><0>Using the <2>dedicated service on
+        urssaf.fr</2></0></1></1></5><6>The collective AT/MP
+        rate</6><7><0><0>establishment . rate ATMP . collective
         rate</0></0></7><8>This collective rate must be found manually. You can
         use :</8><9><0><0><0>A csv</0> export of the table of collective net
         rates published in the Journal Officiel.</0></0><1><0><2>Cotisations
         AT/MP</2> documentation from the Assurance Maladie</0></1></9></4>"
       étapes-pour-reproduire-un-calcul:
         "1": <0>Choose the simulator based on the calculation you need</0><1></1>For
-          example, the <4>employee simulator</4> to calculate net pay
-          from gross pay.
-        "2": <0>Run a simulation using the data you want to reuse</0><1></1>For
-          example, a <4>manager (“cadre”) earning €3,400 gross with meal vouchers</4>.
+          example, the <4>employee simulator</4> to calculate net pay from gross
+          pay.
+        "2": <0>Run a simulation using the data you want to reuse</0><1></1>For example,
+          a <4>manager (“cadre”) earning €3,400 gross with meal vouchers</4>.
         "3": <0>Go to the documentation page for the data you want to
           calculate</0><1></1> For example, by clicking on “Net salary” in the
           simulator.
-        4-api: <0>In the “Réutiliser ce calcul” section, you’ll find the API request
-          to copy and paste as a <2>curl</2> call or a JavaScript <4>fetch</4>
-          </0><1></1> You can also find the rule name and the
-          situation to use for performing the calculation in the “Règle et
-          situation” section.
+        4-api: <0>In the “Réutiliser ce calcul” section, you’ll find the API request to
+          copy and paste as a <2>curl</2> call or a JavaScript <4>fetch</4>
+          </0><1></1> You can also find the rule name and the situation to use
+          for performing the calculation in the “Règle et situation” section.
         4-npm: <0>Copy the custom code snippet and embed it in your application</0>
           at<1></1>. You can find it by clicking on the “Reuse this calculation”
           section.
         "5": <0>(optional) Modify the situation values to configure the calculation
           according to your needs</0><1></1> Feel free to modify the situation
-          values. These values can be any <4>Publicodes expression or object</4>.
+          values. These values can be any <4>Publicodes expression or
+          object</4>.
         aria-label:
-          exemple-simulation: manager (“cadre”) earning €3,400 gross with meal vouchers; access
-            the employee simulator with the data pre-filled
+          exemple-simulation: manager (“cadre”) earning €3,400 gross with meal vouchers;
+            access the employee simulator with the data pre-filled
           expression-publicodes: publicodes expression or object; learn more; new window
     couleur: "What color? "
     home:
@@ -1142,7 +1140,8 @@ pages:
       simulators:
         title: Discover the list of all tools
     description: The official assistant to entrepreneurs
-    disclaimer: All the simulators on this website are kept up to date with the latest legislative changes.
+    disclaimer: All the simulators on this website are kept up to date with the
+      latest legislative changes.
     meta:
       title: Home
     outils: <0>Some reference simulators</0>
@@ -1627,9 +1626,9 @@ pages:
             body: If your disability is caused by a <2>work-related accident</2>, you may be
               eligible for a <5>disability pension</5>.
           pension-réversion:
-            body: In addition to the death benefit, a <1>survivor's pension</1> may be
-              paid to your spouse. It corresponds to the <5>retirement benefits
-              you have accrued</5> during your working life.
+            body: In addition to the death benefit, a <1>survivor's pension</1> may be paid
+              to your spouse. It corresponds to the <5>retirement benefits you
+              have accrued</5> during your working life.
             label: maximum
           rente-décès:
             body: If a death occurs as a result of a <2>work-related accident</2>, your
@@ -1663,10 +1662,10 @@ pages:
         revenus:
           détails:
             "1": <1>{{revenuAvantImpôt}} </1> before taxes
-            "2": With <1>{{pourcentageSurCA}} </1> of social security contributions based
-              on revenue (i.e., <4>{{pourcentageSurBénéfice}} </4> of profit)
-            "3": With <1>{{pourcentageSurBénéfice}} </1> on social security contributions
-              on profits
+            "2": With <1>{{pourcentageSurCA}} </1> of social security contributions based on
+              revenue (i.e., <4>{{pourcentageSurBénéfice}} </4> of profit)
+            "3": With <1>{{pourcentageSurBénéfice}} </1> on social security contributions on
+              profits
           h4: Net monthly income after tax
           info:
             subject: Your Income
@@ -1692,8 +1691,7 @@ pages:
             footer: To be eligible, you must have made contributions for at least
               <2>{{délaiAttente}}</2>
             h4: Sick leave
-            warning: Your <1>compensation</1> is <3>too low</3> to qualify for sick
-              leave.
+            warning: Your <1>compensation</1> is <3>too low</3> to qualify for sick leave.
           atmp:
             body: "In the event of an<1>accident at work</1>, <4>occupational illness</4> or
               an <7>accident on the way to or from work</7>, you will receive
@@ -2228,8 +2226,8 @@ pages:
             contributions.
           titre: T Value
         coefficient:
-          inflexion: Up to <2>{{seuilInflexion}}  Smic</2> inclusive, the coefficient
-            is equal to the maximum rate T;
+          inflexion: Up to <2>{{seuilInflexion}}  Smic</2> inclusive, the coefficient is
+            equal to the maximum rate T;
           intermediaire: "Between these two values, the coefficient decreases gradually.
             Its formula changes at <2>{{seuilIntermediaire}} Minimum Wage</2>:"
           sortie: Starting at <2>{{seuilSortie}} Minimum Wage</2>, the coefficient is
@@ -2259,11 +2257,11 @@ pages:
         smic:
           ajustements: <0>The minimum wage (SMIC) used to calculate the exemption depends
             on the number of hours worked and the period worked:</0><1><0>In the
-            case of <1>part-time work</1> or <3>overtime</3>, the minimum wage is
-            adjusted based on the number of hours worked.</0><1>In the
-            case of <1>an incomplete month</1>, the minimum wage is adjusted on
-            a pro rata basis, taking into account compensation components that
-            are not affected by the absence (such as certain bonuses).</1></1>
+            case of <1>part-time work</1> or <3>overtime</3>, the minimum wage
+            is adjusted based on the number of hours worked.</0><1>In the case
+            of <1>an incomplete month</1>, the minimum wage is adjusted on a pro
+            rata basis, taking into account compensation components that are not
+            affected by the absence (such as certain bonuses).</1></1>
           titre: Minimum Wage Amount
           valeur:
             default: Excluding Mayotte, the reference value is that as of <2>January 1,
@@ -2443,10 +2441,10 @@ pages:
           salary in the “gross pay” field. You can refine the calculation by
           answering various questions (fixed-term contract, executive status,
           overtime, part-time work, meal vouchers,
-          etc.).</2><3></3><4>Furthermore, since 2019, the<1>income tax</1>
-          has been withheld at source. To facilitate this, the Directorate
-          General of Public Finances (DGFiP) provides the employer with the tax
-          rate calculated based on the employee’s tax return. If this rate is
+          etc.).</2><3></3><4>Furthermore, since 2019, the<1>income tax</1> has
+          been withheld at source. To facilitate this, the Directorate General
+          of Public Finances (DGFiP) provides the employer with the tax rate
+          calculated based on the employee’s tax return. If this rate is
           unknown—for example, during an employee’s first year of employment—the
           employer uses the <4>default rate</4>.</4></0><1><0>How do you
           calculate the total cost of hiring?</0><1>If you’re looking to hire,
@@ -2456,8 +2454,8 @@ pages:
           cost to your company.</1><2>In addition to salary, our simulator
           factors in benefits in kind (cell phone, company car, etc.), as well
           as mandatory health insurance.</2><3>There are <2>deferred
-          incentives</2> available for hiring that are not all included in
-          our simulator; you can find them on <6>the official
+          incentives</2> available for hiring that are not all included in our
+          simulator; you can find them on <6>the official
           portal</6>.</3></1><2><0>Talk to an advisor about your hiring
           plan</0><1>You would like to:</1><2><0>Receive advice on the hiring
           incentives available for your recruitment</0><1>Learn about
