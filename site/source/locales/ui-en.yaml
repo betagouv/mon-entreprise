@@ -173,11 +173,6 @@ components:
       appropriate advisor for your request from among all our public and
       semi-public partners. He or she will contact you by telephone within 5
       days, and will provide you with assistance tailored to your situation.
-  current-simulator-card:
-    entreprise-non-traitée: <0>There is no income simulator for your type of
-      business on this site yet.</0><1>If you would like us to develop a new
-      simulator, please let us know by clicking on the "<1></1>" button on the
-      right of your screen.</1>
   documentation:
     lien:
       aria-label: "Documentation: {{ titre }}"
@@ -819,6 +814,10 @@ pages:
             contributions payable. It can also be considered as the monetary
             value of the executive's work.</0></1>
       résultat:
+        aucun-simulateur: <0>There is no income simulator for your type of business on
+          this site yet.</0><1>If you would like us to develop a new simulator,
+          please let us know by clicking on the "<1></1>" button on the right of
+          your screen.</1>
         démarches:
           cta: Go to site
           texte: Register your company online, securely and free of charge, on the

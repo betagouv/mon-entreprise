@@ -3,7 +3,6 @@ import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useDispatch } from 'react-redux'
 
-import { CurrentSimulatorCard } from '@/components/CurrentSimulatorCard'
 import {
 	ListeDeRéférences,
 	useRéférencesÀAfficher,
@@ -31,6 +30,7 @@ import { useNavigation } from '@/lib/navigation'
 import { enregistreLesRéponsesAuxQuestions } from '@/store/actions/actions'
 import { useEngine } from '@/utils/publicodes/EngineContext'
 
+import { CurrentSimulatorCard } from './_components/CurrentSimulatorCard'
 import { lastPathSegment } from './_components/useSteps'
 
 export default function Résultat() {
