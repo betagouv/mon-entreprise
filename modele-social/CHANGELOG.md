@@ -23,6 +23,7 @@
 - `salarié . rémunération . avantages en nature . ntic` vaut `non` par défaut : l'avantage NTIC n'est plus compté s'il n'a pas été déclaré
 - Revalorisation du Smic au 1er décembre 2026
 - Mise à jour de la date (01/12/2026)
+- Mise à jour de la valeur du point de retraite complémentaire Agirc-Arrco
 
 ### Corrections
 - Corrige les taux de cotisation réduits pour la maladie-maternité-invalidité-décès et les allocations familiales à Mayotte
