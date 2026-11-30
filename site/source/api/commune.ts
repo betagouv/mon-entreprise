@@ -22,6 +22,15 @@ export type Commune = Omit<SearchCommune, 'code commune'> & {
 	'taux versement mobilité': number
 }
 
+type APITauxVersementMobilité = {
+	total_count: number
+	results: Array<{
+		date_debut: string
+		date_fin: string | null
+		taux_vm: number
+	}>
+}
+
 export async function searchCommunes(
 	input: string,
 	zone?: Zone
@@ -56,40 +65,27 @@ export async function searchCommunes(
 		.slice(0, 10)
 }
 
-export async function fetchCommuneDetails(
-	codeCommune: string,
-	codePostal?: string
+export async function fetchCommuneWithTauxVersementMobilité(
+	commune: SearchCommune
 ): Promise<Commune | null> {
-	const response = await fetch(
-		`https://geo.api.gouv.fr/communes/${codeCommune}?fields=nom,code,departement,codesPostaux`
+	const taux = await fetchTauxVersementMobilité(
+		commune['code commune'],
+		commune['code postal']
 	)
-	if (!response.ok) {
-		return null
-	}
-	const apiCommune = (await response.json()) as ApiCommuneJson
 
-	if (!codePostal) codePostal = apiCommune.codesPostaux[0]
-
-	if (!apiCommune.codesPostaux.includes(codePostal)) {
-		throw new Error(
-			'Le code postal et le code commune fournis sont incompatibles'
-		)
-	}
-
-	const taux = await tauxVersementTransport(apiCommune.code, codePostal)
 	if (taux === null) {
 		return null
 	}
 
 	return {
 		'taux versement mobilité': taux,
-		nom: apiCommune.nom,
-		'code postal': codePostal,
-		département: apiCommune.departement.nom,
+		nom: commune.nom,
+		'code postal': commune['code postal'],
+		département: commune.département,
 	}
 }
 
-async function tauxVersementTransport(
+async function fetchTauxVersementMobilité(
 	codeCommune: string,
 	codePostal: string
 ): Promise<number | null> {
@@ -108,16 +104,36 @@ async function tauxVersementTransport(
 	if (codeCommune === '13055') {
 		codeCommune = '132' + codePostal.slice(-2)
 	}
+
 	// 2. On récupère le versement transport associé
-	const response = await fetch('/data/versement-mobilité.json')
+	// Source : https://open.urssaf.fr/explore/dataset/table_taux_vmrr/
+	const response = await fetch(
+		`https://open.urssaf.fr/api/explore/v2.1/catalog/datasets/table_taux_vmrr/records?select=taux_vm,date_debut,date_fin&where=code_commune="${codeCommune}"&order_by=date_debut+asc&limit=50`
+	)
+
 	if (!response.ok) {
 		// eslint-disable-next-line no-console
 		console.error(response)
 
-		return 0
+		return null
 	}
-	const json =
-		(await response.json()) as typeof import('@/public/data/versement-mobilité.json')
 
-	return json[codeCommune as keyof typeof json] ?? 0
+	const json = (await response.json()) as APITauxVersementMobilité
+
+	return getTauxEnVigueur(json.results) ?? 0
+}
+
+export const getTauxEnVigueur = (
+	results: APITauxVersementMobilité['results']
+): number | undefined => {
+	// Les dates retournées par l'API sont des string au format AAAAMMJJ
+	const date = new Date().toISOString().slice(0, 10).replace(/-/g, '')
+
+	const tauxEnVigueur = results.find(
+		({ date_debut: dateDébut, date_fin: dateFin }) => {
+			return dateDébut <= date && (!dateFin || dateFin >= date)
+		}
+	)
+
+	return tauxEnVigueur?.taux_vm
 }
