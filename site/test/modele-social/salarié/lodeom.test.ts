@@ -189,15 +189,15 @@ describe('Lodeom', () => {
 
 		describe('Mayotte', () => {
 			// T = 0,1996
-			// Smic (1er juin) = 1449,93
+			// Smic (1er décembre) = 1472,68
 			// Réduction = 3000 x cœefficient
 			it.each([
-				// Cœfficient = (1,3 x 0,1996 / 0,9) x [(2,2 * 1449,93 / 3000) - 1] = 0,0182
-				['compétitivité', 54.6, 7.66],
-				// Cœfficient = (2 x 0,1996 / 0,7) x [(2,7 * 1449,93 / 3000) - 1] = 0,1739
-				['compétitivité renforcée', 521.7, 73.18],
-				// Cœfficient = 1,7 * 0,1996 * 1449,93 / 3000 = 0,1640
-				['innovation et croissance', 492, 69.02],
+				// Cœfficient = (1,3 x 0,1996 / 0,9) x [(2,2 * 1472,68 / 3000) - 1] = 0,0231
+				['compétitivité', 69.3, 9.72],
+				// Cœfficient = (2 x 0,1996 / 0,7) x [(2,7 * 1472,68 / 3000) - 1] = 0,1856
+				['compétitivité renforcée', 556.8, 78.11],
+				// Cœfficient = 1,7 * 0,1996 * 1472,68 / 3000 = 0,1666
+				['innovation et croissance', 499.8, 70.11],
 			])('Barème %s', (barème, montantLodeom, montantChômage) => {
 				const e = engine.setSituation({
 					...situationMayotte,
@@ -368,15 +368,15 @@ describe('Lodeom', () => {
 
 		describe('À Mayotte', () => {
 			// T = 0,2036
-			// Smic (1er juin) = 1449,93
+			// Smic (1er décembre) = 1472,68
 			// Réduction = 3000 x cœefficient
 			it.each([
-				// Cœfficient = (1,3 x 0,2036 / 0,9) x [(2,2 * 1449,93 / 3000) - 1] = 0,0186
-				['compétitivité', 55.8],
-				// Cœfficient = (2 x 0,2036 / 0,7) x [(2,7 * 1449,93 / 3000) - 1] = 0,1774
-				['compétitivité renforcée', 532.2],
-				// Cœfficient = 1,7 * 0,2036 * 1449,93 / 3000 = 0,1673
-				['innovation et croissance', 501.9],
+				// Cœfficient = (1,3 x 0,2036 / 0,9) x [(2,2 * 1472,68 / 3000) - 1] = 0,0235
+				['compétitivité', 70.5],
+				// Cœfficient = (2 x 0,2036 / 0,7) x [(2,7 * 1472,68 / 3000) - 1] = 0,1893
+				['compétitivité renforcée', 567.9],
+				// Cœfficient = 1,7 * 0,2036 * 1472,68 / 3000 = 0,1699
+				['innovation et croissance', 509.7],
 			])('Barème %s', (barème, montantLodeom) => {
 				const e = engine.setSituation({
 					...situationMayotte,

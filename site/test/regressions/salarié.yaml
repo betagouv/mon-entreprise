@@ -27,9 +27,9 @@ effectif:
     entreprise . salariés . effectif: 100 employés
 
 inversions:
-  - salarié . coût total employeur: 2000 €/mois
-  - salarié . rémunération . net . à payer avant impôt: 2000 €/mois
-  - salarié . rémunération . net . payé après impôt: 2000 €/mois
+  - salarié . coût total employeur: 3000 €/mois
+  - salarié . rémunération . net . à payer avant impôt: 3000 €/mois
+  - salarié . rémunération . net . payé après impôt: 3000 €/mois
 
 stage:
   - salarié . contrat: "'stage'"

@@ -13,6 +13,10 @@
 - Ajoute la règle `protection sociale . retraite . complémentaire . valeur du point` regroupant RCI et Cipav
 - Crée la règle `plafond sécurité sociale . mayotte`
 
+### Mises à jour
+- Revalorisation du Smic au 1er décembre 2026
+- Mise à jour de la date (01/12/2026)
+
 ### Corrections
 - Corrige l'abattement des revenus dans le calcul de l'assiette sociale à Mayotte
 - Corrige l'unité de `protection sociale . invalidité et décès . capital décès . orphelin`

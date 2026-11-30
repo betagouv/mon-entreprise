@@ -10,9 +10,8 @@ salarié . cotisations . exonérations . RGDU:
     dégressive. L’allègement de cotisations ne s’applique plus à partir d’une
     rémunération égale à 3 Smic.
 
-    Malgré l’augmentation du Smic au 1er juin 2026, l’éligibilité à la RGDU et
-    le calcul de son coefficient continuent de se baser sur la valeur du Smic au
-    1er janvier 2026.
+    Malgré les augmentations du Smic en cours d’année, l’éligibilité à la RGDU et
+    le calcul de son coefficient se basent sur la valeur du Smic au 1er janvier.
 
     **À Mayotte**, la RGDU suit la même formule mais un barème propre : elle
     s’éteint dès **1,6 Smic**, et le Smic de référence est le Smic mahorais de
@@ -127,8 +126,8 @@ salarié . cotisations . exonérations . RGDU:
         Le Smic est proratisé en fonction du temps de travail en cas de temps
         partiel ou d’heures supplémentaires.
 
-        Malgré l’augmentation du Smic au 1er juin, la valeur utilisée est toujours
-        celle du 1er janvier 2026, sauf à Mayotte où les revalorisations du Smic
+        Malgré les augmentations du Smic en cours d’année, la valeur utilisée est
+        celle du 1er janvier, sauf à Mayotte où les revalorisations du Smic
         mahorais sont prises en compte.
       variations:
         - si: établissement . commune . département . outre-mer . Mayotte
@@ -136,7 +135,7 @@ salarié . cotisations . exonérations . RGDU:
         - sinon:
             valeur: temps de travail . SMIC
             contexte:
-              date: 01/01/2026
+              date: période . début d'année
       références:
         Revalorisation du SMIC à compter du 1er juin 2026 - Évolutions réglementaires prévues de la réduction générale dégressive unique: https://boss.gouv.fr/portail/accueil/actualites-boss-et-rescrits/actualites-boss/2026/juin/revalorisation-du-smic-a-compter.html
         Détermination de la valeur du salaire minimum à retenir: https://boss.gouv.fr/portail/accueil/exonerations/allegements-generaux.html#titre-chapitre-3--calcul-de-la-reducti-section-2--determination-du-coef-iv--determination-de-la-valeur-d-a--regles-applicables-dans-tous

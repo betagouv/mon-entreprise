@@ -11649,8 +11649,8 @@ salarié . cotisations . exonérations . RGDU:
       titre.fr: exposant de dégressivité
     SMIC:
       description.en: >
-        [automatic] The minimum wage (SMIC) amount used in calculating the RGDU,
-        for the
+        [automatic] Minimum Wage (SMIC) amount used in calculating the RGDU, for
+        the
 
         eligibility threshold and for calculating the coefficient.
 
@@ -11660,10 +11660,9 @@ salarié . cotisations . exonérations . RGDU:
         part-time work or overtime.
 
 
-        Despite the increase in the minimum wage effective June 1, the value
-        used is still
+        Despite increases in the minimum wage during the year, the value used is
 
-        that of January 1, 2026, except in Mayotte, where adjustments to the
+        that as of January 1, except in Mayotte, where adjustments to the
 
         Mayotte minimum wage are taken into account.
       description.fr: >
@@ -11677,10 +11676,10 @@ salarié . cotisations . exonérations . RGDU:
         partiel ou d’heures supplémentaires.
 
 
-        Malgré l’augmentation du Smic au 1er juin, la valeur utilisée est
-        toujours
+        Malgré les augmentations du Smic en cours d’année, la valeur utilisée
+        est
 
-        celle du 1er janvier 2026, sauf à Mayotte où les revalorisations du Smic
+        celle du 1er janvier, sauf à Mayotte où les revalorisations du Smic
 
         mahorais sont prises en compte.
       titre.en: '[automatic] Minimum Wage'
@@ -11770,16 +11769,14 @@ salarié . cotisations . exonérations . RGDU:
 
     degressive. The contribution relief no longer applies for
 
-    earnings equal to 3 times the minimum wage.
+    remuneration equal to 3 times the minimum wage.
 
 
-    Despite the increase in the minimum wage effective June 1, 2026, eligibility
-    for the RGDU and
+    Despite increases in the minimum wage during the year, eligibility for the
+    RGDU and
 
-    the calculation of its coefficient continue to be based on the minimum wage
-    as of
-
-    January 1, 2026.
+    the calculation of its coefficient are based on the minimum wage as of
+    January 1.
 
 
     **In Mayotte**, the RGDU follows the same formula but uses its own scale: it
@@ -11809,11 +11806,10 @@ salarié . cotisations . exonérations . RGDU:
     rémunération égale à 3 Smic.
 
 
-    Malgré l’augmentation du Smic au 1er juin 2026, l’éligibilité à la RGDU et
+    Malgré les augmentations du Smic en cours d’année, l’éligibilité à la RGDU
+    et
 
-    le calcul de son coefficient continuent de se baser sur la valeur du Smic au
-
-    1er janvier 2026.
+    le calcul de son coefficient se basent sur la valeur du Smic au 1er janvier.
 
 
     **À Mayotte**, la RGDU suit la même formule mais un barème propre : elle
@@ -11963,12 +11959,13 @@ salarié . cotisations . exonérations . lodeom . montant:
 
         - The minimum wage is prorated based on hours worked in cases of
           part-time work or overtime;
-        - The minimum wage is prorated for incomplete months of work, taking
-          into account compensation components not affected by the absence (such as
+        - The minimum wage is prorated in the case of an incomplete month of
+        work, taking
+          into account compensation components not affected by this absence (such as
           bonuses);
-        - Despite the increase in the minimum wage effective June 1, the value
-        used is still
-          that of January 1, 2026, except in Mayotte.
+        - Despite increases in the minimum wage during the year, the value used
+        is
+          that as of January 1, except in Mayotte.
       description.fr: >
         Montant du Smic utilisé dans le calcul de l’exonération Lodeom, pour le
 
@@ -11984,9 +11981,9 @@ salarié . cotisations . exonérations . lodeom . montant:
         - Le Smic est proratisé en cas de mois de travail incomplet, en tenant
           compte des éléments de rémunérations non impactés par cette absence (comme
           les primes) ;
-        - Malgré l’augmentation du Smic au 1er juin, la valeur utilisée est
-        toujours
-          celle du 1er janvier 2026, sauf à Mayotte.
+        - Malgré les augmentations du Smic en cours d’année, la valeur utilisée
+        est
+          celle du 1er janvier, sauf à Mayotte.
       titre.en: '[automatic] minimum wage'
       titre.fr: smic
   titre.en: '[automatic] exemption amount'
