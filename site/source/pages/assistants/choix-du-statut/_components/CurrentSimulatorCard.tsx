@@ -1,13 +1,12 @@
 import Engine from 'publicodes'
 import { Trans } from 'react-i18next'
 
+import { SimulateurCard } from '@/components/SimulateurCard'
 import { Body, Emoji, Grid, Intro, Message } from '@/design-system'
 import { DottedName } from '@/domaine/publicodes/DottedName'
 import { useSimulatorsMetadata } from '@/hooks/useSimulatorsMetadata'
 import { SimulatorsMetadata } from '@/pages/simulateurs-et-assistants/metadata-src'
 import { useEngine } from '@/utils/publicodes/EngineContext'
-
-import { SimulateurCard } from './SimulateurCard'
 
 export function CurrentSimulatorCard() {
 	const dirigeantSimulateur = infereSimulateurRevenuFromSituation(useEngine())
@@ -25,7 +24,7 @@ export function CurrentSimulatorCard() {
 			}}
 		>
 			<Message border={false} type="info">
-				<Trans i18nKey="components.current-simulator-card.entreprise-non-traitée">
+				<Trans i18nKey="pages.assistants.choix-statut.résultat.aucun-simulateur">
 					<Intro>
 						Il n'existe pas encore de simulateur de revenu pour votre type
 						d'entreprise sur ce site.
