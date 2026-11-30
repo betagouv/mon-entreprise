@@ -101,6 +101,7 @@ const networkFirstAPI = new Route(
 	({ sameOrigin, url }) => {
 		return (
 			(!sameOrigin && url.hostname === 'geo.api.gouv.fr') ||
+			(!sameOrigin && url.hostname === 'open.urssaf.fr') ||
 			(sameOrigin && /data\/.*\.json$/.test(url.pathname))
 		)
 	},

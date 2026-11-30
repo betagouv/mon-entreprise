@@ -266,10 +266,10 @@ describe('Choix du dispositif d’exonération dans le simulateur salarié', () 
 			if (String(adresse).startsWith('https://geo.api.gouv.fr/communes')) {
 				return Promise.resolve(apiDesCommunes(String(adresse)))
 			}
-			if (
-				String(adresse).includes('versement-mobilit') ||
-				String(adresse).includes('taux-collectifs')
-			) {
+			if (String(adresse).includes('table_taux_vmrr')) {
+				return Promise.resolve(Response.json({ results: [] }))
+			}
+			if (String(adresse).includes('taux-collectifs')) {
 				return Promise.resolve(Response.json({}))
 			}
 
