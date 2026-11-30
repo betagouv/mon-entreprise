@@ -4,7 +4,7 @@ import { css, styled } from 'styled-components'
 
 import {
 	Commune,
-	fetchCommuneDetails,
+	fetchCommuneWithTauxVersementMobilité,
 	SearchCommune,
 	searchCommunes,
 } from '@/api/commune'
@@ -49,14 +49,12 @@ export default function Select({ onChange, value, id }: SelectCommuneProps) {
 			setSearchResults(null)
 			setName(formatCommune(commune))
 			try {
-				const communeWithDetails = await fetchCommuneDetails(
-					commune['code commune'],
-					commune['code postal']
-				)
-				if (!communeWithDetails) {
+				const communeWithTauxVersementMobilité =
+					await fetchCommuneWithTauxVersementMobilité(commune)
+				if (!communeWithTauxVersementMobilité) {
 					return
 				}
-				onChange(communeWithDetails)
+				onChange(communeWithTauxVersementMobilité)
 			} catch (error) {
 				// eslint-disable-next-line no-console
 				console.warn(

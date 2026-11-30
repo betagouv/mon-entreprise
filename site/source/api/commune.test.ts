@@ -1,6 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { searchCommunes, type ApiCommuneJson } from './commune'
+import {
+	getTauxEnVigueur,
+	searchCommunes,
+	type ApiCommuneJson,
+} from './commune'
 
 const communes: Array<ApiCommuneJson> = [
 	{
@@ -134,5 +138,63 @@ describe('searchCommunes', () => {
 			expect.objectContaining({ département: 'Bas-Rhin' }),
 			expect.objectContaining({ département: 'Guadeloupe' }),
 		])
+	})
+})
+
+describe('getTauxEnVigueur', () => {
+	it('retourne le taux en vigueur quand il a une date de fin', () => {
+		const year = new Date().getFullYear()
+		const results = [
+			{
+				date_debut: `${year - 1}0101`,
+				date_fin: `${year - 1}1231`,
+				taux_vm: 1,
+			},
+			{
+				date_debut: `${year}0101`,
+				date_fin: `${year}1231`,
+				taux_vm: 2,
+			},
+			{
+				date_debut: `${year + 1}0101`,
+				date_fin: `${year + 1}1231`,
+				taux_vm: 3,
+			},
+			{
+				date_debut: `${year + 2}0101`,
+				date_fin: null,
+				taux_vm: 3,
+			},
+		]
+
+		expect(getTauxEnVigueur(results)).toBe(2)
+	})
+
+	it('retourne le taux en vigueur quand il n’a pas de date de fin', () => {
+		const year = new Date().getFullYear()
+		const results = [
+			{
+				date_debut: `${year - 1}0101`,
+				date_fin: `${year - 1}1231`,
+				taux_vm: 1,
+			},
+			{
+				date_debut: `${year}0101`,
+				date_fin: null,
+				taux_vm: 2,
+			},
+			{
+				date_debut: `${year + 1}0101`,
+				date_fin: `${year + 1}1231`,
+				taux_vm: 3,
+			},
+			{
+				date_debut: `${year + 2}0101`,
+				date_fin: null,
+				taux_vm: 3,
+			},
+		]
+
+		expect(getTauxEnVigueur(results)).toBe(2)
 	})
 })
