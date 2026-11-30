@@ -58,7 +58,9 @@ protection sociale . retraite . complémentaire . valeur du point:
       alors: 1.3498 €/an/point
     - si: date < 11/2024
       alors: 1.4159 €/an/point
-    - sinon: 1.4386 €/an/point
+    - si: date < 11/2026
+      alors: 1.4386 €/an/point
+    - sinon: 1.4587 €/an/point
   note:
     La revalorisation de la valeur du point a lieu au 1er novembre, et non au
     1er janvier.

@@ -360,7 +360,9 @@ protection sociale . retraite . complémentaire . AGIRC ARRCO:
           alors: 1.3498 €/an/point
         - si: date < 11/2024
           alors: 1.4159 €/an/point
-        - sinon: 1.4386 €/an/point
+        - si: date < 11/2026
+          alors: 1.4386 €/an/point
+        - sinon: 1.4587 €/an/point
       références:
         'Agirc-Arrco : Paramètres du régime': https://www.agirc-arrco.fr/nos-etudes-et-publications/documentation-institutionnelle/parametres-et-donnees-statistiques/
 
