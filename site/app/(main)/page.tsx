@@ -74,8 +74,8 @@ export default function Home() {
 				</Grid>
 			</ExplorerLesStatutsContainer>
 
-			<ListeDesOutilsContainer>
-				<ListeDesOutils>
+			<ListeDesStatutsContainer>
+				<BlocListeDesStatuts>
 					<TitreDeSection>
 						{t('pages.landing.section.by-status', 'Par statut')}
 					</TitreDeSection>
@@ -232,8 +232,8 @@ export default function Home() {
 							{...simulators['location-de-logement-meublé']}
 						/>
 					</Grid>
-				</ListeDesOutils>
-			</ListeDesOutilsContainer>
+				</BlocListeDesStatuts>
+			</ListeDesStatutsContainer>
 
 			<QuiSommesNous imgSrc="/images/home-about-decorative.svg" />
 		</>
@@ -252,11 +252,11 @@ const ExplorerLesStatutsContainer = styled(Container)`
 	padding-bottom: ${({ theme }) => theme.spacings.xxl};
 `
 
-const ListeDesOutilsContainer = styled(Container)`
+const ListeDesStatutsContainer = styled(Container)`
 	margin-bottom: ${({ theme }) => theme.spacings.xl};
 `
 
-const ListeDesOutils = styled.div`
+const BlocListeDesStatuts = styled.div`
 	display: flex;
 	flex-direction: column;
 	row-gap: ${({ theme }) => theme.spacings.lg};
