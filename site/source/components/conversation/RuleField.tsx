@@ -22,10 +22,10 @@ const QUANTITY_FIELD = '<QuantityField />'
 const SELECT_ATMP = '<SelectAtmp />'
 const SELECT_COMMUNE = '<SelectCommune />'
 
-export const RADIO_GROUP = '<RadioGroup />'
-export const YES_OR_NO_TOGGLE_GROUP = '<YesOrNoToggleGroup />'
+const RADIO_GROUP = '<RadioGroup />'
+const YES_OR_NO_TOGGLE_GROUP = '<YesOrNoToggleGroup />'
 
-export function getRuleFieldNature(
+function getRuleFieldNature(
 	rule: RuleNode,
 	evaluationUnit: Unit | undefined,
 	evaluationType: string | null | undefined,
@@ -56,6 +56,17 @@ export function getRuleFieldNature(
 		return QUANTITY_FIELD
 
 	return 'Nature non déterminée'
+}
+
+export function estUnGroupeDeChoix(
+	rule: RuleNode,
+	evaluationUnit: Unit | undefined,
+	evaluationType: string | null | undefined,
+	value: ValeurPublicodes | undefined
+): boolean {
+	return [RADIO_GROUP, YES_OR_NO_TOGGLE_GROUP].includes(
+		getRuleFieldNature(rule, evaluationUnit, evaluationType, value)
+	)
 }
 
 type RuleFieldProps = {
@@ -95,14 +106,7 @@ export function RuleField({
 
 	const value = O.getOrUndefined(decodedEvaluation)
 
-	const ruleFieldNature = getRuleFieldNature(
-		rule,
-		evaluationUnit,
-		evaluationType,
-		value
-	)
-
-	if ([RADIO_GROUP, YES_OR_NO_TOGGLE_GROUP].includes(ruleFieldNature)) {
+	if (estUnGroupeDeChoix(rule, evaluationUnit, evaluationType, value)) {
 		return (
 			<Fieldset>
 				<StyledLegend>
