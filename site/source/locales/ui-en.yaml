@@ -718,8 +718,8 @@ pages:
             subject: income
             title: Calculate Your Income
           title: Your Income
-          warning: You are about to exceed the micro-enterprise <2> revenue</2> cap
-            <2>(<1> </1> ).</2>
+          warning: You are about to <1>exceed the threshold</1> for a micro-enterprise
+            <4>(<1> </1> in revenue).</4>
         santé:
           arrêt:
             body: "Regardless of your employment status, you will have a <2>3-day waiting
@@ -728,8 +728,7 @@ pages:
             footer: To be eligible, you must have made contributions for at least
               <2><0></0></2>
             h4: Sick Leave
-            warning: Your <1>compensation</1> is <4>too low</4> to qualify for sick
-              leave.
+            warning: Your <1>compensation</1> is <4>too low</4> to qualify for sick leave.
           atmp:
             body: "In the event<1>of a work-related accident</1>, a <4>occupational
               illness</4> , or a <7>commuting accident</7>, you will receive
@@ -1586,10 +1585,6 @@ pages:
       détail:
         aucun: Please enter a revenue amount to view the details.
       items:
-        gestion:
-          conjoint:
-            assimilé-salarié: Spouse who is a partner or employee
-            auto-entrepreneur: Spouse who is a co-worker
         parentalité:
           adoption:
             body: In addition to your daily allowance, you may also be entitled to an
@@ -1697,7 +1692,8 @@ pages:
             footer: To be eligible, you must have made contributions for at least
               <2>{{délaiAttente}}</2>
             h4: Sick leave
-            warning: Your <1>salary</1> is <4>too low</4> to benefit from sick leave.
+            warning: Your <1>compensation</1> is <3>too low</3> to qualify for sick
+              leave.
           atmp:
             body: "In the event of an<1>accident at work</1>, <4>occupational illness</4> or
               an <7>accident on the way to or from work</7>, you will receive
@@ -1813,8 +1809,8 @@ pages:
           practices. </0><1>This is because these professions are subject to
           specific rules and have access to a dedicated legal structure:
           professional service companies (SEL).</1><2><0>Learn more</0> </2>"
-        auto-entrepreneur: You are about to exceed the micro-enterprise threshold
-          ({{montant}} in revenue).
+        auto-entrepreneur: You are about to <2>exceed the micro-enterprise revenue
+          threshold</2> ({{montant}} in revenue).
     cotisation-maladie-frontalier-suisse:
       documentation:
         décomposition:

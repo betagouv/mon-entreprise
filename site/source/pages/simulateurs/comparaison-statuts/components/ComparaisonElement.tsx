@@ -12,12 +12,13 @@ import {
 } from '@/domaine/MontantRecurrent'
 import { arrondirÀLUnité, quantitéToString } from '@/domaine/Quantite'
 
+import WarningTooltip from './WarningTooltip'
+
 type Props = {
 	comparaison: Array<{
 		statut: StatutType
 		valeur?: MontantDocumenté | QuantitéDocumentée
 		valeurSecondaire?: MontantDocumenté | QuantitéDocumentée
-		warning?: ReactNode
 		footer?: ReactNode
 	}>
 	convertisseur?: (m: MontantRécurrent) => MontantRécurrent
@@ -50,7 +51,7 @@ export const ComparaisonÉlément = ({
 	return (
 		<Grid container spacing={4} as={Ul}>
 			{comparaison.map(
-				({ statut, valeur, valeurSecondaire, warning, footer }, index) => {
+				({ statut, valeur, valeurSecondaire, footer }, index) => {
 					const isApplicable = !!valeur
 
 					return (
@@ -78,7 +79,9 @@ export const ComparaisonÉlément = ({
 													<InfoIcon />
 												</DocumentationLink>
 											</DocumentationLinkContainer>
-											{warning}
+											{valeur.warning && (
+												<WarningTooltip tooltip={valeur.warning} />
+											)}
 										</StyledDiv>
 									)}
 								</StatusCard.Titre>

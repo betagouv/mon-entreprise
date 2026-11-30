@@ -8,7 +8,7 @@ import { PublicodesDoc } from '@/components/documentation'
 import { Strong } from '@/design-system'
 import { documentationPublicodes } from '@/domaine/documentation/documentationPublicodes'
 import { PublicodesAdapter } from '@/domaine/engine/PublicodesAdapter'
-import { Montant } from '@/domaine/Montant'
+import { Montant, montantToString } from '@/domaine/Montant'
 import { euros } from '@/domaine/MontantPonctuel'
 import {
 	eurosParAn,
@@ -24,6 +24,7 @@ import {
 } from '@/domaine/Quantite'
 import { engineFactory } from '@/utils/publicodes/engineFactory'
 
+import { avecAvertissementSiAucuneIndemnité } from './AvertissementIndemnitesArretMaladie'
 import { ModèleComparable, ValeurDocumentée } from './modeleComparable'
 import { initialSituationComparée, SituationComparée } from './situation'
 
@@ -185,22 +186,43 @@ export const ModèleAutoEntrepreneur: ModèleComparable = {
 			},
 		},
 
-		revenu: () => ({
-			bénéfice: valeurDocumentée(
-				'dirigeant . rémunération . totale',
-				eurosParMois(0)
-			),
-			revenuNet: valeurDocumentée(
-				'dirigeant . rémunération . net',
-				eurosParMois(0),
-				'€/mois'
-			),
-			revenuNetAprèsImpôt: valeurDocumentée(
-				'dirigeant . rémunération . net . après impôt',
-				eurosParMois(0),
-				'€/mois'
-			),
-		}),
+		revenu: () => {
+			const seuilMicro = getSeuilMicro()
+
+			return {
+				bénéfice: valeurDocumentée(
+					'dirigeant . rémunération . totale',
+					eurosParMois(0)
+				),
+				revenuNet: valeurDocumentée(
+					'dirigeant . rémunération . net',
+					eurosParMois(0),
+					'€/mois'
+				),
+				revenuNetAprèsImpôt: {
+					...valeurDocumentée(
+						'dirigeant . rémunération . net . après impôt',
+						eurosParMois(0),
+						'€/mois'
+					),
+					...(seuilMicro
+						? {
+								warning: (
+									<Trans
+										i18nKey="pages.simulateurs.comparaison-statuts.warning.auto-entrepreneur"
+										shouldUnescape
+									>
+										Vous allez{' '}
+										<Strong>dépasser le plafond de la micro-entreprise</Strong>{' '}
+										({{ montant: montantToString(seuilMicro) }} de chiffre
+										d’affaires).
+									</Trans>
+								),
+							}
+						: {}),
+				},
+			}
+		},
 
 		dépenses: () => ({
 			cotisations: valeurDocumentée(
@@ -237,9 +259,11 @@ export const ModèleAutoEntrepreneur: ModèleComparable = {
 
 		maladie: () => ({
 			documentation: documentation('protection sociale . maladie'),
-			indemnitésArrêtMaladie: valeurDocumentée(
-				'protection sociale . maladie . arrêt maladie',
-				eurosParJour(0)
+			indemnitésArrêtMaladie: avecAvertissementSiAucuneIndemnité(
+				valeurDocumentée(
+					'protection sociale . maladie . arrêt maladie',
+					eurosParJour(0)
+				)
 			),
 			délaiAttente: valeurDocumentée(
 				"protection sociale . maladie . arrêt maladie . délai d'attente",
@@ -290,45 +314,36 @@ export const ModèleAutoEntrepreneur: ModèleComparable = {
 				euros(0)
 			),
 		}),
-
-		// gestion: () => {
-		// 	return {
-		// 		coûtsDeCréation: euros(0),
-		// 		statutConjointe: (t: TFunction) => t('pages.simulateurs.comparaison-statuts.items.gestion.conjoint.auto-entrepreneur', 'Conjoint collaborateur / Conjointe collaboratrice'),
-		// 	}
-		// },
-
-		warning: () => {
-			let seuilMicro
-
-			if (engine) {
-				const seuilMicroEstDépassé = !!engine.evaluate(
-					"entreprise . chiffre d'affaires . seuil micro . dépassé"
-				).nodeValue
-
-				if (seuilMicroEstDépassé) {
-					const estActivitéLibérale =
-						String(
-							engine.evaluate('entreprise . activité . nature').nodeValue
-						) === 'libérale'
-					const estActivitéDeTypeService =
-						String(
-							engine.evaluate('entreprise . activités . service ou vente')
-								.nodeValue
-						) === 'service'
-					const calculMontantSeuil = engine.evaluate(
-						estActivitéLibérale || estActivitéDeTypeService
-							? "entreprise . chiffre d'affaires . seuil micro . libérale"
-							: "entreprise . chiffre d'affaires . seuil micro . total"
-					)
-
-					seuilMicro = O.getOrThrow(
-						PublicodesAdapter.decode(calculMontantSeuil)
-					) as Montant<'€/an'>
-				}
-			}
-
-			return { seuilMicro }
-		},
 	},
+}
+
+const getSeuilMicro = () => {
+	let seuilMicro
+
+	if (engine) {
+		const seuilMicroEstDépassé = !!engine.evaluate(
+			"entreprise . chiffre d'affaires . seuil micro . dépassé"
+		).nodeValue
+
+		if (seuilMicroEstDépassé) {
+			const estActivitéLibérale =
+				String(engine.evaluate('entreprise . activité . nature').nodeValue) ===
+				'libérale'
+			const estActivitéDeTypeService =
+				String(
+					engine.evaluate('entreprise . activités . service ou vente').nodeValue
+				) === 'service'
+			const calculMontantSeuil = engine.evaluate(
+				estActivitéLibérale || estActivitéDeTypeService
+					? "entreprise . chiffre d'affaires . seuil micro . libérale"
+					: "entreprise . chiffre d'affaires . seuil micro . total"
+			)
+
+			seuilMicro = O.getOrThrow(
+				PublicodesAdapter.decode(calculMontantSeuil)
+			) as Montant<'€/an'>
+		}
+	}
+
+	return seuilMicro
 }

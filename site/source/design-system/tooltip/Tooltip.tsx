@@ -90,6 +90,7 @@ const StyledTooltip = styled.span.withConfig({
 	font-family: ${({ theme }) => theme.fonts.main};
 	font-size: ${({ theme }) => theme.fontSizes.min};
 	line-height: ${({ theme }) => theme.lineHeights.sm};
+	font-weight: initial;
 	color: ${({ theme }) => theme.colors.extended.grey[100]};
 	background: ${({ theme }) => theme.colors.extended.grey[800]};
 	border: 1px solid

@@ -750,8 +750,8 @@ pages:
             subject: le revenu
             title: Calculer vos revenus
           title: Vos revenus
-          warning: Vous allez dépasser le plafond de la micro-entreprise <2>(<1></1> de
-            chiffre d’affaires).</2>
+          warning: Vous allez <1>dépasser le plafond</1> de la micro-entreprise
+            <4>(<1></1> de chiffre d’affaires).</4>
         santé:
           arrêt:
             body: "Pour tous les statuts, vous aurez un <2>délai de carence de 3 jours</2>.
@@ -1656,10 +1656,6 @@ pages:
       détail:
         aucun: Veuillez renseigner un chiffre d’affaires pour afficher les détails.
       items:
-        gestion:
-          conjoint:
-            assimilé-salarié: Conjoint associé ou salarié / Conjointe associée ou salariée
-            auto-entrepreneur: Conjoint collaborateur / Conjointe collaboratrice
         parentalité:
           adoption:
             body: En plus des indemnités journalières, vous pouvez aussi prétendre à une
@@ -1770,7 +1766,7 @@ pages:
             footer: Pour y prétendre, vous devez avoir cotisé au moins
               <2>{{délaiAttente}}</2>
             h4: Arrêt maladie
-            warning: Votre <1>rémunération</1> est <4>trop faible</4> pour bénéficier
+            warning: Votre <1>rémunération</1> est <3>trop faible</3> pour bénéficier
               d’arrêt maladie.
           atmp:
             body: "En cas d’<1>accident du travail</1>, de <4>maladie professionnelle</4> ou
@@ -1886,7 +1882,7 @@ pages:
           réglementées. </0><1>En effet, ces dernières sont soumises à des
           règles spécifiques, et ont accès à des statuts dédiés : les sociétés
           d'exercice libérale (SEL).</1><2><0>En savoir plus</0> </2>"
-        auto-entrepreneur: Vous allez dépasser le plafond de la micro-entreprise
+        auto-entrepreneur: Vous allez <2>dépasser le plafond de la micro-entreprise</2>
           ({{montant}} de chiffre d’affaires).
     cotisation-maladie-frontalier-suisse:
       documentation:
