@@ -18,14 +18,6 @@ import {
 	quantitéToString,
 } from '@/domaine/Quantite'
 
-export const getGridSizes = (numberOptions: number, total: number) => {
-	return {
-		xs: 12,
-		// sm: total === 2 ? 6 : 12,
-		lg: (12 / total) * numberOptions,
-	}
-}
-
 type Props = {
 	comparaison: Array<{
 		statut: StatutType
