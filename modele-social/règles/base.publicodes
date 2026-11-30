@@ -67,9 +67,8 @@ SMIC:
     - durée légale du travail . mensuelle
     - SMIC . horaire
   références:
-    Article 1 du Décret n° 2025-1228 du 17 décembre 2025 portant relèvement du salaire minimum de croissance: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000053044705
-    Article 1 du Décret n° 2024-951 du 23 octobre 2024 portant relèvement du salaire minimum de croissance: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000050393533
-    Article 1 du Décret n° 2023-1216 du 20 décembre 2023 portant relèvement du salaire minimum de croissance: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000048632880
+    Montant du Smic: https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/montant-smic.html
+    Smic (salaire minimum interprofessionnel de croissance): https://www.service-public.gouv.fr/particuliers/vosdroits/F2300
 
 SMIC . net imposable:
   titre global: SMIC net imposable
@@ -87,6 +86,8 @@ SMIC . horaire:
     - si: établissement . commune . département . outre-mer . Mayotte
       alors:
         variations:
+          - si: date >= 12/2026
+            alors: 9.71 €/heure
           - si: date >= 06/2026
             alors: 9.56 €/heure
           - si: date >= 01/2026
@@ -111,6 +112,8 @@ SMIC . horaire:
             alors: 7.74 €/heure
     - sinon:
         variations:
+          - si: date >= 12/2026
+            alors: 12.51 €/heure
           - si: date >= 06/2026
             alors: 12.31 €/heure
           - si: date >= 01/2026
@@ -138,9 +141,6 @@ SMIC . horaire:
     de chaque année. Toutefois une revalorisation doit intervenir en cours
     d'année si l'indice des prix de référence a augmenté de 2% ou plus depuis la
     dernière revalorisation du SMIC.
-  références:
-    Smic (salaire minimum de croissance): https://www.service-public.fr/particuliers/vosdroits/F2300
-    Arrêté du 26 avril 2023 relatif au relèvement du salaire minimum de croissance: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000047495817
 
   avec:
     début d'année:

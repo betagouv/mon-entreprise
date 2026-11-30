@@ -574,8 +574,8 @@ salarié . cotisations . exonérations . lodeom . montant:
         - Le Smic est proratisé en cas de mois de travail incomplet, en tenant
           compte des éléments de rémunérations non impactés par cette absence (comme
           les primes) ;
-        - Malgré l’augmentation du Smic au 1er juin, la valeur utilisée est toujours
-          celle du 1er janvier 2026, sauf à Mayotte.
+        - Malgré les augmentations du Smic en cours d’année, la valeur utilisée est
+          celle du 1er janvier, sauf à Mayotte.
       # source Smic à utiliser à Mayotte : mail interne du 18/09/2026 de F.M.
       références:
         Détermination de la valeur du SMIC à retenir: https://boss.gouv.fr/portail/accueil/exonerations/exonerations-zonees.html#titre-chapitre-5--exonerations-applica-section-3--modalites-dapplicatio-b-determination-de-la-valeur-du

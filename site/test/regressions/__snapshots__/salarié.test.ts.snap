@@ -48,7 +48,7 @@ salarié . rémunération . net . à payer avant impôt: 2353"
 exports[`calculate simulations-salarié > JEI 2`] = `
 "salarié . contrat . salaire brut: 20000
 salarié . contrat . salaire brut . équivalent temps plein: null
-salarié . coût total employeur: 26405
+salarié . coût total employeur: 26377
 salarié . rémunération . contrôle minimum: null
 salarié . rémunération . net . payé après impôt: 11017
 salarié . rémunération . net . à payer avant impôt: 15966
@@ -59,10 +59,10 @@ Notifications affichées : salarié . contrat . salaire brut . contrôle salaire
 exports[`calculate simulations-salarié > activité partielle 1`] = `
 "salarié . contrat . salaire brut: 1560
 salarié . contrat . salaire brut . équivalent temps plein: null
-salarié . coût total employeur: 176
+salarié . coût total employeur: 200
 salarié . rémunération . contrôle minimum: true
-salarié . rémunération . net . payé après impôt: 1456
-salarié . rémunération . net . à payer avant impôt: 1456
+salarié . rémunération . net . payé après impôt: 1480
+salarié . rémunération . net . à payer avant impôt: 1480
 
 Notifications affichées : salarié . rémunération . contrôle minimum . smic"
 `;
@@ -166,8 +166,8 @@ exports[`calculate simulations-salarié > apprentissage 1`] = `
 salarié . contrat . salaire brut . équivalent temps plein: null
 salarié . coût total employeur: 1131
 salarié . rémunération . contrôle minimum: null
-salarié . rémunération . net . payé après impôt: 1360
-salarié . rémunération . net . à payer avant impôt: 1360"
+salarié . rémunération . net . payé après impôt: 1363
+salarié . rémunération . net . à payer avant impôt: 1363"
 `;
 
 exports[`calculate simulations-salarié > apprentissage 2`] = `
@@ -175,8 +175,8 @@ exports[`calculate simulations-salarié > apprentissage 2`] = `
 salarié . contrat . salaire brut . équivalent temps plein: null
 salarié . coût total employeur: 3132
 salarié . rémunération . contrôle minimum: null
-salarié . rémunération . net . payé après impôt: 2152
-salarié . rémunération . net . à payer avant impôt: 2152"
+salarié . rémunération . net . payé après impôt: 2155
+salarié . rémunération . net . à payer avant impôt: 2155"
 `;
 
 exports[`calculate simulations-salarié > avantages 1`] = `
@@ -273,7 +273,7 @@ exports[`calculate simulations-salarié > cdd 5`] = `
 salarié . contrat . salaire brut . équivalent temps plein: null
 salarié . coût total employeur: 3576
 salarié . rémunération . contrôle minimum: null
-salarié . rémunération . net . payé après impôt: 1815
+salarié . rémunération . net . payé après impôt: 1830
 salarié . rémunération . net . à payer avant impôt: 1871
 
 Notifications affichées : salarié . convention collective . avertissement convention collective, salarié . contrat . CDD . information"
@@ -327,37 +327,37 @@ salarié . rémunération . net . à payer avant impôt: 1561"
 exports[`calculate simulations-salarié > frais pro - DFS 1`] = `
 "salarié . contrat . salaire brut: 2000
 salarié . contrat . salaire brut . équivalent temps plein: null
-salarié . coût total employeur: 2121
+salarié . coût total employeur: 2151
 salarié . rémunération . contrôle minimum: null
-salarié . rémunération . net . payé après impôt: 1576
-salarié . rémunération . net . à payer avant impôt: 1576"
+salarié . rémunération . net . payé après impôt: 1573
+salarié . rémunération . net . à payer avant impôt: 1573"
 `;
 
 exports[`calculate simulations-salarié > frais pro - DFS 2`] = `
 "salarié . contrat . salaire brut: 2000
 salarié . contrat . salaire brut . équivalent temps plein: null
-salarié . coût total employeur: 2121
+salarié . coût total employeur: 2151
 salarié . rémunération . contrôle minimum: null
-salarié . rémunération . net . payé après impôt: 1576
-salarié . rémunération . net . à payer avant impôt: 1576"
+salarié . rémunération . net . payé après impôt: 1573
+salarié . rémunération . net . à payer avant impôt: 1573"
 `;
 
 exports[`calculate simulations-salarié > frais pro - DFS 3`] = `
 "salarié . contrat . salaire brut: 2000
 salarié . contrat . salaire brut . équivalent temps plein: null
-salarié . coût total employeur: 2121
+salarié . coût total employeur: 2151
 salarié . rémunération . contrôle minimum: null
-salarié . rémunération . net . payé après impôt: 1576
-salarié . rémunération . net . à payer avant impôt: 1576"
+salarié . rémunération . net . payé après impôt: 1573
+salarié . rémunération . net . à payer avant impôt: 1573"
 `;
 
 exports[`calculate simulations-salarié > frais pro - DFS 4`] = `
 "salarié . contrat . salaire brut: 2000
 salarié . contrat . salaire brut . équivalent temps plein: null
-salarié . coût total employeur: 2121
+salarié . coût total employeur: 2151
 salarié . rémunération . contrôle minimum: null
-salarié . rémunération . net . payé après impôt: 1576
-salarié . rémunération . net . à payer avant impôt: 1576"
+salarié . rémunération . net . payé après impôt: 1573
+salarié . rémunération . net . à payer avant impôt: 1573"
 `;
 
 exports[`calculate simulations-salarié > frais pro - DFS 5`] = `
@@ -372,10 +372,10 @@ salarié . rémunération . net . à payer avant impôt: 1561"
 exports[`calculate simulations-salarié > frais pro - DFS 6`] = `
 "salarié . contrat . salaire brut: 1700
 salarié . contrat . salaire brut . équivalent temps plein: null
-salarié . coût total employeur: 1821
+salarié . coût total employeur: 1851
 salarié . rémunération . contrôle minimum: true
-salarié . rémunération . net . payé après impôt: 1305
-salarié . rémunération . net . à payer avant impôt: 1305
+salarié . rémunération . net . payé après impôt: 1301
+salarié . rémunération . net . à payer avant impôt: 1301
 
 Notifications affichées : salarié . rémunération . contrôle minimum . smic"
 `;
@@ -799,7 +799,7 @@ Notifications affichées : salarié . contrat . salaire brut . contrôle salaire
 exports[`calculate simulations-salarié > impôt sur le revenu 6`] = `
 "salarié . contrat . salaire brut: 3000
 salarié . contrat . salaire brut . équivalent temps plein: null
-salarié . coût total employeur: 3657
+salarié . coût total employeur: 3642
 salarié . rémunération . contrôle minimum: null
 salarié . rémunération . net . payé après impôt: 2601
 salarié . rémunération . net . à payer avant impôt: 2657
@@ -828,30 +828,30 @@ salarié . rémunération . net . à payer avant impôt: 2353"
 `;
 
 exports[`calculate simulations-salarié > inversions 1`] = `
-"salarié . contrat . salaire brut: 1873
+"salarié . contrat . salaire brut: 2407
 salarié . contrat . salaire brut . équivalent temps plein: null
-salarié . coût total employeur: 2000
+salarié . coût total employeur: 3000
 salarié . rémunération . contrôle minimum: null
-salarié . rémunération . net . payé après impôt: 1461
-salarié . rémunération . net . à payer avant impôt: 1461"
+salarié . rémunération . net . payé après impôt: 1827
+salarié . rémunération . net . à payer avant impôt: 1884"
 `;
 
 exports[`calculate simulations-salarié > inversions 2`] = `
-"salarié . contrat . salaire brut: 2554
+"salarié . contrat . salaire brut: 3818
 salarié . contrat . salaire brut . équivalent temps plein: null
-salarié . coût total employeur: 3257
+salarié . coût total employeur: 5300
 salarié . rémunération . contrôle minimum: null
-salarié . rémunération . net . payé après impôt: 1927
-salarié . rémunération . net . à payer avant impôt: 2000"
+salarié . rémunération . net . payé après impôt: 2765
+salarié . rémunération . net . à payer avant impôt: 3000"
 `;
 
 exports[`calculate simulations-salarié > inversions 3`] = `
-"salarié . contrat . salaire brut: 2667
+"salarié . contrat . salaire brut: 4257
 salarié . contrat . salaire brut . équivalent temps plein: null
-salarié . coût total employeur: 3452
+salarié . coût total employeur: 5974
 salarié . rémunération . contrôle minimum: null
-salarié . rémunération . net . payé après impôt: 2000
-salarié . rémunération . net . à payer avant impôt: 2090"
+salarié . rémunération . net . payé après impôt: 3000
+salarié . rémunération . net . à payer avant impôt: 3345"
 `;
 
 exports[`calculate simulations-salarié > lodeom 1`] = `
