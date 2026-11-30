@@ -108,10 +108,14 @@ Pour ajouter un nouveau simulateur, il faut :
 -   Créer un fichier `metadata.ts` dans ce dossier, qui contient les informations reliées au simulateur (nom, description, icône, etc.). Le type est [PageMetadata](./source/domaine/PageMetadata.ts). **[Voir un exemple](./source/simulateurs/salarié/metadata.ts)**
 -   Créer la config de simulation dans le fichier `simulationConfig.ts`. Cette dernière contient la situation Publicodes et les paramètres pour configurer le simulateur. **[Voir un exemple](./source/simulateurs/salarié/simulationConfig.ts)**
 -   Exposer le composant du simulateur dans l'`index.ts` de ce dossier : c'est l'API publique du module, le reste en est privé (voir l'[ADR sur les frontières de modules](../adr/ADR-2025-05-29-module-boundaries.md)). L'`index.ts` n'exporte **que** le composant : les données pures (`metadata.ts`, `opengraph.ts`, `simulationConfig.ts`) s'importent par leur propre chemin, sinon un consommateur qui ne veut qu'une métadonnée charge tout le simulateur — ce qui casse le build `build:simulator-data`.
--   Déclarer la route Vite dans `site/source/pages/simulateurs/index.tsx`, et la route Next dans `site/app/`.
+-   Déclarer la route Vite dans `site/source/pages/simulateurs/index.tsx`, et la route Next en créant `site/app/(main)/simulateurs/<chemin-fr>/page.tsx`. **[Voir un exemple](./app/(main)/simulateurs/salaire-brut-net/page.tsx)**
+-   Servir l'URL anglaise sous Next avec un fichier d'une ligne, `site/app/(main)/calculators/<chemin-en>/page.tsx`, qui réexporte la page française : `export { default, metadata } from '../../simulateurs/<chemin-fr>/page'`. Le `layout.tsx` de `calculators/` réexporte déjà celui de `simulateurs/`, il n'y a rien à y faire.
+-   Déclarer les URL équivalentes dans l'export `metadata` de la page française, via `alternates` : `canonical` sur le chemin de la langue servie, et `languages` avec les deux URL absolues construites depuis `environnement.urls`. C'est ce qui produit le `rel="canonical"` et les `hreflang` du HTML prérendu.
 -   Ajouter le simulateur sur la page /simulateurs-et-assistants, dans le fichier `site/source/pages/simulateurs-et-assistants/index.tsx`
 -   Ajouter le simulateur sur la page d'accueil Next, dans le fichier `site/app/(main)/page.tsx` : contrairement à l'accueil Vite, qui ne met en avant que quelques simulateurs, elle les liste tous.
 -   Ajouter une route pour le simulateur dans le fichier `sitePaths`, avec la version anglaise également.
+
+Les redirections entre les deux sites sont génériques : `site/next.config.mjs` renvoie vers l'autre site toute URL située sous une racine localisée de l'autre langue (`/simulateurs`, `/calculators`). Un nouveau simulateur n'y demande rien, sauf s'il introduit une nouvelle racine localisée.
 
 ### Redirections
 
