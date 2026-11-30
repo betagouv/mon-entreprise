@@ -3,11 +3,7 @@ import { useCallback, useId } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { IStyledComponent, styled } from 'styled-components'
 
-import {
-	getRuleFieldNature,
-	RADIO_GROUP,
-	YES_OR_NO_TOGGLE_GROUP,
-} from '@/components/conversation/RuleField'
+import { estUnGroupeDeChoix } from '@/components/conversation/RuleField'
 import RuleInput from '@/components/conversation/RuleInput'
 import { BoutonDeDocumentation } from '@/components/documentation/publicodes'
 import { FadeIn } from '@/components/ui/animate'
@@ -75,14 +71,11 @@ export function SimpleField({
 
 	const required = fromOuiNon(meta.requis)
 
-	const ruleFieldNature = getRuleFieldNature(
+	const estUnGroupe = estUnGroupeDeChoix(
 		rule,
 		evaluation.unit,
 		evaluation.nodeValue as string | null,
 		O.getOrUndefined(PublicodesAdapter.decode(evaluation))
-	)
-	const estUnGroupe = [RADIO_GROUP, YES_OR_NO_TOGGLE_GROUP].includes(
-		ruleFieldNature
 	)
 
 	const libellé = (
