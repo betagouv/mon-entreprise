@@ -2,7 +2,15 @@ import { Trans, useTranslation } from 'react-i18next'
 import { styled } from 'styled-components'
 
 import { useComparateur } from '@/contextes/comparateur'
-import { Body, ExternalLinkIcon, H4, Strong, StyledLink } from '@/design-system'
+import {
+	Body,
+	BodyWithoutMargins,
+	BodyWithoutTopMargin,
+	ExternalLinkIcon,
+	H4,
+	Strong,
+	StyledLink,
+} from '@/design-system'
 import { toEurosParMois } from '@/domaine/MontantRecurrent'
 
 import { ComparaisonÉlément } from './ComparaisonElement'
@@ -78,22 +86,22 @@ export const ComparaisonInvaliditéDécès = () => {
 			</H4>
 
 			<Trans i18nKey="pages.simulateurs.comparaison-statuts.items.prévoyance.invalidité.body">
-				<BodyNoMargin>
+				<BodyWithoutMargins>
 					Vous pouvez bénéficier d’une pension invalidité{' '}
 					<Strong>
 						en cas de maladie ou d’accident conduisant à une incapacité à
 						poursuivre votre activité professionnelle
 					</Strong>
 					.
-				</BodyNoMargin>
-				<BodyNoTopMargin>
+				</BodyWithoutMargins>
+				<BodyWithoutTopMargin>
 					Pour y prétendre, vous devez respecter{' '}
 					<BlackColoredLink href="https://www.service-public.fr/particuliers/vosdroits/F672">
 						certaines règles
 						<StyledExternalLinkIcon />
 					</BlackColoredLink>
 					.
-				</BodyNoTopMargin>
+				</BodyWithoutTopMargin>
 			</Trans>
 
 			<ComparaisonÉlément
@@ -211,13 +219,6 @@ const SmallSpan = styled.span`
 `
 const SmallerSpan = styled.span`
 	font-size: ${({ theme }) => theme.fontSizes.min};
-`
-
-const BodyNoTopMargin = styled(Body)`
-	margin-top: 0;
-`
-const BodyNoMargin = styled(Body)`
-	margin: 0;
 `
 
 const BlackColoredLink = styled(StyledLink)`

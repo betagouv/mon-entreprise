@@ -8,6 +8,7 @@ import { normalizeRuleName } from '@/components/utils/normalizeRuleName'
 import { Lodeom } from '@/contextes/salarié'
 import {
 	Body,
+	BodyWithoutTopMargin,
 	Button,
 	Grid,
 	RotatingChevronIcon,
@@ -106,14 +107,14 @@ export default function RéductionMois({
 			<StyledMonth>{monthName}</StyledMonth>
 			<GridContainer container spacing={2}>
 				<Grid item xs={7} sm={4}>
-					<StyledBody>
+					<BodyWithoutTopMargin>
 						<Strong>
 							{t(
 								'pages.simulateurs.lodeom.en-tête.rémunération',
 								'Rémunération brute'
 							)}
 						</Strong>
-					</StyledBody>
+					</BodyWithoutTopMargin>
 				</Grid>
 				<Grid item xs={5} sm={5}>
 					<RémunérationInput
@@ -129,38 +130,38 @@ export default function RéductionMois({
 
 			<GridContainer container spacing={2}>
 				<Grid item>
-					<StyledBody>
+					<BodyWithoutTopMargin>
 						<Strong>
 							{t(
 								'pages.simulateurs.lodeom.en-tête.exonération',
 								'Montant de l’exonération'
 							)}
 						</Strong>
-					</StyledBody>
+					</BodyWithoutTopMargin>
 				</Grid>
 				<Grid item>
-					<StyledBody>
+					<BodyWithoutTopMargin>
 						<MontantRéduction />
-					</StyledBody>
+					</BodyWithoutTopMargin>
 				</Grid>
 			</GridContainer>
 
 			{withRépartitionAndRégularisation && (
 				<GridContainer container spacing={2}>
 					<Grid item>
-						<StyledBody>
+						<BodyWithoutTopMargin>
 							<Strong>
 								{t(
 									'pages.simulateurs.lodeom.en-tête.régularisation',
 									'Régularisation'
 								)}
 							</Strong>
-						</StyledBody>
+						</BodyWithoutTopMargin>
 					</Grid>
 					<Grid item>
-						<StyledBody>
+						<BodyWithoutTopMargin>
 							<MontantRégularisation />
-						</StyledBody>
+						</BodyWithoutTopMargin>
 					</Grid>
 				</GridContainer>
 			)}
@@ -235,9 +236,6 @@ const StyledMonth = styled(Body)`
 const GridContainer = styled(Grid)`
 	align-items: baseline;
 	justify-content: space-between;
-`
-const StyledBody = styled(Body)`
-	margin-top: 0;
 `
 const StyledButton = styled(Button)`
 	white-space: nowrap;

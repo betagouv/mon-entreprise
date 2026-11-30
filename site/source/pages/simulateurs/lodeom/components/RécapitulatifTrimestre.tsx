@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { styled } from 'styled-components'
 
 import { Lodeom } from '@/contextes/salarié'
-import { Body, Grid } from '@/design-system'
+import { Body, BodyWithoutTopMargin, Grid } from '@/design-system'
 import Montant from '@/pages/simulateurs/lodeom/components/Montant'
 
 import { MobileContainer } from './MobileContainer'
@@ -107,7 +107,7 @@ export default function RécapitulatifTrimestre({
 			<StyledMonth>{label}</StyledMonth>
 			<GridContainer container spacing={2}>
 				<Grid item>
-					<StyledBody>
+					<BodyWithoutTopMargin>
 						{t(
 							'pages.simulateurs.lodeom.recap.header-réduction',
 							'Réduction calculée'
@@ -118,19 +118,19 @@ export default function RécapitulatifTrimestre({
 								{codeRéduction}
 							</>
 						)}
-					</StyledBody>
+					</BodyWithoutTopMargin>
 				</Grid>
 				<Grid item>
-					<StyledBody>
+					<BodyWithoutTopMargin>
 						<MontantRéduction />
-					</StyledBody>
+					</BodyWithoutTopMargin>
 				</Grid>
 			</GridContainer>
 
 			{withRépartitionAndRégularisation && (
 				<GridContainer container spacing={2}>
 					<Grid item>
-						<StyledBody>
+						<BodyWithoutTopMargin>
 							{t(
 								'pages.simulateurs.lodeom.recap.header-régularisation',
 								'Régularisation calculée'
@@ -141,12 +141,12 @@ export default function RécapitulatifTrimestre({
 									{codeRégularisation}
 								</>
 							)}
-						</StyledBody>
+						</BodyWithoutTopMargin>
 					</Grid>
 					<Grid item>
-						<StyledBody>
+						<BodyWithoutTopMargin>
 							<MontantRégularisation />
-						</StyledBody>
+						</BodyWithoutTopMargin>
 					</Grid>
 				</GridContainer>
 			)}
@@ -174,7 +174,4 @@ const StyledMonth = styled(Body)`
 const GridContainer = styled(Grid)`
 	align-items: center;
 	justify-content: space-between;
-`
-const StyledBody = styled(Body)`
-	margin-top: 0;
 `

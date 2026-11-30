@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { styled } from 'styled-components'
 
-import { Body } from '@/design-system'
+import { BodyWithoutMargins } from '@/design-system'
 import {
 	GroupeDeQuestionsPublicodes,
 	QuestionPublicodes,
@@ -42,12 +42,12 @@ export const ZoneDeSaisie = <S extends Situation = Situation>({
 
 	return (
 		<>
-			<BodyWithoutMargin>
+			<BodyWithoutMargins>
 				{t(
 					'components.simulateur.zone-de-saisie.info-mise-à-jour',
 					'Les données de simulations se mettront automatiquement à jour après la modification d’un champ.'
 				)}
-			</BodyWithoutMargin>
+			</BodyWithoutMargins>
 
 			<Container>
 				<LeftColumn onFocus={() => setAutoScrollToQuestions(true)}>
@@ -89,8 +89,4 @@ const RightColumn = styled.div`
 	@media (min-width: ${({ theme }) => theme.breakpointsWidth.lg}) {
 		width: calc(50% - ${({ theme }) => theme.spacings.md});
 	}
-`
-
-const BodyWithoutMargin = styled(Body)`
-	margin: 0;
 `

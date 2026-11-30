@@ -1,8 +1,14 @@
 import { Trans, useTranslation } from 'react-i18next'
-import { styled } from 'styled-components'
 
 import { useComparateur } from '@/contextes/comparateur'
-import { Body, H4, Link, Message, Strong } from '@/design-system'
+import {
+	Body,
+	BodyWithoutMargins,
+	H4,
+	Link,
+	Message,
+	Strong,
+} from '@/design-system'
 import { montantToString } from '@/domaine/Montant'
 import { toEurosParAn } from '@/domaine/MontantRecurrent'
 
@@ -41,7 +47,7 @@ export const ComparaisonRetraite = () => {
 				statut,
 				valeur: retraite.pointsComplémentaire,
 				footer: (
-					<BodyNoMargin>
+					<BodyWithoutMargins>
 						<Trans
 							i18nKey="pages.simulateurs.comparaison-statuts.items.retraite.complémentaire.valeur-du-point"
 							shouldUnescape
@@ -49,7 +55,7 @@ export const ComparaisonRetraite = () => {
 							Valeur du point&nbsp;:{' '}
 							<Strong>{{ valeurPointComplémentaire }}</Strong>
 						</Trans>
-					</BodyNoMargin>
+					</BodyWithoutMargins>
 				),
 			}
 		}
@@ -147,7 +153,3 @@ export const ComparaisonRetraite = () => {
 		</>
 	)
 }
-
-const BodyNoMargin = styled(Body)`
-	margin: 0;
-`

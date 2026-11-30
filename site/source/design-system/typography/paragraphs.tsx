@@ -30,6 +30,18 @@ export const Body = styled.p`
 	${BodyStyle}
 `
 
+export const BodyWithoutMargins = styled(Body)`
+	margin: 0;
+`
+
+export const BodyWithoutTopMargin = styled(Body)`
+	margin-top: 0;
+`
+
+export const BodyWithoutBottomMargin = styled(Body)`
+	margin-bottom: 0;
+`
+
 export const SmallBody = styled.p<{ $grey?: boolean }>`
 	${baseParagraphStyle}
 	font-size: ${({ theme }) => theme.fontSizes.min};

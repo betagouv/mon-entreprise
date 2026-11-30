@@ -9,7 +9,16 @@ import { ACCUEIL } from '@/components/PianoAnalytics'
 import { QuiSommesNous } from '@/components/QuiSommesNous'
 import { SimulateurCard } from '@/components/SimulateurCard'
 import { ForceThemeProvider } from '@/components/utils/DarkModeContext'
-import { Body, Container, Grid, H2, H3, Intro, Strong } from '@/design-system'
+import {
+	Body,
+	BodyWithoutMargins,
+	Container,
+	Grid,
+	H2,
+	H3,
+	Intro,
+	Strong,
+} from '@/design-system'
 import { useSimulatorsMetadata } from '@/hooks/useSimulatorsMetadata'
 import { useTracking } from '@/hooks/useTracking'
 
@@ -103,12 +112,12 @@ export function Accueil() {
 								'Travailleurs indépendants'
 							)}
 						</TitreDeSousSection>
-						<SousTitre>
+						<BodyWithoutMargins>
 							{t(
 								'pages.landing.sub-section.self-employed-description',
 								"Calculez vos cotisations et votre revenu net après impôt à partir du chiffre d'affaires et inversement"
 							)}
-						</SousTitre>
+						</BodyWithoutMargins>
 					</Titre3AvecSousTitre>
 
 					<Grid role="list" container spacing={4}>
@@ -154,12 +163,12 @@ export function Accueil() {
 							{t('pages.landing.section.by-occupation', 'Par profession')}
 						</TitreDeSection>
 
-						<SousTitre>
+						<BodyWithoutMargins>
 							{t(
 								'pages.landing.sub-section.by-occupation-description',
 								"Calculez vos cotisations et votre revenu net après impôt à partir du chiffre d'affaires et inversement"
 							)}
-						</SousTitre>
+						</BodyWithoutMargins>
 					</Titre2AvecSousTitre>
 
 					<Grid role="list" container spacing={4}>
@@ -275,8 +284,4 @@ const Titre2AvecSousTitre = styled.div`
 	display: flex;
 	flex-direction: column;
 	row-gap: ${({ theme }) => theme.spacings.md};
-`
-
-const SousTitre = styled(Body)`
-	margin: 0;
 `
