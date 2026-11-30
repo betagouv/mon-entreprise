@@ -12,8 +12,7 @@ import { SituationComparée } from './situation'
 
 export type ValeurDocumentée = {
 	documentation: DocumentationDeValeur
-	// TODO: déplacer les warnings ici
-	// warning?: ReactNode
+	warning?: ReactNode
 }
 
 export type MontantDocumenté = Montant & ValeurDocumentée
@@ -33,7 +32,6 @@ export interface ModèleComparable {
 		statut: {
 			étiquette: StatutType
 			nom: string
-			// TODO: ne plus retourner de trad, c'est le comparateur qui gère ça
 			régime: (t: TFunction) => string
 			imposition: () => ReactNode
 		}
@@ -72,14 +70,6 @@ export interface ModèleComparable {
 			capitalDécès: MontantDocumenté
 			capitalOrphelin?: MontantDocumenté
 			renteDécèsATMP?: MontantRécurrentDocumenté
-		}
-		// gestion: () => {
-		// 	coûtsDeCréation: Montant<'€'>
-		// 	statutConjointe: (t: TFunction) => string
-		// }
-		warning?: () => {
-			revenuTropBasPourIJ?: boolean
-			seuilMicro?: Montant<'€/an'>
 		}
 	}
 }

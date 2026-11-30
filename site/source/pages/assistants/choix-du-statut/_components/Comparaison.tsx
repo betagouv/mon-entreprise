@@ -223,7 +223,8 @@ export const Comparaison = ({
 								<WarningTooltip
 									tooltip={
 										<Trans i18nKey="pages.assistants.choix-statut.items.revenus.warning">
-											Vous allez dépasser le plafond de la micro-entreprise{' '}
+											Vous allez <Strong>dépasser le plafond</Strong> de la
+											micro-entreprise{' '}
 											<span>
 												(
 												<Value
@@ -435,17 +436,11 @@ export const Comparaison = ({
 							>
 								<WarningTooltip
 									tooltip={
-										<span
-											style={{
-												fontWeight: 'normal',
-											}}
-										>
-											<Trans i18nKey="pages.assistants.choix-statut.items.santé.arrêt.warning">
-												Votre <Strong>rémunération</Strong> est{' '}
-												<Strong>trop faible</Strong> pour bénéficier d’arrêt
-												maladie.
-											</Trans>
-										</span>
+										<Trans i18nKey="pages.assistants.choix-statut.items.santé.arrêt.warning">
+											Votre <Strong>rémunération</Strong> est{' '}
+											<Strong>trop faible</Strong> pour bénéficier d’arrêt
+											maladie.
+										</Trans>
 									}
 								/>
 							</Condition>

@@ -23,6 +23,7 @@ import {
 } from '@/domaine/Quantite'
 import { engineFactory } from '@/utils/publicodes/engineFactory'
 
+import { avecAvertissementSiAucuneIndemnité } from './AvertissementIndemnitesArretMaladie'
 import { IRouIS } from './imposition'
 import { ModèleComparable, ValeurDocumentée } from './modeleComparable'
 import { initialSituationComparée, SituationComparée } from './situation'
@@ -225,9 +226,11 @@ export const ModèleTravailleurIndépendant: ModèleComparable = {
 
 		maladie: () => ({
 			documentation: documentation('protection sociale . maladie'),
-			indemnitésArrêtMaladie: valeurDocumentée(
-				'protection sociale . maladie . arrêt maladie',
-				eurosParJour(0)
+			indemnitésArrêtMaladie: avecAvertissementSiAucuneIndemnité(
+				valeurDocumentée(
+					'protection sociale . maladie . arrêt maladie',
+					eurosParJour(0)
+				)
 			),
 			délaiAttente: valeurDocumentée(
 				"protection sociale . maladie . arrêt maladie . délai d'attente",

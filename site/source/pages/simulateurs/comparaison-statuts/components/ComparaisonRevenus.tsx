@@ -17,7 +17,6 @@ import { arrondirÀLUnité, quantitéToString } from '@/domaine/Quantite'
 
 import { ComparaisonÉlément } from './ComparaisonElement'
 import { TableauRevenus } from './TableauRevenus'
-import WarningTooltip from './WarningTooltip'
 
 export const ComparaisonRevenus = () => {
 	const { t } = useTranslation()
@@ -26,24 +25,9 @@ export const ComparaisonRevenus = () => {
 	const comparaisonRevenuNetAprèsImpôt = comparaison.map((résultatModèle) => {
 		const revenu = résultatModèle.revenu()
 
-		const seuilMicro = résultatModèle.warning?.().seuilMicro
-
 		return {
 			statut: résultatModèle.statut.étiquette,
 			valeur: revenu.revenuNetAprèsImpôt,
-			warning: seuilMicro && (
-				<WarningTooltip
-					tooltip={
-						<Trans
-							i18nKey="pages.simulateurs.comparaison-statuts.warning.auto-entrepreneur"
-							shouldUnescape
-						>
-							Vous allez dépasser le plafond de la micro-entreprise (
-							{{ montant: montantToString(seuilMicro) }} de chiffre d’affaires).
-						</Trans>
-					}
-				/>
-			),
 			footer: !estZéro(revenu.bénéfice) && (
 				<FooterRevenus
 					résultatModèle={résultatModèle}

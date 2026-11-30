@@ -26,6 +26,7 @@ import {
 } from '@/domaine/Quantite'
 import { engineFactory } from '@/utils/publicodes/engineFactory'
 
+import { avecAvertissementSiAucuneIndemnité } from './AvertissementIndemnitesArretMaladie'
 import { ModèleComparable, ValeurDocumentée } from './modeleComparable'
 import { SituationComparée } from './situation'
 
@@ -223,9 +224,11 @@ export const ModèleAssimiléSalarié: ModèleComparable = {
 
 		maladie: () => ({
 			documentation: documentation('protection sociale . maladie'),
-			indemnitésArrêtMaladie: valeurDocumentée(
-				'protection sociale . maladie . arrêt maladie',
-				eurosParJour(0)
+			indemnitésArrêtMaladie: avecAvertissementSiAucuneIndemnité(
+				valeurDocumentée(
+					'protection sociale . maladie . arrêt maladie',
+					eurosParJour(0)
+				)
 			),
 			délaiAttente: valeurDocumentée(
 				"protection sociale . maladie . arrêt maladie . délai d'attente",
@@ -280,24 +283,5 @@ export const ModèleAssimiléSalarié: ModèleComparable = {
 				eurosParMois(0)
 			),
 		}),
-
-		// gestion: () => {
-		// 	return {
-		// 		coûtsDeCréation: euros(191.43),
-		// 		statutConjointe: (t: TFunction) => t('pages.simulateurs.comparaison-statuts.items.gestion.conjoint.assimilé-salarié', 'Conjoint associé ou salarié / Conjointe associée ou salariée'),
-		// 	}
-		// },
-
-		warning: () => {
-			let revenuTropBasPourIJ = false
-
-			if (engine) {
-				revenuTropBasPourIJ = !engine.evaluate(
-					'protection sociale . maladie . arrêt maladie'
-				).nodeValue
-			}
-
-			return { revenuTropBasPourIJ }
-		},
 	},
 }

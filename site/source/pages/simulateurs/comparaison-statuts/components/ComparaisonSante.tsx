@@ -14,7 +14,6 @@ import { toEurosParJour } from '@/domaine/MontantRecurrent'
 import { quantitéToString } from '@/domaine/Quantite'
 
 import { ComparaisonÉlément } from './ComparaisonElement'
-import WarningTooltip from './WarningTooltip'
 
 export const ComparaisonSanté = () => {
 	const { t } = useTranslation()
@@ -32,22 +31,6 @@ export const ComparaisonSanté = () => {
 			return {
 				statut,
 				valeur: maladie.indemnitésArrêtMaladie,
-				warning: !maladie.indemnitésArrêtMaladie.valeur && (
-					<WarningTooltip
-						tooltip={
-							<span
-								style={{
-									fontWeight: 'normal',
-								}}
-							>
-								<Trans i18nKey="pages.simulateurs.comparaison-statuts.items.santé.arrêt.warning">
-									Votre <Strong>rémunération</Strong> est{' '}
-									<Strong>trop faible</Strong> pour bénéficier d’arrêt maladie.
-								</Trans>
-							</span>
-						}
-					/>
-				),
 				footer: maladie.indemnitésArrêtMaladie.valeur && (
 					<StyledDiv>
 						<CircledPlusIcon />
