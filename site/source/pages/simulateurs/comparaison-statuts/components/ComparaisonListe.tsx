@@ -139,67 +139,6 @@ export const Comparaison = () => {
 				>
 					<ComparaisonInvaliditéDécès />
 				</Item>
-
-				{/* <Item
-					title={
-						<ItemTitle>
-							{t(
-								'pages.simulateurs.comparaison-statuts.items.gestion.title',
-								'La gestion juridique et comptable'
-							)}
-							&nbsp;
-							<Emoji emoji="🤓" />
-						</ItemTitle>
-					}
-					key="administratif"
-					hasChildItems={false}
-					textValue={t(
-						'pages.simulateurs.comparaison-statuts.items.gestion.title',
-						'La gestion juridique et comptable'
-					)}
-				>
-					<H4>
-						{t(
-							'pages.simulateurs.comparaison-statuts.items.gestion.création.h4',
-							'Coût de création'
-						)}
-					</H4>
-					<Body>
-						<Trans i18nKey="pages.simulateurs.comparaison-statuts.items.gestion.création.body">
-							Les formalités de création d’une entreprise diffèrent selon les
-							statuts et la nature de l’activité. Le calcul se concentre ici sur
-							les <Strong>procédures obligatoires</Strong> (immatriculation,
-							annonces légales, rédaction des statuts…).
-						</Trans>
-					</Body>
-
-					<ComparaisonÉlément
-						catégorieComparée="gestion"
-						élémentComparé="coûtsDeCréation"
-						displayedUnit="€ HT"
-					/>
-
-					<H4>
-						{t(
-							'pages.simulateurs.comparaison-statuts.items.gestion.conjoint.h4',
-							'Statut du conjoint / de la conjointe'
-						)}
-					</H4>
-					<Body>
-						<Trans i18nKey="pages.simulateurs.comparaison-statuts.items.gestion.conjoint.body">
-							Vous êtes marié/mariée, pacsé/pacsée ou en union libre&nbsp;: il
-							existe <Strong>3 statuts possibles</Strong> pour votre
-							conjoint/conjointe (<Strong>collaborateur/collaboratrice</Strong>,{' '}
-							<Strong>associé/associée</Strong> ou{' '}
-							<Strong>salarié/salariée</Strong>).
-						</Trans>
-					</Body>
-
-					<ComparaisonÉlément
-						catégorieComparée="gestion"
-						élémentComparé="statutConjointe"
-					/>
-				</Item> */}
 			</Accordion>
 		</Container>
 	)
