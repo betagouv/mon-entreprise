@@ -150,15 +150,6 @@ checklist:
     closed: Read more
     open: Hide details
 code {{ code }}: code {{ code }}
-codeApe:
-  catégorie-guichet: <0>Guichet unique categories<1><0>The <2>Guichet électronique
-    des formalités d'entreprises</2> (Guichet unique) is a secure internet
-    portal, through which all companies are required to declare their creation,
-    as of January 1, 2023.</0><1>It uses a different activity classification
-    from that used by INSEE for the APE code.</1></1></0>
-  guichet-unique:
-    subject: one-stop shop
-    title: What is the one-stop shop?
 common:
   useful-resources: Useful resources
 components:

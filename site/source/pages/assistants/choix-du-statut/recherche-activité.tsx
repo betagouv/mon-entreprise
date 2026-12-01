@@ -85,7 +85,6 @@ export default function RechercheActivité() {
 				}
 			>
 				<SearchCodeAPE
-					hideGuichetUnique
 					onCodeAPESelected={setCodeApe}
 					underSelection={isEmbedded ? NavigationComponent : null}
 				/>
