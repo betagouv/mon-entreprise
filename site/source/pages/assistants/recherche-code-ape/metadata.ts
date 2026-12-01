@@ -9,6 +9,7 @@ export function rechercheCodeApeMetadata({ t, sitePaths }: PageMetadataParams) {
 		icône: '🔍',
 		private: true,
 		hidden: true,
+		décommissionné: true,
 		tracking: {
 			chapter1: 'assistants',
 			chapter2: 'recherche_code_ape',

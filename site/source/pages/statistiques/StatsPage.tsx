@@ -168,14 +168,11 @@ export default function StatPage({ stats }: StatsDetailProps) {
 	)
 }
 
-const estRetiréDuSite = (s: SimulatorMetadata) =>
-	'hidden' in s && s.hidden && 'private' in s && s.private
-
 export function getFilter(s: SimulatorMetadata): Filter | '' {
 	if ('iframePath' in s && s.iframePath === 'pamc') {
 		return 'PAM'
 	}
-	if (!s.tracking || estRetiréDuSite(s)) {
+	if (!s.tracking || ('décommissionné' in s && s.décommissionné)) {
 		return ''
 	}
 	const tracking = s.tracking as
