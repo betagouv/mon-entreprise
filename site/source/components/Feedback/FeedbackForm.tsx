@@ -99,14 +99,12 @@ export default function FeedbackForm({
 	description,
 	placeholder,
 	tags,
-	hideShare,
 	additionalData,
 }: {
 	infoSlot?: ReactNode
 	description?: ReactNode
 	placeholder?: string
 	tags?: string[]
-	hideShare?: boolean
 	additionalData?: string
 }) {
 	const url = useUrl()
@@ -256,7 +254,7 @@ export default function FeedbackForm({
 								}
 							/>
 
-							{!hideShare && urlParams.length > 0 && (
+							{urlParams.length > 0 && (
 								<Checkbox
 									id="checkbox-share"
 									onChange={(isSelected) => setShare(isSelected)}
