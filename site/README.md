@@ -113,7 +113,7 @@ Pour ajouter un nouveau simulateur, il faut :
 -   Servir l'URL anglaise sous Next avec un fichier d'une ligne, `site/app/(main)/calculators/<chemin-en>/page.tsx`, qui réexporte la page française : `export { default, metadata } from '../../simulateurs/<chemin-fr>/page'`. Le `layout.tsx` de `calculators/` réexporte déjà celui de `simulateurs/`, il n'y a rien à y faire.
 -   Déclarer les URL équivalentes dans l'export `metadata` de la page française : `alternates: buildAlternates((sitePaths) => sitePaths.simulateurs.<clef>)`, qui construit le `canonical` de la langue servie et les deux URL absolues depuis une seule clef de `sitePaths`. C'est ce qui produit le `rel="canonical"` et les `hreflang` du HTML prérendu. **[Voir la fonction](./app/alternates.ts)**
 -   Ajouter le simulateur sur la page /simulateurs-et-assistants, dans le fichier `site/source/pages/simulateurs-et-assistants/index.tsx`
--   Ajouter le simulateur sur la page d'accueil Next, dans le fichier `site/app/(main)/page.tsx` : contrairement à l'accueil Vite, qui ne met en avant que quelques simulateurs, elle les liste tous.
+-   Ajouter le simulateur sur la page d'accueil Next, dans le fichier `site/app/(main)/Accueil.tsx` : contrairement à l'accueil Vite, qui ne met en avant que quelques simulateurs, elle les liste tous.
 
 Les redirections entre les deux sites sont génériques : `site/next.config.mjs` renvoie vers l'autre site toute URL située sous une racine localisée de l'autre langue (`/simulateurs`, `/calculators`). Un nouveau simulateur n'y demande rien, sauf s'il introduit une nouvelle racine localisée.
 
