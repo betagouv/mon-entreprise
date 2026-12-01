@@ -8,8 +8,8 @@ import { salariéOpenGraph } from '@/simulateurs/salarié/opengraph'
 import { absoluteSitePaths } from '@/sitePaths'
 
 const paths = {
-	fr: '/simulateurs/salaire-brut-net',
-	en: '/calculators/salary',
+	fr: absoluteSitePaths.fr.simulateurs.salarié,
+	en: absoluteSitePaths.en.simulateurs.salarié,
 } as const
 
 const métadonnées = salariéMetadata({
