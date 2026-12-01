@@ -8,7 +8,7 @@ import { absoluteSitePaths } from '@/sitePaths'
 
 import { buildAlternates } from '../../../alternates'
 
-const métadonnées = salariéMetadata({
+const simulatorMetadata = salariéMetadata({
 	t: i18next.t,
 	sitePaths: absoluteSitePaths[langue],
 	language: langue,
@@ -17,8 +17,8 @@ const métadonnées = salariéMetadata({
 const openGraph = salariéOpenGraph(i18next.t, langue)
 
 export const metadata: Metadata = {
-	title: métadonnées.meta.title,
-	description: métadonnées.meta.description,
+	title: simulatorMetadata.meta.title,
+	description: simulatorMetadata.meta.description,
 	alternates: buildAlternates((sitePaths) => sitePaths.simulateurs.salarié),
 	openGraph: {
 		title: openGraph.title,

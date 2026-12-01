@@ -6,16 +6,16 @@ import { Salarié } from '@/simulateurs/salarié'
 import { salariéMetadata } from '@/simulateurs/salarié/metadata'
 import { absoluteSitePaths } from '@/sitePaths'
 
-const métadonnées = salariéMetadata({
+const simulatorMetadata = salariéMetadata({
 	t: i18next.t,
 	sitePaths: absoluteSitePaths[langue],
 	language: langue,
 })
 
 export const metadata: Metadata = {
-	title: métadonnées.meta.title,
-	description: métadonnées.meta.description,
-	alternates: { canonical: métadonnées.path },
+	title: simulatorMetadata.meta.title,
+	description: simulatorMetadata.meta.description,
+	alternates: { canonical: simulatorMetadata.path },
 }
 
 export default function Page() {
