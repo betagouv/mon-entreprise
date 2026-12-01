@@ -69,10 +69,16 @@ export interface PageMetadata {
 
 	/** Indique si le simulateur est privé
 	 *
-	 * Si c'est le cas, il n'apparaîtra pas dans la recherche et ne sera
-	 * pas référencé dans les stats ou dans la page d'intégration
+	 * Si c'est le cas, il n'apparaîtra ni dans la recherche ni dans la
+	 * page d'intégration
 	 */
 	private?: boolean
+
+	/** Indique si le simulateur est décommissionné
+	 *
+	 * Si c'est le cas, il n'est plus proposé dans les statistiques
+	 */
+	décommissionné?: boolean
 
 	/** Indique si le simulateur doit être masqué des menus et listes
 	 *
