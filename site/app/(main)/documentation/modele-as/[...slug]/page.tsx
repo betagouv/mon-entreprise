@@ -1,8 +1,8 @@
 import { DocumentationDuModèle } from '@/components/documentation'
 
-import { métadonnéesDeRègle } from '../../metadonneesDeRegle'
+import { règleMetadataSous } from '../../metadata'
 
-export const metadata = métadonnéesDeRègle
+export const generateMetadata = règleMetadataSous('/modele-as')
 
 export default function Page() {
 	return <DocumentationDuModèle nomModèle="modele-as" />
