@@ -14,18 +14,11 @@ const otherSiteUrl = servesFrench
 const otherSiteRoots = servesFrench ? localizedRoots.en : localizedRoots.fr
 
 const redirects = otherSiteUrl
-	? otherSiteRoots.flatMap((root) => [
-			{
-				source: root,
-				destination: `${otherSiteUrl}${root}`,
-				permanent: true,
-			},
-			{
-				source: `${root}/:path*`,
-				destination: `${otherSiteUrl}${root}/:path*`,
-				permanent: true,
-			},
-		])
+	? otherSiteRoots.map((root) => ({
+			source: `${root}/:path*`,
+			destination: `${otherSiteUrl}${root}/:path*`,
+			permanent: true,
+		}))
 	: []
 
 /** @type {import('next').NextConfig} */
