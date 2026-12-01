@@ -47,16 +47,16 @@ export default function Footer() {
 
 	return (
 		<>
-			<Helmet>
-				{altHref && (
+			{environnement.sousVite && altHref && (
+				<Helmet>
 					<link
 						key={altLang}
 						rel="alternate"
 						hrefLang={altLang}
 						href={altHref}
 					/>
-				)}
-			</Helmet>
+				</Helmet>
+			)}
 
 			<footer role="contentinfo" id="footer">
 				<Container
