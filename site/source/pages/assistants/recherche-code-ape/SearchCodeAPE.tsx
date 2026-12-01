@@ -76,13 +76,11 @@ interface ListResult {
 }
 
 interface SearchCodeApeProps {
-	hideGuichetUnique?: boolean
 	onCodeAPESelected?: (codeAPE: string) => void
 	underSelection?: React.ReactNode
 }
 
 export default function SearchCodeAPE({
-	hideGuichetUnique = false,
 	onCodeAPESelected,
 	underSelection,
 }: SearchCodeApeProps) {
@@ -267,11 +265,7 @@ export default function SearchCodeAPE({
 						{list.slice(0, 25).map(({ item, debug }) => {
 							return (
 								<>
-									<Result
-										item={item}
-										hideGuichetUnique={hideGuichetUnique}
-										debug={debug}
-									/>
+									<Result item={item} debug={debug} />
 									{underSelection && selected === item.codeApe && (
 										<FromTop>{underSelection}</FromTop>
 									)}

@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 
-import { Body, Chip, H5, Li, Message, Strong, Ul } from '@/design-system'
+import { Body, Strong } from '@/design-system'
 import { usePromise } from '@/hooks/usePromise'
 import { capitalise0 } from '@/utils'
 
@@ -40,31 +40,6 @@ export function getGuichetTitle(label: GuichetEntry['label']) {
 		]
 			.filter(Boolean)
 			.join(' - ')
-	)
-}
-
-export default function GuichetInfo({ codeApe }: { codeApe: string }) {
-	const guichetEntries = useGuichetInfo(codeApe)
-	if (!guichetEntries) {
-		return null
-	}
-
-	return (
-		<Ul $noMarker>
-			{guichetEntries.map((guichetEntry) => {
-				return (
-					<Li key={guichetEntry.code}>
-						<Message border={false}>
-							<H5>
-								{getGuichetTitle(guichetEntry.label)}{' '}
-								<Chip type="secondary">{guichetEntry.code}</Chip>
-							</H5>
-							<GuichetDescription {...guichetEntry} />
-						</Message>
-					</Li>
-				)
-			})}
-		</Ul>
 	)
 }
 
