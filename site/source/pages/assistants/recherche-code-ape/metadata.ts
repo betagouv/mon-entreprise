@@ -28,7 +28,7 @@ export function rechercheCodeApeMetadata({ t, sitePaths }: PageMetadataParams) {
 			),
 			description: t(
 				'pages.assistants.recherche-code-ape.meta.description',
-				'Assistant pour trouver le code APE qui correspond à votre activité.'
+				"L'assistant de recherche de code APE n'est plus disponible."
 			),
 		},
 	} as const
