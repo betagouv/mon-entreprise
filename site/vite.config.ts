@@ -13,6 +13,7 @@ import { defineConfig, loadEnv } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
 import { multipleSPA } from './build/multiple-SPA'
+import { vérifieLesVariablesRequises } from './build/variables-requises.mjs'
 import { pwaOptions } from './build/vite-pwa-options'
 
 const env = (mode: string) => loadEnv(mode, process.cwd(), '')
@@ -20,17 +21,6 @@ const env = (mode: string) => loadEnv(mode, process.cwd(), '')
 const branch = (mode: string) => getBranch(mode)
 
 const VARIABLES_REQUISES = ['VITE_FR_BASE_URL', 'VITE_EN_BASE_URL']
-
-const vérifieLesVariablesRequises = (mode: string) => {
-	const chargées = env(mode)
-	const manquantes = VARIABLES_REQUISES.filter((nom) => !chargées[nom])
-
-	if (manquantes.length > 0) {
-		throw new Error(
-			`Variables d'environnement manquantes : ${manquantes.join(', ')}. Voir site/.env.template.`
-		)
-	}
-}
 
 const sentryReleaseName = (mode: string) =>
 	env(mode).VITE_GITHUB_SHA
@@ -88,7 +78,8 @@ export default defineConfig(({ command, mode }) => ({
 		command === 'build' &&
 			mode !== 'test' && {
 				name: 'verifie-les-variables-requises',
-				buildStart: () => vérifieLesVariablesRequises(mode),
+				buildStart: () =>
+					vérifieLesVariablesRequises(env(mode), VARIABLES_REQUISES),
 			},
 
 		command === 'build' &&

@@ -1,3 +1,10 @@
+import { vérifieLesVariablesRequises } from './build/variables-requises.mjs'
+
+vérifieLesVariablesRequises(process.env, [
+	'NEXT_PUBLIC_FR_BASE_URL',
+	'NEXT_PUBLIC_EN_BASE_URL',
+])
+
 const langue = process.env.LANGUE ?? 'fr'
 
 const servesFrench = langue === 'fr'
@@ -13,13 +20,11 @@ const otherSiteUrl = servesFrench
 
 const otherSiteRoots = servesFrench ? localizedRoots.en : localizedRoots.fr
 
-const redirects = otherSiteUrl
-	? otherSiteRoots.map((root) => ({
-			source: `${root}/:path*`,
-			destination: `${otherSiteUrl}${root}/:path*`,
-			permanent: true,
-		}))
-	: []
+const redirects = otherSiteRoots.map((root) => ({
+	source: `${root}/:path*`,
+	destination: `${otherSiteUrl}${root}/:path*`,
+	permanent: true,
+}))
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
