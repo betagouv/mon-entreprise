@@ -870,7 +870,7 @@ pages:
         the APE code on <2>entreprendre.service-public.fr</2> and
         <6>economie.gouv.fr</6>.</1>
       meta:
-        description: Wizard to find the APE code corresponding to your activity.
+        description: The APE code search wizard is no longer available.
         title: APE code search
       radio-card-group:
         aria-label: List of activities

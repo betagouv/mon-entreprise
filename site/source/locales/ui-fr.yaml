@@ -905,7 +905,7 @@ pages:
         d'informations sur le code APE sur <2>entreprendre.service-public.fr</2>
         et <6>economie.gouv.fr</6>.</1>
       meta:
-        description: Assistant pour trouver le code APE qui correspond à votre activité.
+        description: L'assistant de recherche de code APE n'est plus disponible.
         title: Recherche de code APE
       radio-card-group:
         aria-label: Liste des activités
