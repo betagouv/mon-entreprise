@@ -87,7 +87,6 @@ Prochaines questions: Next questions
 Précédent: Previous
 Prévisualisation: Preview
 Quel est l’effectif de votre entreprise ?: How many employees does your company have?
-Quelle est votre activité ?: What's your business?
 Recharger: Reload
 Rechercher un simulateur ou une règle: Search for a simulator or a rule
 Rechercher une règle dans la documentation: Search for a rule in the documentation
@@ -858,14 +857,6 @@ pages:
       the information and calculations up to date.
     recherche-code-ape:
       alternative: You can try "{{proposal}}" instead of "{{match}}".
-      cant-find-my-activity: I can't find my activity
-      feedback:
-        description: Tell us about your business and any search terms you've used that
-          didn't give good results.<1></1>We'll use this information to improve
-          this tool.
-        info: We are unable to answer questions about your company's APE code.
-        placeholder: Hello, I'm a baker and I couldn't find "bread" or "viennoiserie"
-          when I searched.
       indisponible: <0>This wizard is no longer available.</0><1>Find out more about
         the APE code on <2>entreprendre.service-public.fr</2> and
         <6>economie.gouv.fr</6>.</1>

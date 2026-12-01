@@ -277,7 +277,6 @@ export default function SearchCodeAPE({
 			)}
 
 			<Spacing md />
-			{/* <ActivityNotFound job={job} /> */}
 		</>
 	)
 

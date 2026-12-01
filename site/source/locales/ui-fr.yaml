@@ -91,7 +91,6 @@ Prochaines questions: Prochaines questions
 Précédent: Précédent
 Prévisualisation: Prévisualisation
 Quel est l’effectif de votre entreprise ?: Quel est l’effectif de votre entreprise ?
-Quelle est votre activité ?: Quelle est votre activité ?
 Recharger: Recharger
 Rechercher un simulateur ou une règle: Rechercher un simulateur ou une règle
 Rechercher une règle dans la documentation: Rechercher une règle dans la documentation
@@ -892,15 +891,6 @@ pages:
       de maintenir à jour les informations et les calculs.
     recherche-code-ape:
       alternative: Vous pouvez essayer "{{proposal}}" au lieu de "{{match}}"
-      cant-find-my-activity: Je ne trouve pas mon activité
-      feedback:
-        description: Décrivez-nous votre activité ainsi que les termes de recherche que
-          vous avez utilisés qui n'ont pas donné de bons résultats.<1></1>Nous
-          utiliserons ces informations pour améliorer cet outil.
-        info: Nous ne sommes pas en mesure de répondre aux questions concernant le code
-          APE de votre entreprise.
-        placeholder: Bonjour, je suis boulanger et je n’ai pas trouvé en cherchant
-          "pain" ou "viennoiserie".
       indisponible: <0>Cet assistant n'est plus disponible.</0><1>Retrouvez plus
         d'informations sur le code APE sur <2>entreprendre.service-public.fr</2>
         et <6>economie.gouv.fr</6>.</1>
