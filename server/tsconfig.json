@@ -36,6 +36,6 @@
 		"esm": true,
 		"files": true
 	},
-	"include": ["source", "types/**/*.d.ts"],
+	"include": ["source"],
 	"exclude": ["**/node_modules", "**/dist", "vitest.config.ts"]
 }
