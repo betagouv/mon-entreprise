@@ -3,23 +3,23 @@ import { ComponentType, lazy, Suspense } from 'react'
 
 import Loader from '@/components/utils/Loader'
 import { MDXWrapper } from '@/design-system'
-import i18n from '@/locales/i18n'
-import { AvailableLang, parseLangue } from '@/locales/langue'
+import { AvailableLang } from '@/locales/langue'
+import { applicationLanguage } from '@/services/applicationLanguage'
 
 const FALLBACK_LANG: AvailableLang = 'fr'
 
 type ModuleMDX = { default: ComponentType }
 
 export const documentationMDX = (
-	importer: (langue: AvailableLang) => Promise<unknown>
+	importer: (language: AvailableLang) => Promise<unknown>
 ): ComponentType => {
 	const Content = lazy(async () => {
-		const langue = parseLangue(i18n.language)
+		const language = applicationLanguage()
 
 		try {
-			return (await importer(langue)) as ModuleMDX
+			return (await importer(language)) as ModuleMDX
 		} catch (error) {
-			if (langue === FALLBACK_LANG) {
+			if (language === FALLBACK_LANG) {
 				throw error
 			}
 

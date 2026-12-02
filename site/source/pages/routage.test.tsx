@@ -52,7 +52,7 @@ describe.each(langues)('Routage en $langue', ({ langue, laPage404 }) => {
 		({ path }) => {
 			renderAt(
 				path,
-				<TestProvider langue={langue}>
+				<TestProvider language={langue}>
 					<Router />
 				</TestProvider>
 			)
@@ -65,7 +65,7 @@ describe.each(langues)('Routage en $langue', ({ langue, laPage404 }) => {
 	it('un chemin inconnu affiche la 404', () => {
 		renderAt(
 			sitePaths.simulateurs.index + '/chemin-qui-nexiste-pas',
-			<TestProvider langue={langue}>
+			<TestProvider language={langue}>
 				<Router />
 			</TestProvider>
 		)

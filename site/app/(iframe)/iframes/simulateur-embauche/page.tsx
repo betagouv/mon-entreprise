@@ -1,15 +1,15 @@
 import type { Metadata } from 'next'
 
 import { ChromeIframe } from '@/components/layout/ChromeIframe'
-import i18next, { langue } from '@/locales/i18n-server'
+import i18next, { language } from '@/locales/i18n-server'
 import { Salarié } from '@/simulateurs/salarié'
 import { salariéMetadata } from '@/simulateurs/salarié/metadata'
 import { absoluteSitePaths } from '@/sitePaths'
 
 const simulatorMetadata = salariéMetadata({
 	t: i18next.t,
-	sitePaths: absoluteSitePaths[langue],
-	language: langue,
+	sitePaths: absoluteSitePaths[language],
+	language,
 })
 
 export const metadata: Metadata = {

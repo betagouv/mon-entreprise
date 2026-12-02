@@ -1,14 +1,14 @@
 import type { Metadata } from 'next'
 import { ReactNode } from 'react'
 
-import i18next, { langue } from '@/locales/i18n-server'
+import i18next, { language } from '@/locales/i18n-server'
 import { environnement } from '@/services/environnement'
 
 import { montserrat, roboto } from './fonts'
 import { Providers } from './Providers'
 
 export const metadata: Metadata = {
-	metadataBase: new URL(environnement.urls[langue]),
+	metadataBase: new URL(environnement.urls[language]),
 	title: {
 		template: i18next.t('site.titleTemplate', '%s - Mon-entreprise'),
 		default: i18next.t('site.defaultTitle', 'Mon-entreprise'),
@@ -35,7 +35,10 @@ const darkModeAntiFlashScript = `
 
 export default function RootLayout({ children }: { children: ReactNode }) {
 	return (
-		<html lang={langue} className={`${roboto.variable} ${montserrat.variable}`}>
+		<html
+			lang={language}
+			className={`${roboto.variable} ${montserrat.variable}`}
+		>
 			<head>
 				<script dangerouslySetInnerHTML={{ __html: darkModeAntiFlashScript }} />
 			</head>

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 
-import { langue } from '@/locales/i18n-server'
+import { language } from '@/locales/i18n-server'
 import { environnement } from '@/services/environnement'
 import { absoluteSitePaths, type AbsoluteSitePaths } from '@/sitePaths'
 
@@ -13,7 +13,7 @@ export const buildAlternates = (
 	}
 
 	return {
-		canonical: paths[langue],
+		canonical: paths[language],
 		languages: {
 			fr: `${environnement.urls.fr}${paths.fr}`,
 			en: `${environnement.urls.en}${paths.en}`,

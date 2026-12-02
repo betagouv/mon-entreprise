@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 
-import i18next, { langue } from '@/locales/i18n-server'
+import i18next, { language } from '@/locales/i18n-server'
 import { Salarié } from '@/simulateurs/salarié'
 import { salariéMetadata } from '@/simulateurs/salarié/metadata'
 import { salariéOpenGraph } from '@/simulateurs/salarié/opengraph'
@@ -10,11 +10,11 @@ import { buildAlternates } from '../../../alternates'
 
 const simulatorMetadata = salariéMetadata({
 	t: i18next.t,
-	sitePaths: absoluteSitePaths[langue],
-	language: langue,
+	sitePaths: absoluteSitePaths[language],
+	language,
 })
 
-const openGraph = salariéOpenGraph(i18next.t, langue)
+const openGraph = salariéOpenGraph(i18next.t, language)
 
 export const metadata: Metadata = {
 	title: simulatorMetadata.meta.title,
