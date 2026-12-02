@@ -2,7 +2,7 @@
 
 import { ReactNode, Suspense, useState } from 'react'
 import { HelmetProvider } from 'react-helmet-async'
-import { I18nextProvider } from 'react-i18next'
+import { I18nextProvider, initReactI18next } from 'react-i18next'
 import { Provider as ReduxProvider } from 'react-redux'
 
 import { PianoTrackerProvider } from '@/components/PianoAnalytics/PianoTrackerProvider'
@@ -13,18 +13,24 @@ import {
 } from '@/design-system'
 import { EmbeddedContextProvider } from '@/hooks/useIsEmbedded'
 import { NextJsNavigationProvider } from '@/lib/navigation/providers/NextJsNavigationProvider'
-import { createI18nClient } from '@/locales/i18n-client'
+import { buildTimeCatalog } from '@/locales/buildTimeCatalog'
+import { setAppLanguage } from '@/locales/i18n'
 import { AvailableLang } from '@/locales/langue'
 import { makeStore } from '@/store/store'
 
 export function ClientProviders({
 	children,
-	langueParDéfaut,
+	defaultLanguage,
 }: {
 	children: ReactNode
-	langueParDéfaut: AvailableLang
+	defaultLanguage: AvailableLang
 }) {
-	const [i18n] = useState(() => createI18nClient(langueParDéfaut))
+	const [i18n] = useState(() =>
+		setAppLanguage(defaultLanguage, {
+			catalog: buildTimeCatalog,
+			plugins: [initReactI18next],
+		})
+	)
 	const [store] = useState(() =>
 		makeStore({ traceActions: !!process.env.NEXT_PUBLIC_REDUX_TRACE })
 	)
