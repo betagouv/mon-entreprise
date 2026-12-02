@@ -23,7 +23,7 @@ Si vous voulez participer au développement de nouvelles fonctionnalités, vous 
 - [modele-social](./modele-social/README.md) : les règles de calculs des cotisations sociales, des impôts et des droits sociaux
 - [api](./api/README.md) : l'API qui expose les calculs des simulateurs de mon-entreprise
 - [exoneration-covid](./exoneration-covid/README.md) (archivé) : les règles de calculs de l'exonérations de cotisations sociales liées à la crise sanitaire (2021) 
-- [server](./server/README.md) : un petit serveur qui gère un proxy pour les retours utilisateurs ainsi qu'un bot mattermost pour les standups de l'équipe (plus utilisé)
+- [server](./server/README.md) : un petit serveur qui relaie vers Crisp les retours envoyés depuis le formulaire du site
 
 ### Technologies
 
