@@ -24,6 +24,11 @@ const links = stdout
 // ce que nous cherchons à détecter ici.
 process.env.NODE_TLS_REJECT_UNAUTHORIZED = 0
 
+// Certains sites (urssaf.fr, codesandbox.io) rejettent l'User-Agent par défaut
+// de Node : on se présente comme un navigateur.
+const browserUserAgent =
+	'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36'
+
 // Création d'une queue permettant de paralléliser la vérification des liens
 const queue = [...links]
 const detectedErrors = []
@@ -55,7 +60,10 @@ async function getHTTPStatus(link) {
 	setTimeout(() => controller.abort(), maxTime)
 
 	try {
-		const res = await fetch(link, { signal: controller.signal })
+		const res = await fetch(link, {
+			signal: controller.signal,
+			headers: { 'User-Agent': browserUserAgent },
+		})
 		return res.status
 	} catch (err) {
 		return 499
