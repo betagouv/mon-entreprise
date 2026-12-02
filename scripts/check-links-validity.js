@@ -29,6 +29,10 @@ process.env.NODE_TLS_REJECT_UNAUTHORIZED = 0
 const browserUserAgent =
 	'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36'
 
+const tooManyRequestsStatus = 429
+const unreachableStatus = 499
+const inconclusiveStatuses = [tooManyRequestsStatus, unreachableStatus]
+
 // Création d'une queue permettant de paralléliser la vérification des liens
 const queue = [...links]
 const detectedErrors = []
@@ -46,7 +50,7 @@ async function fetchAndReport(link) {
 
 	// Retries in case of timeout
 	let remainingRetries = 3
-	while (status === 499 && remainingRetries > 0) {
+	while (status === unreachableStatus && remainingRetries > 0) {
 		remainingRetries--
 		await sleep(15_000)
 		status = await getHTTPStatus(link)
@@ -64,13 +68,13 @@ async function getHTTPStatus(link) {
 		})
 		return res.status
 	} catch (err) {
-		return 499
+		return unreachableStatus
 	}
 }
 
 function report({ status, link }) {
 	console.log(status >= 404 ? '❌' : status >= 400 ? '⬛' : '✅', status, link)
-	if (status >= 404 && status !== 499) {
+	if (status >= 404 && !inconclusiveStatuses.includes(status)) {
 		detectedErrors.push({ status, link })
 	}
 }
