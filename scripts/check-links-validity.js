@@ -56,12 +56,10 @@ async function fetchAndReport(link) {
 
 async function getHTTPStatus(link) {
 	const maxTime = 15_000
-	const controller = new AbortController()
-	setTimeout(() => controller.abort(), maxTime)
 
 	try {
 		const res = await fetch(link, {
-			signal: controller.signal,
+			signal: AbortSignal.timeout(maxTime),
 			headers: { 'User-Agent': browserUserAgent },
 		})
 		return res.status
