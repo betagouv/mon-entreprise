@@ -71,9 +71,21 @@ async function getHTTPStatus(link) {
 	}
 }
 
+function isDeadLink(status) {
+	return status >= 404 && !inconclusiveStatuses.includes(status)
+}
+
+function statusIcon(status) {
+	if (isDeadLink(status)) {
+		return '❌'
+	}
+
+	return status >= 400 ? '⬛' : '✅'
+}
+
 function report({ status, link }) {
-	console.log(status >= 404 ? '❌' : status >= 400 ? '⬛' : '✅', status, link)
-	if (status >= 404 && !inconclusiveStatuses.includes(status)) {
+	console.log(statusIcon(status), status, link)
+	if (isDeadLink(status)) {
 		detectedErrors.push({ status, link })
 	}
 }
