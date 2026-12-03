@@ -32,6 +32,7 @@ const browserUserAgent =
 const tooManyRequestsStatus = 429
 const unreachableStatus = 499
 const inconclusiveStatuses = [tooManyRequestsStatus, unreachableStatus]
+const domainNotFoundStatus = 'DNS'
 
 // Création d'une queue permettant de paralléliser la vérification des liens
 const queue = [...links]
@@ -67,12 +68,17 @@ async function getHTTPStatus(link) {
 		})
 		return res.status
 	} catch (err) {
-		return unreachableStatus
+		return err.cause?.code === 'ENOTFOUND'
+			? domainNotFoundStatus
+			: unreachableStatus
 	}
 }
 
 function isDeadLink(status) {
-	return status >= 404 && !inconclusiveStatuses.includes(status)
+	return (
+		status === domainNotFoundStatus ||
+		(status >= 404 && !inconclusiveStatuses.includes(status))
+	)
 }
 
 function statusIcon(status) {
@@ -107,7 +113,7 @@ if (detectedErrors.length > 0) {
 
 			Certains liens référencés ne semblent plus fonctionner :
 
-			| Status HTTP | Lien |
+			| Statut | Lien |
 			|---|---|
 			${detectedErrors
 				.map(({ status, link }) => `| ${status} | ${link} |`)
