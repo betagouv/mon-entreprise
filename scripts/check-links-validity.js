@@ -48,9 +48,8 @@ async function processNextQueueItem() {
 async function fetchAndReport(link) {
 	let status = await getHTTPStatus(link)
 
-	// Retries in case of timeout
 	let remainingRetries = 3
-	while (status === unreachableStatus && remainingRetries > 0) {
+	while (inconclusiveStatuses.includes(status) && remainingRetries > 0) {
 		remainingRetries--
 		await sleep(15_000)
 		status = await getHTTPStatus(link)
