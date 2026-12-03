@@ -33,6 +33,7 @@ const tooManyRequestsStatus = 429
 const unreachableStatus = 499
 const inconclusiveStatuses = [tooManyRequestsStatus, unreachableStatus]
 const domainNotFoundStatus = 'DNS'
+const retriableStatuses = [...inconclusiveStatuses, domainNotFoundStatus]
 
 // Création d'une queue permettant de paralléliser la vérification des liens
 const queue = [...links]
@@ -50,7 +51,7 @@ async function fetchAndReport(link) {
 	let status = await getHTTPStatus(link)
 
 	let remainingRetries = 3
-	while (inconclusiveStatuses.includes(status) && remainingRetries > 0) {
+	while (retriableStatuses.includes(status) && remainingRetries > 0) {
 		remainingRetries--
 		await sleep(15_000)
 		status = await getHTTPStatus(link)
