@@ -1,6 +1,4 @@
-import { TFunction } from 'i18next'
 import { ReactNode } from 'react'
-import { useTranslation } from 'react-i18next'
 import { styled } from 'styled-components'
 
 import { DocumentationLink } from '@/components/documentation'
@@ -12,11 +10,7 @@ import {
 	isMontantRécurrent,
 	MontantRécurrent,
 } from '@/domaine/MontantRecurrent'
-import {
-	arrondirÀLUnité,
-	isQuantité,
-	quantitéToString,
-} from '@/domaine/Quantite'
+import { arrondirÀLUnité, quantitéToString } from '@/domaine/Quantite'
 
 type Props = {
 	comparaison: Array<{
@@ -39,15 +33,8 @@ export const ComparaisonÉlément = ({
 	libellé,
 	libelléSecondaire,
 }: Props) => {
-	const { t } = useTranslation()
-
-	const formattedValue = <
-		T extends
-			| MontantDocumenté
-			| QuantitéDocumentée
-			| ((t: TFunction) => string),
-	>(
-		valeur: T
+	const formattedValue = (
+		valeur: MontantDocumenté | QuantitéDocumentée
 	): string => {
 		if (isMontant(valeur)) {
 			const valeurConvertie = isMontantRécurrent(valeur)
@@ -57,11 +44,7 @@ export const ComparaisonÉlément = ({
 			return montantToString(arrondirÀLEuro(valeurConvertie), displayedUnit)
 		}
 
-		if (isQuantité(valeur)) {
-			return quantitéToString(arrondirÀLUnité(valeur), displayedUnit)
-		}
-
-		return valeur(t)
+		return quantitéToString(arrondirÀLUnité(valeur), displayedUnit)
 	}
 
 	return (
