@@ -1,3 +1,4 @@
+import { Equal } from 'effect'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 export interface SelectionProps<T> {
@@ -10,14 +11,11 @@ export function useSelection<T>({ value, onChange }: SelectionProps<T>) {
 
 	const lastValue = useRef(value)
 	useEffect(() => {
-		if (lastValue.current !== value) {
-			if (currentSelection !== value) {
-				setCurrentSelection(value)
-			}
-
+		if (!Equal.equals(lastValue.current, value)) {
+			setCurrentSelection(value)
 			lastValue.current = value
 		}
-	}, [value, currentSelection])
+	}, [value])
 
 	const debounce = useRef<NodeJS.Timeout | undefined>(undefined)
 	const handleChange = useCallback(
