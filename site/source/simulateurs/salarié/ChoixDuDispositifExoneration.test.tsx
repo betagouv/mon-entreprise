@@ -17,14 +17,12 @@ const COMMUNES = {
 		nom: 'Lyon',
 		codesPostaux: ['69001'],
 		departement: { code: '69', nom: 'Rhône' },
-		region: { code: '84', nom: 'Auvergne-Rhône-Alpes' },
 	},
 	'Pointe-à-Pitre': {
 		code: '97120',
 		nom: 'Pointe-à-Pitre',
 		codesPostaux: ['97110'],
 		departement: { code: '971', nom: 'Guadeloupe' },
-		region: { code: '01', nom: 'Guadeloupe' },
 	},
 }
 
@@ -268,10 +266,10 @@ describe('Choix du dispositif d’exonération dans le simulateur salarié', () 
 			if (String(adresse).startsWith('https://geo.api.gouv.fr/communes')) {
 				return Promise.resolve(apiDesCommunes(String(adresse)))
 			}
-			if (
-				String(adresse).includes('versement-mobilit') ||
-				String(adresse).includes('taux-collectifs')
-			) {
+			if (String(adresse).includes('table_taux_vmrr')) {
+				return Promise.resolve(Response.json({ results: [] }))
+			}
+			if (String(adresse).includes('taux-collectifs')) {
 				return Promise.resolve(Response.json({}))
 			}
 
