@@ -2597,6 +2597,12 @@ paramètres . dividendes . soumis à prélèvements sociaux:
     ce seuil.
   titre.en: '[automatic] subject to social security contributions'
   titre.fr: soumis à prélèvements sociaux
+paramètres . domiciliation:
+  titre.en: '[automatic] domiciliation'
+  titre.fr: domiciliation
+paramètres . domiciliation . distinction alsace-moselle:
+  titre.en: '[automatic] Alsace-Moselle distinction'
+  titre.fr: distinction alsace-moselle
 paramètres . impôt:
   titre.en: '[automatic] tax'
   titre.fr: impôt
@@ -3658,17 +3664,6 @@ situation personnelle . domiciliation fiscale à l'étranger:
       titre.en: '[automatic] postal code'
       titre.fr: code postal
     département:
-      avec:
-        outre-mer:
-          avec:
-            Guadeloupe Réunion Martinique:
-              titre.en: '[automatic] Guadeloupe Reunion Martinique'
-              titre.fr: Guadeloupe Réunion Martinique
-            Mayotte:
-              titre.en: '[automatic] Mayotte'
-              titre.fr: Mayotte
-          titre.en: '[automatic] overseas'
-          titre.fr: outre-mer
       titre.en: '[automatic] department'
       titre.fr: département
     nom:
@@ -3677,10 +3672,37 @@ situation personnelle . domiciliation fiscale à l'étranger:
     taux versement mobilité:
       titre.en: '[automatic] mobility payment rate'
       titre.fr: taux versement mobilité
-  question.en: '[automatic] In which commune is the plant located?'
-  question.fr: Dans quelle commune l'établissement est-il implanté ?
+  question.en: '[automatic] In which municipality is your business registered?'
+  question.fr: Dans quelle commune votre entreprise est-elle domiciliée ?
   titre.en: '[automatic] commune'
   titre.fr: commune
+établissement . domiciliation:
+  titre.en: '[automatic] domiciliation'
+  titre.fr: domiciliation
+établissement . domiciliation . alsace-moselle:
+  titre.en: '[automatic] Alsace-Moselle'
+  titre.fr: alsace-moselle
+établissement . domiciliation . outre-mer:
+  avec:
+    hors mayotte:
+      titre.en: '[automatic] Overseas Departments and Regions (excluding Mayotte)'
+      titre.fr: DROM hors Mayotte
+    mayotte:
+      titre.en: '[automatic] Mayotte'
+      titre.fr: mayotte
+  titre.en: '[automatic] overseas'
+  titre.fr: outre-mer
+établissement . outre-mer:
+  description.en: |
+    [automatic] If your company is based overseas, the calculation of
+    social security contributions and the applicable exemptions differ.
+  description.fr: |
+    Si votre entreprise est domiciliée en outre-mer, le calcul des
+    cotisations sociales et les exonérations applicables sont différentes.
+  question.en: '[automatic] Is your company based in an overseas region (DROM)?'
+  question.fr: Votre entreprise est-elle domiciliée en outre-mer (DROM) ?
+  titre.en: '[automatic] overseas'
+  titre.fr: outre-mer
 établissement . taux ATMP:
   avec:
     taux collectif:
@@ -3737,3 +3759,16 @@ situation personnelle . domiciliation fiscale à l'étranger:
   question.fr: Quel est le taux de la cotisation AT/MP pour l'établissement ?
   titre.en: '[automatic] ATMP rate'
   titre.fr: taux ATMP
+établissement . zone:
+  description.en: >
+    [automatic] The location of your business (DROM, Alsace-Moselle, etc.)
+    affects
+
+    the calculation of social security contributions and applicable exemptions.
+  description.fr: |
+    La localisation de votre entreprise (DROM, Alsace-Moselle…) a un impact
+    sur le calcul des cotisations sociales et des exonérations applicables.
+  question.en: '[automatic] Where is your company registered?'
+  question.fr: Où votre entreprise est-elle domiciliée ?
+  titre.en: '[automatic] area'
+  titre.fr: zone
