@@ -22,7 +22,6 @@ Aucune donnée disponible.: Aucune donnée disponible.
 Avec <1>Acre</1>: Avec <1>Acre</1>
 Avec ACRE: Avec ACRE
 Budget: Budget
-Cette commune n’existe pas: Cette commune n’existe pas
 Cette opération n'est pas réversible.: Cette opération n'est pas réversible.
 Charger plus de résultats: Charger plus de résultats
 Charges: Charges
@@ -256,6 +255,9 @@ components:
       lien-documentation:
         aria-label: Lire la documentation sur {{ règle }}
         texte: Lire la documentation
+  select-commune:
+    no-result: Cette commune n’existe pas
+    no-result-in-zone: Cette commune n’existe pas dans la zone géographique de l’entreprise
   select-taux-risque:
     aria-label:
       card: "{{nature}} ({{taux}}), sélectionner ce taux"
