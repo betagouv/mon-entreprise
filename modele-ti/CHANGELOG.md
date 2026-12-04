@@ -3,6 +3,7 @@
 ## next
 
 ### Breaking changes
+- Remplace la question sur la commune par des questions sur la domiciliation : `établissement . zone` par défaut (inclut une distinction "Alsace-Moselle" inutilisée ici) ou `établissement . outre-mer` qui s'active lorsque `paramètres . domiciliation . distinction alsace-moselle` vaut `non`
 - Requiert publicodes 1.8.1 ou plus récent
 - Réorganise le calcul de l'impôt sur le revenu
 - Supprime le calcul de l'impôt avec le taux neutre
