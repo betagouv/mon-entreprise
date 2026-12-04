@@ -1,0 +1,70 @@
+name: Nettoyage des review apps
+# Planifié plutôt que déclenché à la fermeture d'une PR : GitHub bloque par défaut
+# pull_request_target sur les dépôts publics, et pull_request ne transmet pas les secrets
+# aux PR de fork. Une ressource n'est supprimée que si sa PR est fermée ou fusionnée.
+on:
+  schedule:
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: nettoyage-review-apps
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  clevercloud:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      CLEVER_TOKEN: ${{ secrets.CLEVER_TOKEN }}
+      CLEVER_SECRET: ${{ secrets.CLEVER_SECRET }}
+      CLEVER_ORGA_ID: ${{ secrets.CLEVER_ORGA_ID }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: ./.github/actions/clever-tools
+      - name: Supprimer les review apps des PR fermées
+        run: |
+          applications=$(clever applications list --org "$CLEVER_ORGA_ID" --format json \
+            | jq -r '.[].applications[] | select(.name | test("^(mon-entreprise|mycompanyinfrance)-pr-[0-9]+$")) | "\(.app_id):\(.name)"')
+          for application in $applications; do
+            id=${application%%:*}
+            nom=${application#*:}
+            etat=$(gh pr view "${nom##*-pr-}" --repo "$GITHUB_REPOSITORY" --json state --jq .state)
+            if [ "$etat" = CLOSED ] || [ "$etat" = MERGED ]; then
+              clever delete --app "$id" --yes
+              echo "$nom supprimée (PR $etat)"
+            fi
+          done
+
+  algolia:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      ALGOLIA_APP_ID: ${{ secrets.ALGOLIA_APP_ID }}
+      ALGOLIA_ADMIN_KEY: ${{ secrets.ALGOLIA_ADMIN_KEY }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: ./.github/actions/install
+      - name: Supprimer les index Algolia des PR fermées
+        run: |
+          prs=$(curl --fail-with-body --silent --show-error "https://$ALGOLIA_APP_ID.algolia.net/1/indexes" \
+              --header "x-algolia-application-id: $ALGOLIA_APP_ID" \
+              --header "x-algolia-api-key: $ALGOLIA_ADMIN_KEY" \
+            | jq -r '.items[].name | capture("^monentreprise-(?<pr>[0-9]+)-").pr' \
+            | sort -un)
+          for pr in $prs; do
+            etat=$(gh pr view "$pr" --repo "$GITHUB_REPOSITORY" --json state --jq .state)
+            if [ "$etat" = CLOSED ] || [ "$etat" = MERGED ]; then
+              ALGOLIA_INDEX_PREFIX="monentreprise-$pr-" yarn workspace site algolia:clean
+              echo "Index de la PR $pr supprimés (PR $etat)"
+            fi
+          done
