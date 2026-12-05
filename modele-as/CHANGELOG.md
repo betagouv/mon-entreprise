@@ -26,6 +26,8 @@
 
 ### Corrections
 - Corrige le calcul de la CEHR
+- Borne à 0 l'inversion de `assimilé salarié . rémunération . salaire brut`, qui renvoyait -1 000 000 €/an lorsque la rémunération totale valait 0 €
+- Rend `assimilé salarié . cotisations . prévoyances` non applicable en l'absence de rémunération brute
 
 
 ## 0.1.0
