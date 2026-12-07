@@ -1,6 +1,8 @@
 établissement . taux ATMP . taux collectif:
   unité: '%'
   variations:
+    - si: établissement . code risque = non
+      alors: salarié . cotisations . ATMP . taux moyen
     - si: établissement . code risque = 'code 27-1ZF'
       alors: établissement . code risque . code 27-1ZF
     - si: établissement . code risque = 'code 27-4CH'
