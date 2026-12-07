@@ -3,6 +3,7 @@
 ## next
 
 ### Breaking changes
+- Requiert publicodes 1.8.1 ou plus récent
 - Renomme `plafond sécurité sociale . N-1` en `plafond sécurité sociale . cas général . N-1`
 - Déplace `salarié . cotisations . exonérations . Tmin` et `salarié . cotisations . exonérations . Tdelta` sous `salarié . cotisations . exonérations . RGDU`
 - La JEI ne rend plus non applicables la RGDU, le Lodeom et ses taux réduits, et le Lodeom ne rend plus la RGDU non applicable : leur exclusion passe par `salarié . dispositif d'exonération`

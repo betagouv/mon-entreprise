@@ -3,6 +3,7 @@
 ## next
 
 ### Breaking changes
+- Requiert publicodes 1.8.1 ou plus récent
 - Réorganise le calcul de l'impôt sur le revenu
 - Supprime le calcul de l'impôt avec le taux neutre
 - Renomme `plafond sécurité sociale . métropole` en `plafond sécurité sociale . cas général`
