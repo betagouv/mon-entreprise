@@ -21429,7 +21429,7 @@ __metadata:
     js-yaml: "npm:^4.1.0"
     onchange: "npm:^7.1.0"
   peerDependencies:
-    publicodes: ^1.0.4
+    publicodes: ^1.8.1
   languageName: unknown
   linkType: soft
 
@@ -21440,7 +21440,7 @@ __metadata:
     js-yaml: "npm:^4.1.0"
     onchange: "npm:^7.1.0"
   peerDependencies:
-    publicodes: ^1.0.4
+    publicodes: ^1.8.1
   languageName: unknown
   linkType: soft
 
@@ -21451,7 +21451,7 @@ __metadata:
     js-yaml: "npm:^4.1.0"
     onchange: "npm:^7.1.0"
   peerDependencies:
-    publicodes: ^1.0.4
+    publicodes: ^1.8.1
   languageName: unknown
   linkType: soft
 
