@@ -26,6 +26,11 @@ export const initialSituationFrontalierSuisse: SituationFrontalierSuisse = {
 	autresRevenus: O.none(),
 }
 
+export const PREMIÈRE_DATE_AFFILIATION_ADMISE = new Date(2014, 0, 1)
+
+export const dateAffiliationAdmise = (dateAffiliation: Date): boolean =>
+	dateAffiliation >= PREMIÈRE_DATE_AFFILIATION_ADMISE
+
 export const situationEstCommencée = (
 	situation: SituationFrontalierSuisse
 ): boolean =>
@@ -38,7 +43,7 @@ export const datesAffiliationCohérentes = (
 		O.zipWith(
 			situation.dateAffiliation,
 			situation.dateFinAffiliation,
-			(début, fin) => début <= fin
+			(début, fin) => début < fin
 		),
 		O.getOrElse(() => true)
 	)
@@ -47,5 +52,6 @@ export const estSituationValide = (
 	situation: SituationFrontalierSuisse
 ): situation is SituationFrontalierSuisseValide =>
 	O.isSome(situation.dateAffiliation) &&
+	dateAffiliationAdmise(situation.dateAffiliation.value) &&
 	O.isSome(situation.salaires) &&
 	datesAffiliationCohérentes(situation)
