@@ -503,7 +503,8 @@ salarié . rémunération . frais professionnels:
             - si: date >= 01/2023
               alors: 6.91 €/titres-restaurant
             - si: date >= 01/2022
-              alors: 6.50€/titres-restaurant
+              alors: 6.50 €/titres-restaurant
+
         employeur: montant * taux employeur
 
         montant:
@@ -760,7 +761,6 @@ salarié . rémunération . frais professionnels:
                 - le covoiturage en tant que conducteur ou passager ;
                 - les transports publics de personnes (autres que ceux concernés par la prise en charge obligatoire des frais d’abonnement) ;
                 - les autres services de mobilité partagée.
-
               références:
                 Forfait mobilité durable: https://entreprendre.service-public.fr/vosdroits/F33808
                 'FAQ : le forfait mobilités durables': https://www.ecologie.gouv.fr/faq-forfait-mobilites-durables-fmd
