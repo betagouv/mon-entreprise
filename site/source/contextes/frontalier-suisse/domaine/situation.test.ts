@@ -2,25 +2,53 @@ import * as O from 'effect/Option'
 import { describe, expect, it } from 'vitest'
 
 import { eurosParAn } from '@/domaine/MontantRecurrent'
+import { testerEn } from '@/test/testerEn'
 
 import {
 	dateAffiliationAdmise,
 	datesAffiliationCohérentes,
 	estSituationValide,
-	initialSituationFrontalierSuisse,
+	situationEstCommencée,
+	SituationFrontalierSuisse,
+	situationInitiale,
 } from './situation'
 
-const avec = (champs: Partial<typeof initialSituationFrontalierSuisse>) => ({
-	...initialSituationFrontalierSuisse,
+const avec = (champs: Partial<SituationFrontalierSuisse>) => ({
+	...situationInitiale(),
 	...champs,
 })
 
+describe('situationInitiale', () => {
+	it("retient l'année en cours comme année de cotisation", () => {
+		testerEn(2026)
+
+		expect(situationInitiale().annéeCotisation).toBe(2026)
+	})
+})
+
+describe('situationEstCommencée', () => {
+	it("n'est pas commencée au départ", () => {
+		expect(situationEstCommencée(situationInitiale())).toBe(false)
+	})
+
+	it("est commencée dès qu'une autre année de cotisation est choisie", () => {
+		testerEn(2026)
+
+		expect(situationEstCommencée(avec({ annéeCotisation: 2025 }))).toBe(true)
+	})
+
+	it("est commencée dès qu'une fin d'affiliation est saisie", () => {
+		expect(
+			situationEstCommencée(
+				avec({ dateFinAffiliation: O.some(new Date(2026, 5, 30)) })
+			)
+		).toBe(true)
+	})
+})
+
 describe('estSituationValide', () => {
-	it('exige la date d’affiliation et les salaires', () => {
-		const situation = avec({
-			dateAffiliation: O.some(new Date(2026, 0, 1)),
-			salaires: O.some(eurosParAn(45_000)),
-		})
+	it('exige les salaires', () => {
+		const situation = avec({ salaires: O.some(eurosParAn(45_000)) })
 
 		expect(estSituationValide(situation)).toBe(true)
 	})
@@ -41,10 +69,13 @@ describe('estSituationValide', () => {
 		expect(estSituationValide(situation)).toBe(false)
 	})
 
-	it('est invalide sans date d’affiliation', () => {
-		const situation = avec({ salaires: O.some(eurosParAn(45_000)) })
+	it('reste valide avec une date d’affiliation', () => {
+		const situation = avec({
+			dateAffiliation: O.some(new Date(2026, 0, 1)),
+			salaires: O.some(eurosParAn(45_000)),
+		})
 
-		expect(estSituationValide(situation)).toBe(false)
+		expect(estSituationValide(situation)).toBe(true)
 	})
 
 	it('est invalide quand la fin d’affiliation précède le début', () => {
