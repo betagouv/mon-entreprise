@@ -11,27 +11,38 @@ import {
 } from '@/domaine/MontantRecurrent'
 import { valeurPourAnnée } from '@/domaine/ValeurAnnuelle'
 
-import { annéeDesRevenus } from './annee-de-simulation'
-import { joursAffiliésDansAnnée, joursDansAnnée } from './jours-affiliation'
+import {
+	AnnéeDeCotisation,
+	AnnéeDeRevenus,
+	annéeDesRevenus,
+} from './annee-de-cotisation'
+import {
+	joursAffiliésDansAnnée,
+	joursDansAnnée,
+	PériodeAffiliée,
+	périodeAffiliéeDansAnnée,
+} from './jours-affiliation'
 import { SituationFrontalierSuisseValide } from './situation'
 
 export const TAUX_COTISATION_MALADIE = 0.08
 export const TAUX_ABATTEMENT_PASS = 0.25
 
-export const plafondSécuritéSociale = (année: number): Montant<'€/an'> =>
+export const plafondSécuritéSociale = (
+	année: AnnéeDeCotisation
+): Montant<'€/an'> =>
 	eurosParAn(valeurPourAnnée(PLAFOND_ANNUEL_SECURITE_SOCIALE, année))
 
-export const abattementSécuritéSociale = (année: number): Montant<'€/an'> =>
-	fois(plafondSécuritéSociale(année), TAUX_ABATTEMENT_PASS)
+export const abattementSécuritéSociale = (
+	année: AnnéeDeCotisation
+): Montant<'€/an'> => fois(plafondSécuritéSociale(année), TAUX_ABATTEMENT_PASS)
 
-export interface CotisationMaladie {
+export interface DécompositionCotisationMaladie {
 	annuel: Montant<'€/an'>
 	mensuel: Montant<'€/mois'>
 	prorataAnnéePartielle: O.Option<Montant<'€'>>
-}
-
-export interface DécompositionCotisationMaladie extends CotisationMaladie {
-	annéeRevenus: number
+	périodeAffiliée: PériodeAffiliée
+	annéeCotisation: AnnéeDeCotisation
+	annéeRevenus: AnnéeDeRevenus
 	salaires: Montant<'€/an'>
 	autresRevenus: Montant<'€/an'>
 	assiette: Montant<'€/an'>
@@ -39,55 +50,55 @@ export interface DécompositionCotisationMaladie extends CotisationMaladie {
 	joursAffiliation: number
 }
 
+const baseDeCalcul = (
+	assiette: Montant<'€/an'>,
+	annéeCotisation: AnnéeDeCotisation
+): Montant<'€/an'> => {
+	const baseBrute = moins(assiette, abattementSécuritéSociale(annéeCotisation))
+
+	return estNégatif(baseBrute) ? eurosParAn(0) : arrondirÀLEuro(baseBrute)
+}
+
+const prorataDeLAnnée = (
+	annuel: Montant<'€/an'>,
+	joursAffiliation: number,
+	annéeCotisation: AnnéeDeCotisation
+): Montant<'€'> =>
+	arrondirÀLEuro(
+		euros((annuel.valeur * joursAffiliation) / joursDansAnnée(annéeCotisation))
+	)
+
 export const décomposeCotisationMaladie = (
 	situation: SituationFrontalierSuisseValide
 ): DécompositionCotisationMaladie => {
-	const dateAffiliation = situation.dateAffiliation.value
-	const dateFinAffiliation = O.getOrUndefined(situation.dateFinAffiliation)
-	const annéeRevenus = annéeDesRevenus(dateAffiliation, dateFinAffiliation)
+	const { annéeCotisation } = situation
+	const début = O.getOrUndefined(situation.dateAffiliation)
+	const fin = O.getOrUndefined(situation.dateFinAffiliation)
 
 	const salaires = situation.salaires.value
 	const autresRevenus = O.getOrElse(situation.autresRevenus, () =>
 		eurosParAn(0)
 	)
 	const assiette = plus(salaires, autresRevenus)
-
-	const baseBrute = moins(assiette, abattementSécuritéSociale(annéeRevenus))
-	const base = estNégatif(baseBrute) ? eurosParAn(0) : baseBrute
-
+	const base = baseDeCalcul(assiette, annéeCotisation)
 	const annuel = arrondirÀLEuro(fois(base, TAUX_COTISATION_MALADIE))
-	const mensuel = arrondirÀLEuro(toEurosParMois(annuel))
-
-	const joursAffiliation = joursAffiliésDansAnnée(
-		dateAffiliation,
-		dateFinAffiliation
-	)
-	const joursAnnée = joursDansAnnée(annéeRevenus)
-	const prorataAnnéePartielle =
-		joursAffiliation < joursAnnée
-			? O.some(
-					arrondirÀLEuro(euros((annuel.valeur * joursAffiliation) / joursAnnée))
-				)
-			: O.none()
+	const joursAffiliation = joursAffiliésDansAnnée(annéeCotisation, début, fin)
+	const périodeAffiliée = périodeAffiliéeDansAnnée(annéeCotisation, début, fin)
 
 	return {
-		annéeRevenus,
+		annéeCotisation,
+		annéeRevenus: annéeDesRevenus(annéeCotisation),
 		salaires,
 		autresRevenus,
 		assiette,
 		base,
 		joursAffiliation,
 		annuel,
-		mensuel,
-		prorataAnnéePartielle,
+		mensuel: arrondirÀLEuro(toEurosParMois(annuel)),
+		prorataAnnéePartielle:
+			périodeAffiliée._tag === 'AnnéeComplète'
+				? O.none()
+				: O.some(prorataDeLAnnée(annuel, joursAffiliation, annéeCotisation)),
+		périodeAffiliée,
 	}
-}
-
-export const calculeCotisationMaladie = (
-	situation: SituationFrontalierSuisseValide
-): CotisationMaladie => {
-	const { annuel, mensuel, prorataAnnéePartielle } =
-		décomposeCotisationMaladie(situation)
-
-	return { annuel, mensuel, prorataAnnéePartielle }
 }

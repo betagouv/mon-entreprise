@@ -1,4 +1,6 @@
 import {
+	annéeDeCotisationEnCours,
+	annéeDesRevenus,
 	TAUX_ABATTEMENT_PASS,
 	TAUX_COTISATION_MALADIE,
 } from '@/contextes/frontalier-suisse'
@@ -7,9 +9,13 @@ import { Décomposition } from './Décomposition'
 
 export const tauxAbattement = Math.round(TAUX_ABATTEMENT_PASS * 100)
 export const tauxCotisation = Math.round(TAUX_COTISATION_MALADIE * 100)
+export const annéeExemple = annéeDeCotisationEnCours()
+export const annéeRevenusExemple = annéeDesRevenus(annéeExemple)
 
 export const metadata = {
 	title: 'Understanding how your health insurance contribution is calculated',
+	metaTitle:
+		'Documentation - Health insurance contributions for Swiss cross-border workers',
 	description:
 		'The detailed calculation of the health insurance contribution for cross-border workers in Switzerland',
 }
@@ -20,12 +26,10 @@ As a **cross-border worker in Switzerland** covered by the French health insuran
 
 > **Annual contribution = (base − allowance) × {tauxCotisation}%**
 
-- **Income base**: the sum of your **salaries** and your **other income** for the year.
-- **Allowance**: **{tauxAbattement}% of the annual social security ceiling (PASS)**, revalued each year.
+- **Income base**: the sum of your **salaries** and your **other income** from two years earlier: your {annéeRevenusExemple} income for the {annéeExemple} contribution.
+- **Allowance**: **{tauxAbattement}% of the annual social security ceiling (PASS)** of the contribution year.
 - **Rate**: **{tauxCotisation}%**.
-- **Rounding**: to the nearest euro.
-
-The contribution estimated from this income will apply two years later.
+- **Rounding**: the calculation base and the contribution are rounded to the nearest euro.
 
 ## Partial years (prorating)
 

@@ -4,8 +4,14 @@ import * as O from 'effect/Option'
 import { Montant } from '@/domaine/Montant'
 import { Situation } from '@/domaine/Situation'
 
+import {
+	AnnéeDeCotisation,
+	annéeDeCotisationEnCours,
+} from './annee-de-cotisation'
+
 export interface SituationFrontalierSuisse extends Situation {
 	_type: 'frontalier-suisse'
+	annéeCotisation: AnnéeDeCotisation
 	dateAffiliation: O.Option<Date>
 	dateFinAffiliation: O.Option<Date>
 	salaires: O.Option<Montant<'€/an'>>
@@ -13,23 +19,31 @@ export interface SituationFrontalierSuisse extends Situation {
 }
 
 export interface SituationFrontalierSuisseValide extends SituationFrontalierSuisse {
-	dateAffiliation: O.Some<Date>
 	salaires: O.Some<Montant<'€/an'>>
 }
 
-export const initialSituationFrontalierSuisse: SituationFrontalierSuisse = {
+export const situationInitiale = (): SituationFrontalierSuisse => ({
 	_tag: 'Situation',
 	_type: 'frontalier-suisse',
+	annéeCotisation: annéeDeCotisationEnCours(),
 	dateAffiliation: O.none(),
 	dateFinAffiliation: O.none(),
 	salaires: O.none(),
 	autresRevenus: O.none(),
-}
+})
+
+export const PREMIÈRE_DATE_AFFILIATION_ADMISE = new Date(2014, 0, 1)
+
+export const dateAffiliationAdmise = (dateAffiliation: Date): boolean =>
+	dateAffiliation >= PREMIÈRE_DATE_AFFILIATION_ADMISE
 
 export const situationEstCommencée = (
 	situation: SituationFrontalierSuisse
 ): boolean =>
-	O.isSome(situation.dateAffiliation) || O.isSome(situation.salaires)
+	situation.annéeCotisation !== annéeDeCotisationEnCours() ||
+	O.isSome(situation.dateAffiliation) ||
+	O.isSome(situation.dateFinAffiliation) ||
+	O.isSome(situation.salaires)
 
 export const datesAffiliationCohérentes = (
 	situation: SituationFrontalierSuisse
@@ -38,7 +52,7 @@ export const datesAffiliationCohérentes = (
 		O.zipWith(
 			situation.dateAffiliation,
 			situation.dateFinAffiliation,
-			(début, fin) => début <= fin
+			(début, fin) => début < fin
 		),
 		O.getOrElse(() => true)
 	)
@@ -46,6 +60,10 @@ export const datesAffiliationCohérentes = (
 export const estSituationValide = (
 	situation: SituationFrontalierSuisse
 ): situation is SituationFrontalierSuisseValide =>
-	O.isSome(situation.dateAffiliation) &&
 	O.isSome(situation.salaires) &&
+	pipe(
+		situation.dateAffiliation,
+		O.map(dateAffiliationAdmise),
+		O.getOrElse(() => true)
+	) &&
 	datesAffiliationCohérentes(situation)

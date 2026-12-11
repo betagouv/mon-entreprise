@@ -17,6 +17,7 @@ import {
 	NumberField,
 	QuantitéField,
 	type DateFieldProps,
+	type ValidationDate,
 } from '@/design-system'
 import { isIsoDate } from '@/domaine/Date'
 import {
@@ -142,8 +143,7 @@ interface RuleInputProps {
 	inputType?: ChoiceDisplayType
 	modifiers?: Record<string, string>
 	required?: boolean
-	errorMessage?: string
-	validation?: DateFieldProps['validation']
+	validationDate?: ValidationDate
 
 	className?: string
 	autoFocus?: boolean
@@ -167,8 +167,7 @@ export default function RuleInput({
 	engine,
 	small,
 	displayedUnit,
-	errorMessage,
-	validation,
+	validationDate,
 	...accessibilityProps
 }: RuleInputProps) {
 	const dispatch = useDispatch()
@@ -336,8 +335,7 @@ export default function RuleInput({
 					describedby: accessibilityProps['aria-describedby'],
 				}}
 				type={rule.rawNode.type as DateFieldProps['type']}
-				errorMessage={errorMessage}
-				validation={validation}
+				validation={validationDate}
 			/>
 		)
 	}

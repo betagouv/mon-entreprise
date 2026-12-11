@@ -1,4 +1,3 @@
-import * as O from 'effect/Option'
 import { Route, Routes } from 'react-router-dom'
 
 import { Simulateur } from '@/components/Simulateur/Simulateur'
@@ -19,7 +18,7 @@ import { cotisationMaladieFrontalierSuisseMetadata } from './metadata'
 import { ObjectifAutresRevenus } from './objectifs/ObjectifAutresRevenus'
 import { ObjectifSalaires } from './objectifs/ObjectifSalaires'
 import { RésultatCotisation } from './objectifs/RésultatCotisation'
-import { groupesDeQuestions, questionsPrincipales } from './questions'
+import { questionsPrincipales } from './questions'
 
 const PageSimulateur = () => {
 	const metadata = usePageMetadata(cotisationMaladieFrontalierSuisseMetadata)
@@ -40,9 +39,7 @@ const PageSimulateur = () => {
 			<Simulateur
 				metadata={metadata}
 				situation={situation}
-				questionsPrincipalesRépondues={O.isSome(situation.dateAffiliation)}
 				questionsFourniesPrincipales={questionsPrincipales}
-				groupesDeQuestionsFournies={groupesDeQuestions}
 				montantsÀSaisir={
 					<>
 						<ObjectifSalaires />

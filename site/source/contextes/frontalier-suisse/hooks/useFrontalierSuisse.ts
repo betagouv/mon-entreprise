@@ -4,27 +4,23 @@ import { useMemo } from 'react'
 import { Montant } from '@/domaine/Montant'
 
 import {
-	annéeDeSimulation,
+	AnnéeDeCotisation,
 	annéeDesRevenus,
-} from '../domaine/annee-de-simulation'
-import {
-	initialSituationFrontalierSuisse,
-	SituationFrontalierSuisse,
-} from '../domaine/situation'
+} from '../domaine/annee-de-cotisation'
+import { situationInitiale } from '../domaine/situation'
 import { useSituationContext } from './FrontalierSuisseContext'
 
 export const useFrontalierSuisse = () => {
 	const { situation, updateSituation } = useSituationContext()
 
-	const annéeRevenus = Option.isSome(situation.dateAffiliation)
-		? annéeDesRevenus(
-				situation.dateAffiliation.value,
-				Option.getOrUndefined(situation.dateFinAffiliation)
-			)
-		: annéeDeSimulation()
+	const annéeRevenus = annéeDesRevenus(situation.annéeCotisation)
 
 	const set = useMemo(
 		() => ({
+			annéeCotisation: (annéeCotisation: AnnéeDeCotisation) => {
+				updateSituation((prev) => ({ ...prev, annéeCotisation }))
+			},
+
 			dateAffiliation: (dateAffiliation: Option.Option<Date>) => {
 				updateSituation((prev) => ({ ...prev, dateAffiliation }))
 			},
@@ -41,12 +37,8 @@ export const useFrontalierSuisse = () => {
 				updateSituation((prev) => ({ ...prev, autresRevenus }))
 			},
 
-			situation: (situation: SituationFrontalierSuisse) => {
-				updateSituation(() => situation)
-			},
-
 			reset: () => {
-				updateSituation(() => initialSituationFrontalierSuisse)
+				updateSituation(situationInitiale)
 			},
 		}),
 		[updateSituation]

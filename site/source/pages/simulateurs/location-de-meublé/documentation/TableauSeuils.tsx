@@ -62,7 +62,7 @@ export const TableauSeuils = () => {
 						<Valeur couleur="primary"></Valeur>
 					</td>
 					<td>
-						<strong>{0}%</strong>
+						<strong>0%</strong>
 					</td>
 				</tr>
 			</tbody>

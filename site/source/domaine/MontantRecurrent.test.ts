@@ -1,4 +1,4 @@
-import { Either, Equal, pipe } from 'effect'
+import { Either, Equal, Option, pipe } from 'effect'
 import { describe, expect, expectTypeOf, it } from 'vitest'
 
 import { fois, Montant } from './Montant'
@@ -14,6 +14,7 @@ import {
 	eurosParMois,
 	moins,
 	parRapportÀ,
+	parseEurosParAn,
 	plus,
 	pourcentageParRapportÀ,
 	sommeEnEurosParAn,
@@ -200,4 +201,18 @@ describe('MontantRécurrent', () => {
 			expect(vérificationsDeTypes).toBeDefined()
 		})
 	})
+})
+
+describe('parseEurosParAn', () => {
+	it('lit un nombre positif ou nul comme un montant en euros par an', () => {
+		expect(parseEurosParAn(50_000)).toEqual(Option.some(eurosParAn(50_000)))
+		expect(parseEurosParAn(0)).toEqual(Option.some(eurosParAn(0)))
+	})
+
+	it.each([[-1], [Number.NaN], [Infinity], ['50000'], [undefined]])(
+		'écarte %s',
+		(valeur) => {
+			expect(parseEurosParAn(valeur)).toEqual(Option.none())
+		}
+	)
 })

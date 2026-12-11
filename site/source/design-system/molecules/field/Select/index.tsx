@@ -71,16 +71,16 @@ const Button = styled.button`
 		`}
 `
 
-const Value = styled.span`
+const Value = styled.span<{ $sousLeLibellé: boolean }>`
 	display: inline-flex;
 	align-items: center;
 	font-size: ${({ theme }) => theme.fontSizes.base};
 	line-height: ${({ theme }) => theme.lineHeights.base};
-	margin-top: 1rem;
+	margin-top: ${({ $sousLeLibellé }) => ($sousLeLibellé ? '1rem' : '0')};
 `
 
 const StyledIcon = styled(CarretDownIcon)`
-	margin: 0 4px;
+	margin: 0 4px 0 ${({ theme }) => theme.spacings.sm};
 `
 
 const Wrapper = styled.div<{ $isOpen: boolean }>`
@@ -195,7 +195,7 @@ export function Select<T extends Record<string, unknown>>(
 					</Label>
 				)}
 				<Button {...mergeProps(omit(buttonProps, 'id'), focusProps)} ref={ref}>
-					<Value {...valueProps}>
+					<Value {...valueProps} $sousLeLibellé={!!props.label && !props.small}>
 						{state.selectedItem != null
 							? state.selectedItem.rendered
 							: t('select.value.default', 'Choisissez une option')}

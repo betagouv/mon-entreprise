@@ -1901,45 +1901,39 @@ pages:
           montant: Montant
           prorata: Cotisation {{année}} au prorata
           étape: Étape
-        meta-description: Comprendre le calcul de la cotisation maladie des
-          travailleur·euses frontalier·ères en Suisse
-        meta-titre: Documentation - Cotisation maladie frontalier suisse
-        titre: Comprendre le calcul de votre cotisation maladie
       meta:
         description: Estimez le coût de votre cotisation maladie française en tant que
-          travailleur·euse frontalier·ère en Suisse.
+          travailleur frontalier ou travailleuse frontalière en Suisse.
         title: Cotisation maladie frontalier suisse
       objectifs:
         autres-revenus: Autres revenus perçus en {{annéeRevenus}}
         salaires: Salaires perçus en {{annéeRevenus}}
       questions:
+        année-cotisation:
+          libellé: Année de cotisation
         date-affiliation:
-          erreur: La date de début d’affiliation ne peut pas être postérieure à la date de
-            fin.
+          erreur: La date de début d’affiliation doit être antérieure à la date de fin.
+          erreur-trop-ancienne: La date de début d’affiliation ne peut pas être antérieure
+            au {{date}}.
           libellé: Date de début d’affiliation
         date-fin-affiliation:
-          erreur: La date de fin d’affiliation ne peut pas être antérieure à la date de
-            début.
+          erreur: La date de fin d’affiliation doit être postérieure à la date de début.
           libellé: Date de fin d’affiliation
-        groupe-affiliation:
-          réponse-depuis: depuis le <1></1>
-          réponse-période: du <1></1> au <3></3>
-          titre: Affiliation
       résultat:
         annuel: Cotisation maladie annuelle
-        avertissement-futur: Votre affiliation étant à venir, cette estimation suppose
-          que le taux et le plafond de cotisation n’évoluent pas d’ici là.
+        année-partielle: Cotisation maladie {{année}}
+        année-pleine: Cotisation en année pleine
         estimation: |-
           Estimation d’après vos revenus {{annéeRevenus}},
-          applicable à votre cotisation {{annéeApplication}}.
+          applicable à votre cotisation {{annéeCotisation}}.
         mensuel: Cotisation maladie mensuelle
         prorata:
+          aucun-jour: aucun jour d’affiliation en {{année}}
           depuis: à partir du {{date}}
           jusquà: jusqu’au {{date}}
           période: du {{début}} au {{fin}}
-          titre: Cotisation {{année}} au prorata
       shortname: Cotisation maladie frontalier suisse
-      title: Cotisations maladie des travailleuses et travailleurs frontalier·e·s en
+      title: Cotisations maladie des travailleuses et travailleurs frontaliers en
         Suisse
     coût-création-entreprise:
       meta:
@@ -2236,7 +2230,7 @@ pages:
           base: "Base imposable : <2>{{baseImposable}}</2>"
           recettes: "Pour des recettes de {{recettes}} en location classique :"
         recettes-déclarées: Vous avez indiqué <2>{{recettes}}</2> de recettes.
-        remplir-simulateur: Remplissez le simulateur pour plus d’information
+        remplir-simulateur: Remplissez le simulateur pour plus d’informations.
         seuils:
           abattement: Abattement forfaitaire
           classique: Location meublée classique
