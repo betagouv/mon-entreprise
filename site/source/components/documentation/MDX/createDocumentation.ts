@@ -60,49 +60,53 @@ function createDocumentation(
 	})
 }
 
-export interface MDXDocumentationResult {
-	documentations: MDXDocumentation[]
-	indexComponent?: ComponentType
-	indexMetadata?: MDXModule['metadata']
+export interface MétadonnéesAccueil {
+	title: string
+	metaTitle: string
+	description: string
 }
 
-/**
- * Crée automatiquement la documentation à partir de tous les fichiers .mdx
- * d'un dossier en utilisant Vite glob imports
- *
- * @param globModules - Le résultat de import.meta.glob('*.mdx', { eager: true })
- * @returns Un objet contenant les documentations et un composant index
- *
- * @example
- * ```typescript
- * const modules = import.meta.glob('./*.mdx', { eager: true })
- * const { documentations, indexComponent } = createMDXDocumentationFromGlob(modules)
- * ```
- */
+export interface MDXDocumentationResult {
+	documentations: MDXDocumentation[]
+	accueil: { component: ComponentType; métadonnées: MétadonnéesAccueil }
+}
+
 export function createDocumentationFromGlob(
 	globModules: Record<string, unknown>,
 	langue: AvailableLang = 'fr'
 ): MDXDocumentationResult {
 	const modulesParSlug = sélectionnerModulesParLangue(globModules, langue)
 
-	const processedModules: Record<string, MDXModule | ComponentType> = {}
-	let indexComponent: ComponentType | undefined
-	let indexMetadata: MDXModule['metadata']
-
-	Object.entries(modulesParSlug).forEach(([slug, module]) => {
-		if (slug === 'index') {
-			indexComponent = getDefaultComponent(module)
-			indexMetadata = getMetadata(module)
-		} else {
-			processedModules[slug] = module
-		}
-	})
+	const { index, ...pages } = modulesParSlug
+	if (!index) {
+		throw new Error(
+			'Documentation MDX : page d’accueil manquante (index.fr.mdx, index.en.mdx, …).'
+		)
+	}
 
 	return {
-		documentations: createDocumentation(processedModules),
-		indexComponent,
-		indexMetadata,
+		documentations: createDocumentation(pages),
+		accueil: {
+			component: getDefaultComponent(index),
+			métadonnées: valideMétadonnéesAccueil(getMetadata(index)),
+		},
 	}
+}
+
+function valideMétadonnéesAccueil(
+	métadonnées: MDXModule['metadata']
+): MétadonnéesAccueil {
+	const { title, metaTitle, description } = métadonnées ?? {}
+	if (title && metaTitle && description) {
+		return { title, metaTitle, description }
+	}
+
+	const manquantes = Object.entries({ title, metaTitle, description })
+		.filter(([, valeur]) => !valeur)
+		.map(([champ]) => champ)
+	throw new Error(
+		`Documentation MDX : métadonnée(s) manquante(s) sur la page d’accueil : ${manquantes.join(', ')}.`
+	)
 }
 
 type ModuleMDX = MDXModule | ComponentType

@@ -22,8 +22,10 @@ export const DocumentationHub = ({
 	const { currentPath } = useNavigation()
 	const docUrl = baseUrl + '/documentation'
 
-	const { documentations, indexComponent, indexMetadata } =
-		createDocumentationFromGlob(mdxModules, parseLangue(i18n.language))
+	const { documentations, accueil } = createDocumentationFromGlob(
+		mdxModules,
+		parseLangue(i18n.language)
+	)
 
 	if (!currentPath.endsWith('/documentation')) {
 		return (
@@ -40,11 +42,11 @@ export const DocumentationHub = ({
 			documentations={documentations}
 			baseUrl={baseUrl}
 			docUrl={docUrl}
-			title={indexMetadata?.title ?? ''}
+			title={accueil.métadonnées.title}
 			trackingPageName={trackingPageName}
-			metaTitle={indexMetadata?.metaTitle ?? ''}
-			metaDescription={indexMetadata?.description ?? ''}
-			indexComponent={indexComponent}
+			metaTitle={accueil.métadonnées.metaTitle}
+			metaDescription={accueil.métadonnées.description}
+			indexComponent={accueil.component}
 		/>
 	)
 }
