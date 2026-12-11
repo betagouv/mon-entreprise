@@ -1824,11 +1824,6 @@ pages:
           montant: Amount
           prorata: Prorated contribution for {{année}}
           étape: Step
-        meta-description: Understanding How Health Insurance Contributions Are
-          Calculated for Cross-Border Workers in Switzerland
-        meta-titre: Documentation - Health Insurance Contributions for Swiss
-          Cross-Border Workers
-        titre: Understanding How Your Health Insurance Contribution Is Calculated
       meta:
         description: Estimate the cost of your French health insurance contributions as
           a cross-border worker in Switzerland.
