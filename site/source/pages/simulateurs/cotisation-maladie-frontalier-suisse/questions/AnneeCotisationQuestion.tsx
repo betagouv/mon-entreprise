@@ -1,8 +1,10 @@
+import { Option } from 'effect'
 import { Key, useCallback } from 'react'
 import { styled } from 'styled-components'
 
 import { ComposantQuestionFournie } from '@/components/Simulateur/Questions/ComposantQuestionFournie'
 import {
+	annéeDeCotisationProposée,
 	annéesDeCotisationProposées,
 	SituationFrontalierSuisse,
 	useFrontalierSuisse,
@@ -15,7 +17,8 @@ export const AnnéeCotisationQuestion: ComposantQuestionFournie<
 	const { situation, set } = useFrontalierSuisse()
 
 	const handleChange = useCallback(
-		(année: Key) => set.annéeCotisation(Number(année)),
+		(année: Key) =>
+			Option.map(annéeDeCotisationProposée(Number(année)), set.annéeCotisation),
 		[set]
 	)
 
