@@ -3,13 +3,11 @@ import { useTranslation } from 'react-i18next'
 
 import { ObjectifDeSimulation } from '@/components/Simulation/ObjectifDeSimulation'
 import {
-	annéeDeCotisation,
-	annéeDeSimulation,
-	annéeDesRevenus,
-	calculeCotisationMaladie,
+	décomposeCotisationMaladie,
+	PériodeAffiliée,
 	SituationFrontalierSuisseValide,
 } from '@/contextes/frontalier-suisse'
-import { Body, Link, Message } from '@/design-system'
+import { Link } from '@/design-system'
 import { useSitePaths } from '@/hooks/useSitePaths'
 import { LOCALE_PAR_LANGUE, parseLangue } from '@/locales/langue'
 
@@ -18,52 +16,15 @@ export const RésultatCotisation = ({
 }: {
 	situation: SituationFrontalierSuisseValide
 }) => {
-	const { t, i18n } = useTranslation()
+	const { t } = useTranslation()
 	const { absoluteSitePaths } = useSitePaths()
 
-	const dateAffiliation = situation.dateAffiliation.value
-	const dateFinAffiliation = Option.getOrUndefined(situation.dateFinAffiliation)
-	const annéeCotisation = annéeDeCotisation(dateAffiliation, dateFinAffiliation)
-	const cotisation = calculeCotisationMaladie(situation)
+	const cotisation = décomposeCotisationMaladie(situation)
+	const { annéeCotisation, annéeRevenus } = cotisation
 
 	const documentationUrl =
 		absoluteSitePaths.simulateurs['cotisation-maladie-frontalier-suisse'] +
 		'/documentation'
-
-	const formatDate = (date: Date) =>
-		date.toLocaleDateString(LOCALE_PAR_LANGUE[parseLangue(i18n.language)])
-
-	const débuteDansLAnnée = dateAffiliation.getFullYear() === annéeCotisation
-	const finitDansLAnnée = dateFinAffiliation?.getFullYear() === annéeCotisation
-
-	const descriptionProrata =
-		débuteDansLAnnée && finitDansLAnnée
-			? t(
-					'pages.simulateurs.cotisation-maladie-frontalier-suisse.résultat.prorata.période',
-					'du {{début}} au {{fin}}',
-					{
-						début: formatDate(dateAffiliation),
-						fin: formatDate(dateFinAffiliation),
-						interpolation: { escapeValue: false },
-					}
-				)
-			: finitDansLAnnée
-				? t(
-						'pages.simulateurs.cotisation-maladie-frontalier-suisse.résultat.prorata.jusquà',
-						'jusqu’au {{date}}',
-						{
-							date: formatDate(dateFinAffiliation),
-							interpolation: { escapeValue: false },
-						}
-					)
-				: t(
-						'pages.simulateurs.cotisation-maladie-frontalier-suisse.résultat.prorata.depuis',
-						'à partir du {{date}}',
-						{
-							date: formatDate(dateAffiliation),
-							interpolation: { escapeValue: false },
-						}
-					)
 
 	return (
 		<>
@@ -80,7 +41,7 @@ export const RésultatCotisation = ({
 				sousTitre={t(
 					'pages.simulateurs.cotisation-maladie-frontalier-suisse.résultat.estimation',
 					'Estimation d’après vos revenus {{annéeRevenus}},\napplicable à votre cotisation {{annéeCotisation}}.',
-					{ annéeRevenus: annéeDesRevenus(annéeCotisation), annéeCotisation }
+					{ annéeRevenus, annéeCotisation }
 				)}
 				valeur={Option.some(cotisation.annuel)}
 			/>
@@ -109,20 +70,67 @@ export const RésultatCotisation = ({
 						</Link>
 					}
 					valeur={Option.some(cotisation.prorataAnnéePartielle.value)}
-					description={descriptionProrata}
+					sousTitre={
+						<DescriptionPériode
+							période={cotisation.périodeAffiliée}
+							année={annéeCotisation}
+						/>
+					}
 					small
 				/>
 			)}
-			{annéeCotisation > annéeDeSimulation() && (
-				<Message type="info" mini>
-					<Body>
-						{t(
-							'pages.simulateurs.cotisation-maladie-frontalier-suisse.résultat.avertissement-futur',
-							'Votre affiliation étant à venir, cette estimation suppose que le taux et le plafond de cotisation n’évoluent pas d’ici là.'
-						)}
-					</Body>
-				</Message>
-			)}
 		</>
 	)
+}
+
+const DescriptionPériode = ({
+	période,
+	année,
+}: {
+	période: PériodeAffiliée
+	année: number
+}) => {
+	const { t, i18n } = useTranslation()
+
+	const formatDate = (date: Date) =>
+		date.toLocaleDateString(LOCALE_PAR_LANGUE[parseLangue(i18n.language)])
+
+	switch (période._tag) {
+		case 'Entre':
+			return t(
+				'pages.simulateurs.cotisation-maladie-frontalier-suisse.résultat.prorata.période',
+				'du {{début}} au {{fin}}',
+				{
+					début: formatDate(période.début),
+					fin: formatDate(période.fin),
+					interpolation: { escapeValue: false },
+				}
+			)
+		case 'JusquAu':
+			return t(
+				'pages.simulateurs.cotisation-maladie-frontalier-suisse.résultat.prorata.jusquà',
+				'jusqu’au {{date}}',
+				{
+					date: formatDate(période.fin),
+					interpolation: { escapeValue: false },
+				}
+			)
+		case 'Depuis':
+			return t(
+				'pages.simulateurs.cotisation-maladie-frontalier-suisse.résultat.prorata.depuis',
+				'à partir du {{date}}',
+				{
+					date: formatDate(période.début),
+					interpolation: { escapeValue: false },
+				}
+			)
+		case 'Aucune':
+			return t(
+				'pages.simulateurs.cotisation-maladie-frontalier-suisse.résultat.prorata.aucun-jour',
+				'aucun jour d’affiliation en {{année}}',
+				{ année }
+			)
+		case 'AnnéeComplète':
+			return null
+	}
 }

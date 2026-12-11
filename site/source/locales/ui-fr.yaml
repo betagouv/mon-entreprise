@@ -1911,6 +1911,8 @@ pages:
         autres-revenus: Autres revenus perçus en {{annéeRevenus}}
         salaires: Salaires perçus en {{annéeRevenus}}
       questions:
+        année-cotisation:
+          libellé: Année de cotisation
         date-affiliation:
           erreur: La date de début d’affiliation doit être antérieure à la date de fin.
           erreur-trop-ancienne: La date de début d’affiliation ne peut pas être antérieure
@@ -1919,19 +1921,14 @@ pages:
         date-fin-affiliation:
           erreur: La date de fin d’affiliation doit être postérieure à la date de début.
           libellé: Date de fin d’affiliation
-        groupe-affiliation:
-          réponse-depuis: depuis le <1></1>
-          réponse-période: du <1></1> au <3></3>
-          titre: Affiliation
       résultat:
         annuel: Cotisation maladie annuelle
-        avertissement-futur: Votre affiliation étant à venir, cette estimation suppose
-          que le taux et le plafond de cotisation n’évoluent pas d’ici là.
         estimation: |-
           Estimation d’après vos revenus {{annéeRevenus}},
           applicable à votre cotisation {{annéeCotisation}}.
         mensuel: Cotisation maladie mensuelle
         prorata:
+          aucun-jour: aucun jour d’affiliation en {{année}}
           depuis: à partir du {{date}}
           jusquà: jusqu’au {{date}}
           période: du {{début}} au {{fin}}

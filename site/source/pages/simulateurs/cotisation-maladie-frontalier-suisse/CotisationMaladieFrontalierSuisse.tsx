@@ -18,7 +18,7 @@ import { cotisationMaladieFrontalierSuisseMetadata } from './metadata'
 import { ObjectifAutresRevenus } from './objectifs/ObjectifAutresRevenus'
 import { ObjectifSalaires } from './objectifs/ObjectifSalaires'
 import { RésultatCotisation } from './objectifs/RésultatCotisation'
-import { groupesDeQuestions, questionsPrincipales } from './questions'
+import { questionsPrincipales } from './questions'
 
 const PageSimulateur = () => {
 	const metadata = usePageMetadata(cotisationMaladieFrontalierSuisseMetadata)
@@ -40,7 +40,6 @@ const PageSimulateur = () => {
 				metadata={metadata}
 				situation={situation}
 				questionsFourniesPrincipales={questionsPrincipales}
-				groupesDeQuestionsFournies={groupesDeQuestions}
 				montantsÀSaisir={
 					<>
 						<ObjectifSalaires />

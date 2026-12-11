@@ -1837,6 +1837,8 @@ pages:
         autres-revenus: Other income received in {{annéeRevenus}}
         salaires: Salaries in {{annéeRevenus}}
       questions:
+        année-cotisation:
+          libellé: Contribution year
         date-affiliation:
           erreur: The affiliation start date must be earlier than the end date.
           erreur-trop-ancienne: The affiliation start date cannot be earlier than {{date}}.
@@ -1844,20 +1846,14 @@ pages:
         date-fin-affiliation:
           erreur: The affiliation end date must be later than the start date.
           libellé: Affiliation end date
-        groupe-affiliation:
-          réponse-depuis: since <1></1>
-          réponse-période: from <1></1> to <3></3>
-          titre: Affiliation
       résultat:
         annuel: Annual health contribution
-        avertissement-futur: Since your affiliation is in the future, this estimate
-          assumes that the contribution rate and ceiling will remain unchanged
-          until then.
         estimation: |-
           Estimate based on your income {{annéeRevenus}},
           applicable to your contribution {{annéeCotisation}}.
         mensuel: Monthly health contribution
         prorata:
+          aucun-jour: no days of affiliation in {{année}}
           depuis: starting on {{date}}
           jusquà: until {{date}}
           période: from {{début}} to {{fin}}

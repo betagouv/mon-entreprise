@@ -3,24 +3,28 @@ import { describe, expect, it } from 'vitest'
 
 import { euros } from '@/domaine/MontantPonctuel'
 import { eurosParAn, eurosParMois } from '@/domaine/MontantRecurrent'
-import { testerEn } from '@/test/testerEn'
 
-import {
-	calculeCotisationMaladie,
-	décomposeCotisationMaladie,
-} from './cotisation'
+import { décomposeCotisationMaladie } from './cotisation'
 import { SituationFrontalierSuisseValide } from './situation'
 
-const situation = (
-	salaires: number,
-	autresRevenus: number,
-	dateAffiliation: Date,
+const situation = ({
+	annéeCotisation = 2026,
+	salaires = 45_000,
+	autresRevenus = 10_000,
+	dateAffiliation,
+	dateFinAffiliation,
+}: {
+	annéeCotisation?: number
+	salaires?: number
+	autresRevenus?: number
+	dateAffiliation?: Date
 	dateFinAffiliation?: Date
-): SituationFrontalierSuisseValide =>
+}): SituationFrontalierSuisseValide =>
 	({
 		_tag: 'Situation',
 		_type: 'frontalier-suisse',
-		dateAffiliation: O.some(dateAffiliation),
+		annéeCotisation,
+		dateAffiliation: O.fromNullable(dateAffiliation),
 		dateFinAffiliation: O.fromNullable(dateFinAffiliation),
 		salaires: O.some(eurosParAn(salaires)),
 		autresRevenus: O.some(eurosParAn(autresRevenus)),
@@ -28,10 +32,8 @@ const situation = (
 
 describe('décomposeCotisationMaladie', () => {
 	it("reproduit l'exemple du simulateur Urssaf (PASS 2018, année pleine)", () => {
-		testerEn(2018)
-
 		const résultat = décomposeCotisationMaladie(
-			situation(45_000, 10_000, new Date(2017, 0, 1))
+			situation({ annéeCotisation: 2018 })
 		)
 
 		expect(résultat.annuel).toEqual(eurosParAn(3_605))
@@ -39,109 +41,87 @@ describe('décomposeCotisationMaladie', () => {
 		expect(résultat.prorataAnnéePartielle).toEqual(O.none())
 	})
 
-	it('calcule la cotisation 2026 pour une année pleine, sans prorata', () => {
-		testerEn(2026)
-
-		const résultat = décomposeCotisationMaladie(
-			situation(45_000, 10_000, new Date(2023, 0, 1))
-		)
+	it("calcule la cotisation de l'année choisie sur une année pleine sans date d'affiliation", () => {
+		const résultat = décomposeCotisationMaladie(situation({}))
 
 		expect(résultat.annuel).toEqual(eurosParAn(3_439))
 		expect(résultat.mensuel).toEqual(eurosParMois(287))
 		expect(résultat.prorataAnnéePartielle).toEqual(O.none())
 	})
 
-	it('mensualise toujours sur 12 mois (coût récurrent)', () => {
-		testerEn(2026)
+	it("retient les revenus de l'avant-dernière année", () => {
+		expect(décomposeCotisationMaladie(situation({})).annéeRevenus).toBe(2024)
+	})
 
-		const résultat = décomposeCotisationMaladie(
-			situation(45_000, 10_000, new Date(2023, 0, 1))
-		)
+	it('mensualise toujours sur 12 mois (coût récurrent)', () => {
+		const résultat = décomposeCotisationMaladie(situation({}))
 
 		expect(résultat.mensuel).toEqual(
 			eurosParMois(Math.round(résultat.annuel.valeur / 12))
 		)
 	})
 
-	it("expose une cotisation proratisée pour une affiliation en cours d'année", () => {
-		testerEn(2026)
-
+	it("proratise une affiliation qui commence dans l'année choisie", () => {
 		const résultat = décomposeCotisationMaladie(
-			situation(45_000, 10_000, new Date(2026, 4, 1))
+			situation({ dateAffiliation: new Date(2026, 4, 1) })
 		)
 
 		expect(résultat.annuel).toEqual(eurosParAn(3_439))
-		expect(résultat.mensuel).toEqual(eurosParMois(287))
 		expect(résultat.prorataAnnéePartielle).toEqual(O.some(euros(2_308)))
 	})
 
-	it("ne proratise pas une affiliation d'une année antérieure à l'année de cotisation", () => {
-		testerEn(2026)
+	it("indique la période affiliée de l'année choisie", () => {
+		const début = new Date(2026, 4, 1)
 
+		expect(
+			décomposeCotisationMaladie(situation({ dateAffiliation: début }))
+				.périodeAffiliée
+		).toEqual({ _tag: 'Depuis', début })
+	})
+
+	it("ne proratise pas une affiliation commencée avant l'année choisie", () => {
 		const résultat = décomposeCotisationMaladie(
-			situation(45_000, 10_000, new Date(2024, 4, 1))
+			situation({ dateAffiliation: new Date(2024, 4, 1) })
 		)
 
 		expect(résultat.prorataAnnéePartielle).toEqual(O.none())
 	})
 
-	it("suit l'année d'affiliation lorsqu'elle est dans le futur et la proratise", () => {
-		testerEn(2026)
-
+	it("proratise une affiliation qui se termine dans l'année choisie", () => {
 		const résultat = décomposeCotisationMaladie(
-			situation(45_000, 10_000, new Date(2030, 4, 1))
+			situation({
+				dateAffiliation: new Date(2024, 0, 1),
+				dateFinAffiliation: new Date(2026, 8, 30),
+			})
 		)
 
-		expect(résultat.prorataAnnéePartielle).toEqual(O.some(euros(2_297)))
-	})
-
-	it("proratise l'année lorsque l'affiliation se termine en cours d'année", () => {
-		testerEn(2026)
-
-		const résultat = décomposeCotisationMaladie(
-			situation(45_000, 10_000, new Date(2024, 0, 1), new Date(2026, 8, 30))
-		)
-
-		expect(résultat.annuel).toEqual(eurosParAn(3_439))
 		expect(résultat.prorataAnnéePartielle).toEqual(O.some(euros(2_572)))
 	})
 
-	it("retient l'année de fin pour une affiliation déjà terminée", () => {
-		testerEn(2029)
-
+	it("ramène la cotisation à zéro quand l'affiliation est terminée avant l'année choisie", () => {
 		const résultat = décomposeCotisationMaladie(
-			situation(45_000, 10_000, new Date(2024, 0, 1), new Date(2026, 8, 30))
+			situation({
+				dateAffiliation: new Date(2024, 0, 1),
+				dateFinAffiliation: new Date(2025, 11, 31),
+			})
 		)
 
-		expect(résultat.annuel).toEqual(eurosParAn(3_439))
-		expect(résultat.prorataAnnéePartielle).toEqual(O.some(euros(2_572)))
+		expect(résultat.joursAffiliation).toBe(0)
+		expect(résultat.prorataAnnéePartielle).toEqual(O.some(euros(0)))
 	})
 
-	it('applique le PASS 2023 à une cotisation 2023', () => {
-		testerEn(2026)
-
-		const résultat = décomposeCotisationMaladie(
-			situation(45_000, 10_000, new Date(2022, 0, 1), new Date(2023, 11, 31))
-		)
-
-		expect(résultat.annuel).toEqual(eurosParAn(3_520))
-	})
-
-	it('applique le PASS 2027 à une cotisation 2027', () => {
-		testerEn(2026)
-
-		const résultat = décomposeCotisationMaladie(
-			situation(45_000, 10_000, new Date(2027, 0, 1))
-		)
-
-		expect(résultat.annuel).toEqual(eurosParAn(3_422))
+	it("applique le PASS de l'année choisie", () => {
+		expect(
+			décomposeCotisationMaladie(situation({ annéeCotisation: 2023 })).annuel
+		).toEqual(eurosParAn(3_520))
+		expect(
+			décomposeCotisationMaladie(situation({ annéeCotisation: 2027 })).annuel
+		).toEqual(eurosParAn(3_422))
 	})
 
 	it("arrondit la base de calcul à l'euro avant d'appliquer le taux", () => {
-		testerEn(2026)
-
 		const résultat = décomposeCotisationMaladie(
-			situation(22_021.25, 0, new Date(2023, 0, 1))
+			situation({ salaires: 22_021.25, autresRevenus: 0 })
 		)
 
 		expect(résultat.base).toEqual(eurosParAn(10_006))
@@ -149,10 +129,8 @@ describe('décomposeCotisationMaladie', () => {
 	})
 
 	it('renvoie une cotisation nulle quand les revenus sont inférieurs à l’abattement', () => {
-		testerEn(2026)
-
 		const résultat = décomposeCotisationMaladie(
-			situation(5_000, 0, new Date(2023, 0, 1))
+			situation({ salaires: 5_000, autresRevenus: 0 })
 		)
 
 		expect(résultat.annuel).toEqual(eurosParAn(0))
@@ -160,10 +138,8 @@ describe('décomposeCotisationMaladie', () => {
 	})
 
 	it("traite l'absence d'autres revenus comme zéro", () => {
-		testerEn(2026)
-
 		const sansAutresRevenus = {
-			...situation(45_000, 0, new Date(2023, 0, 1)),
+			...situation({ autresRevenus: 0 }),
 			autresRevenus: O.none(),
 		} as SituationFrontalierSuisseValide
 
@@ -174,31 +150,11 @@ describe('décomposeCotisationMaladie', () => {
 	})
 
 	it('expose les étapes dépendant de la saisie', () => {
-		testerEn(2026)
-
-		const détail = décomposeCotisationMaladie(
-			situation(45_000, 10_000, new Date(2023, 0, 1))
-		)
+		const détail = décomposeCotisationMaladie(situation({}))
 
 		expect(détail.assiette).toEqual(eurosParAn(55_000))
 		expect(détail.base).toEqual(eurosParAn(42_985))
 		expect(détail.annuel).toEqual(eurosParAn(3_439))
 		expect(détail.joursAffiliation).toBe(365)
-	})
-})
-
-describe('calculeCotisationMaladie', () => {
-	it('expose le sous-ensemble annuel / mensuel / prorata de la décomposition', () => {
-		testerEn(2026)
-
-		const situationProratisée = situation(45_000, 10_000, new Date(2026, 4, 1))
-		const { annuel, mensuel, prorataAnnéePartielle } =
-			décomposeCotisationMaladie(situationProratisée)
-
-		expect(calculeCotisationMaladie(situationProratisée)).toEqual({
-			annuel,
-			mensuel,
-			prorataAnnéePartielle,
-		})
 	})
 })
