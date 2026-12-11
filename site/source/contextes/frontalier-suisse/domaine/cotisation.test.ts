@@ -92,7 +92,7 @@ describe('décomposeCotisationMaladie', () => {
 			situation(45_000, 10_000, new Date(2030, 4, 1))
 		)
 
-		expect(résultat.prorataAnnéePartielle).toEqual(O.some(euros(2_308)))
+		expect(résultat.prorataAnnéePartielle).toEqual(O.some(euros(2_297)))
 	})
 
 	it("proratise l'année lorsque l'affiliation se termine en cours d'année", () => {
@@ -115,6 +115,26 @@ describe('décomposeCotisationMaladie', () => {
 
 		expect(résultat.annuel).toEqual(eurosParAn(3_439))
 		expect(résultat.prorataAnnéePartielle).toEqual(O.some(euros(2_572)))
+	})
+
+	it('applique le PASS 2023 à une cotisation 2023', () => {
+		testerEn(2026)
+
+		const résultat = décomposeCotisationMaladie(
+			situation(45_000, 10_000, new Date(2022, 0, 1), new Date(2023, 11, 31))
+		)
+
+		expect(résultat.annuel).toEqual(eurosParAn(3_520))
+	})
+
+	it('applique le PASS 2027 à une cotisation 2027', () => {
+		testerEn(2026)
+
+		const résultat = décomposeCotisationMaladie(
+			situation(45_000, 10_000, new Date(2027, 0, 1))
+		)
+
+		expect(résultat.annuel).toEqual(eurosParAn(3_422))
 	})
 
 	it('renvoie une cotisation nulle quand les revenus sont inférieurs à l’abattement', () => {
