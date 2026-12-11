@@ -54,7 +54,7 @@ export const décomposeCotisationMaladie = (
 	const assiette = plus(salaires, autresRevenus)
 
 	const baseBrute = moins(assiette, abattementSécuritéSociale(annéeCotisation))
-	const base = estNégatif(baseBrute) ? eurosParAn(0) : baseBrute
+	const base = estNégatif(baseBrute) ? eurosParAn(0) : arrondirÀLEuro(baseBrute)
 
 	const annuel = arrondirÀLEuro(fois(base, TAUX_COTISATION_MALADIE))
 	const mensuel = arrondirÀLEuro(toEurosParMois(annuel))

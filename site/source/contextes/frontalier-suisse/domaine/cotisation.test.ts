@@ -137,6 +137,17 @@ describe('décomposeCotisationMaladie', () => {
 		expect(résultat.annuel).toEqual(eurosParAn(3_422))
 	})
 
+	it("arrondit la base de calcul à l'euro avant d'appliquer le taux", () => {
+		testerEn(2026)
+
+		const résultat = décomposeCotisationMaladie(
+			situation(22_021.25, 0, new Date(2023, 0, 1))
+		)
+
+		expect(résultat.base).toEqual(eurosParAn(10_006))
+		expect(résultat.annuel).toEqual(eurosParAn(800))
+	})
+
 	it('renvoie une cotisation nulle quand les revenus sont inférieurs à l’abattement', () => {
 		testerEn(2026)
 
