@@ -3,8 +3,7 @@ import { pipe } from 'effect'
 import * as O from 'effect/Option'
 
 import { dateToIsoDate, isIsoDate, parseIsoDateString } from '@/domaine/Date'
-import { Montant } from '@/domaine/Montant'
-import { eurosParAn } from '@/domaine/MontantRecurrent'
+import { parseEurosParAn } from '@/domaine/MontantRecurrent'
 import {
 	encodeSituationSérialisée,
 	parseSituationSérialisée,
@@ -64,8 +63,8 @@ export const decodeSituation = (chaîne: string): SituationFrontalierSuisse => {
 		),
 		dateAffiliation: parseDate(sérialisée.dateAffiliation),
 		dateFinAffiliation: parseDate(sérialisée.dateFinAffiliation),
-		salaires: parseMontant(sérialisée.salaires),
-		autresRevenus: parseMontant(sérialisée.autresRevenus),
+		salaires: parseEurosParAn(sérialisée.salaires),
+		autresRevenus: parseEurosParAn(sérialisée.autresRevenus),
 	}
 }
 
@@ -80,9 +79,4 @@ const parseDate = (valeur: unknown): O.Option<Date> =>
 const parseAnnéeCotisation = (valeur: unknown): O.Option<number> =>
 	typeof valeur === 'number' && annéesDeCotisationProposées().includes(valeur)
 		? O.some(valeur)
-		: O.none()
-
-const parseMontant = (valeur: unknown): O.Option<Montant<'€/an'>> =>
-	typeof valeur === 'number' && Number.isFinite(valeur) && valeur >= 0
-		? O.some(eurosParAn(valeur))
 		: O.none()
