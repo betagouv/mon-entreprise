@@ -2129,7 +2129,7 @@ pages:
           base: "Taxable base: <2>{{baseImposable}}</2>"
           recettes: "For {{recettes}} of income from a standard rental:"
         recettes-déclarées: You have declared <2>{{recettes}}</2> of income.
-        remplir-simulateur: Fill in the simulator for more information
+        remplir-simulateur: Fill out the simulator for more information.
         seuils:
           abattement: Flat-rate allowance
           classique: Standard furnished rental

@@ -2228,7 +2228,7 @@ pages:
           base: "Base imposable : <2>{{baseImposable}}</2>"
           recettes: "Pour des recettes de {{recettes}} en location classique :"
         recettes-déclarées: Vous avez indiqué <2>{{recettes}}</2> de recettes.
-        remplir-simulateur: Remplissez le simulateur pour plus d’information
+        remplir-simulateur: Remplissez le simulateur pour plus d’informations.
         seuils:
           abattement: Abattement forfaitaire
           classique: Location meublée classique
