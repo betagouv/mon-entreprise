@@ -324,8 +324,11 @@ assimilé salarié . rémunération . montant net social:
     Le montant net social: https://solidarites.gouv.fr/le-montant-net-social
     Calcul du montant net social: https://boss.gouv.fr/portail/accueil/bulletin-de-paie/montant-net-social.html#titre-iicalcul-du-montant-net-social
   somme:
-    - rémunération . brute
+    - rémunération . salaire brut
     - avantages en nature . montant
-    - cotisations . exonérations . Acre
-  abattement: cotisations . salarié
+    - cotisations . prévoyances . employeur
+  abattement:
+    somme:
+      - cotisations . salarié
+      - avantages en nature . nourriture . montant
   unité: €/mois
