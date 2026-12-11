@@ -142,7 +142,6 @@ interface RuleInputProps {
 	inputType?: ChoiceDisplayType
 	modifiers?: Record<string, string>
 	required?: boolean
-	errorMessage?: string
 	validation?: DateFieldProps['validation']
 
 	className?: string
@@ -167,7 +166,6 @@ export default function RuleInput({
 	engine,
 	small,
 	displayedUnit,
-	errorMessage,
 	validation,
 	...accessibilityProps
 }: RuleInputProps) {
@@ -338,7 +336,6 @@ export default function RuleInput({
 					describedby: accessibilityProps['aria-describedby'],
 				}}
 				type={rule.rawNode.type as DateFieldProps['type']}
-				errorMessage={errorMessage}
 				validation={validation}
 			/>
 		)

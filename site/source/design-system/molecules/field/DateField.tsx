@@ -27,7 +27,6 @@ export interface DateFieldProps {
 	label?: string
 	'aria-labelledby'?: string
 	type?: 'date passé' | 'date' | 'date futur'
-	errorMessage?: string
 	validation?: (date: Date) => O.Option<string>
 }
 
@@ -181,7 +180,6 @@ export const DateField = (props: DateFieldProps) => {
 						inputProps.onFocus?.(e)
 					}}
 					errorMessage={
-						props.errorMessage ??
 						raisonRefus ??
 						(isChangeOnce && selected === undefined && inputValue.trim() !== ''
 							? t(

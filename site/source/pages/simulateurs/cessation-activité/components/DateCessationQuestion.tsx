@@ -10,7 +10,6 @@ import {
 	ValeurPublicodes,
 } from '@/domaine/engine/PublicodesAdapter'
 import { DottedName } from '@/domaine/publicodes/DottedName'
-import { getNotification } from '@/domaine/publicodes/Notification'
 import { useDate } from '@/hooks/useDate'
 import { ajusteLaSituation } from '@/store/actions/actions'
 import { useEngine } from '@/utils/publicodes/EngineContext'
@@ -24,7 +23,6 @@ export const DateCessationQuestion = () => {
 	const radiéeCetteAnnée = PublicodesAdapter.decode(
 		engine.evaluate('entreprise . radiée cette année')
 	)
-	const notificationDateInvalide = getNotification(engine, RÈGLE_DATE_INVALIDE)
 
 	const validationDate = useCallback(
 		(date: Date): Option.Option<string> => {
@@ -71,7 +69,6 @@ export const DateCessationQuestion = () => {
 		<SimpleField
 			dottedName="entreprise . date de cessation"
 			labelStyle={H3}
-			errorMessage={notificationDateInvalide?.description}
 			validation={validationDate}
 		/>
 	)

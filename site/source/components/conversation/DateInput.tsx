@@ -28,7 +28,6 @@ interface DateInputProps {
 	onChange?: (value: IsoDate) => void
 	onSubmit?: (source?: string) => void
 	suggestions?: InputSuggestionsRecord<IsoDate | ASTNode>
-	errorMessage?: string
 	validation?: DateFieldProps['validation']
 
 	title?: string
@@ -48,7 +47,6 @@ export const DateInput = ({
 	onSubmit,
 	value,
 	type,
-	errorMessage,
 	validation,
 	aria,
 }: DateInputProps) => {
@@ -102,7 +100,6 @@ export const DateInput = ({
 				onChange={handleDateChange}
 				label={title}
 				type={type}
-				errorMessage={errorMessage}
 				validation={validation}
 			/>
 		</div>
