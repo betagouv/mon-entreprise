@@ -18,7 +18,7 @@ export function cotisationMaladieFrontalierSuisseMetadata({
 		},
 		title: t(
 			'pages.simulateurs.cotisation-maladie-frontalier-suisse.title',
-			'Cotisations maladie des travailleuses et travailleurs frontalier·e·s en Suisse'
+			'Cotisations maladie des travailleuses et travailleurs frontaliers en Suisse'
 		),
 		shortName: t(
 			'pages.simulateurs.cotisation-maladie-frontalier-suisse.shortname',
@@ -31,7 +31,7 @@ export function cotisationMaladieFrontalierSuisseMetadata({
 			),
 			description: t(
 				'pages.simulateurs.cotisation-maladie-frontalier-suisse.meta.description',
-				'Estimez le coût de votre cotisation maladie française en tant que travailleur·euse frontalier·ère en Suisse.'
+				'Estimez le coût de votre cotisation maladie française en tant que travailleur frontalier ou travailleuse frontalière en Suisse.'
 			),
 		},
 	} as const
