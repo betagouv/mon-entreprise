@@ -59,6 +59,6 @@ describe('Assimilé salarié', () => {
 			'assimilé salarié . rémunération . salaire brut'
 		).nodeValue as number | undefined
 
-		expect(salaireBrut === undefined || salaireBrut >= 0).toBe(true)
+		expect(salaireBrut ?? 0).toBeGreaterThanOrEqual(0)
 	})
 })
