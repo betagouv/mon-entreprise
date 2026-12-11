@@ -58,6 +58,12 @@ describe('encodeSituation / decodeSituation', () => {
 		expect(decodeSituation(chaîne)).toEqual(situationInitiale())
 	})
 
+	it("ignore une date qui n'existe pas dans le calendrier", () => {
+		const chaîne = encodeBrut({ dateAffiliation: '2026-02-30' })
+
+		expect(decodeSituation(chaîne).dateAffiliation).toEqual(O.none())
+	})
+
 	it("retient l'année en cours pour un lien sans année de cotisation", () => {
 		const chaîne = encodeBrut({ salaires: 50_000 })
 
