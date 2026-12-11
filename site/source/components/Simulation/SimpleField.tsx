@@ -24,7 +24,6 @@ type SimpleFieldProps = {
 	dottedName: DottedName
 	question?: string
 	labelStyle?: IStyledComponent<'web', object>
-	errorMessage?: string
 	validation?: DateFieldProps['validation']
 	onChange?: (value: ValeurPublicodes | undefined) => void
 }
@@ -33,7 +32,6 @@ export function SimpleField({
 	dottedName,
 	question,
 	labelStyle,
-	errorMessage,
 	validation,
 	onChange,
 }: SimpleFieldProps) {
@@ -108,7 +106,6 @@ export function SimpleField({
 				Object.keys(evaluation.missingVariables).length > 0
 			}
 			onChange={dispatchValue}
-			errorMessage={errorMessage}
 			validation={validation}
 		/>
 	)
