@@ -1838,10 +1838,11 @@ pages:
         salaires: Salaries in {{annéeRevenus}}
       questions:
         date-affiliation:
-          erreur: The affiliation start date cannot be later than the end date.
+          erreur: The affiliation start date must be earlier than the end date.
+          erreur-trop-ancienne: The affiliation start date cannot be earlier than {{date}}.
           libellé: Affiliation start date
         date-fin-affiliation:
-          erreur: The affiliation end date cannot be earlier than the start date.
+          erreur: The affiliation end date must be later than the start date.
           libellé: Affiliation end date
         groupe-affiliation:
           réponse-depuis: since <1></1>

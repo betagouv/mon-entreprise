@@ -1912,12 +1912,12 @@ pages:
         salaires: Salaires perçus en {{annéeRevenus}}
       questions:
         date-affiliation:
-          erreur: La date de début d’affiliation ne peut pas être postérieure à la date de
-            fin.
+          erreur: La date de début d’affiliation doit être antérieure à la date de fin.
+          erreur-trop-ancienne: La date de début d’affiliation ne peut pas être antérieure
+            au {{date}}.
           libellé: Date de début d’affiliation
         date-fin-affiliation:
-          erreur: La date de fin d’affiliation ne peut pas être antérieure à la date de
-            début.
+          erreur: La date de fin d’affiliation doit être postérieure à la date de début.
           libellé: Date de fin d’affiliation
         groupe-affiliation:
           réponse-depuis: depuis le <1></1>

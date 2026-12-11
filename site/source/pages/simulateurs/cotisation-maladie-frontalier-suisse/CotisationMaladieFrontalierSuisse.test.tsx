@@ -297,6 +297,24 @@ describe('Simulateur cotisation maladie frontalier suisse', () => {
 		).toBeInTheDocument()
 	})
 
+	it('refuse une date de début d’affiliation antérieure à 2014', async () => {
+		const user = userEvent.setup()
+		render(
+			<TestProvider>
+				<CotisationMaladieFrontalierSuisse />
+			</TestProvider>
+		)
+
+		await saisirSituationComplète(user, '31/12/2013')
+
+		expect(
+			await screen.findByText(/ne peut pas être antérieure au 01\/01\/2014/i)
+		).toBeInTheDocument()
+		expect(
+			screen.queryByText(/Cotisation maladie annuelle/i)
+		).not.toBeInTheDocument()
+	})
+
 	it("refuse une fin d'affiliation antérieure à la date de début", async () => {
 		const user = userEvent.setup()
 		render(
@@ -320,7 +338,7 @@ describe('Simulateur cotisation maladie frontalier suisse', () => {
 		await user.type(champFin, '30/09/2025')
 
 		expect(
-			await screen.findByText(/antérieure à la date de début/i)
+			await screen.findByText(/doit être postérieure à la date de début/i)
 		).toBeInTheDocument()
 		expect(screen.getByText(/Cotisation maladie annuelle/i)).toBeInTheDocument()
 		expect(screen.queryByText(/au prorata/i)).not.toBeInTheDocument()
