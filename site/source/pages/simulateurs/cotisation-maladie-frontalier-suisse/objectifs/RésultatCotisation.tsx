@@ -7,9 +7,8 @@ import {
 	PériodeAffiliée,
 	SituationFrontalierSuisseValide,
 } from '@/contextes/frontalier-suisse'
-import { Link } from '@/design-system'
+import { Link, useFormatDeDate } from '@/design-system'
 import { useSitePaths } from '@/hooks/useSitePaths'
-import { LOCALE_PAR_LANGUE, parseLangue } from '@/locales/langue'
 
 export const RésultatCotisation = ({
 	situation,
@@ -103,10 +102,8 @@ const DescriptionPériode = ({
 	période: PériodeAffiliée
 	année: number
 }) => {
-	const { t, i18n } = useTranslation()
-
-	const formatDate = (date: Date) =>
-		date.toLocaleDateString(LOCALE_PAR_LANGUE[parseLangue(i18n.language)])
+	const { t } = useTranslation()
+	const formatDeDate = useFormatDeDate()
 
 	switch (période._tag) {
 		case 'Entre':
@@ -114,8 +111,8 @@ const DescriptionPériode = ({
 				'pages.simulateurs.cotisation-maladie-frontalier-suisse.résultat.prorata.période',
 				'du {{début}} au {{fin}}',
 				{
-					début: formatDate(période.début),
-					fin: formatDate(période.fin),
+					début: formatDeDate(période.début),
+					fin: formatDeDate(période.fin),
 					interpolation: { escapeValue: false },
 				}
 			)
@@ -124,7 +121,7 @@ const DescriptionPériode = ({
 				'pages.simulateurs.cotisation-maladie-frontalier-suisse.résultat.prorata.jusquà',
 				'jusqu’au {{date}}',
 				{
-					date: formatDate(période.fin),
+					date: formatDeDate(période.fin),
 					interpolation: { escapeValue: false },
 				}
 			)
@@ -133,7 +130,7 @@ const DescriptionPériode = ({
 				'pages.simulateurs.cotisation-maladie-frontalier-suisse.résultat.prorata.depuis',
 				'à partir du {{date}}',
 				{
-					date: formatDate(période.début),
+					date: formatDeDate(période.début),
 					interpolation: { escapeValue: false },
 				}
 			)

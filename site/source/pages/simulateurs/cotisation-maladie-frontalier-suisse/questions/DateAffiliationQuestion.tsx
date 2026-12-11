@@ -10,14 +10,14 @@ import {
 	SituationFrontalierSuisse,
 	useFrontalierSuisse,
 } from '@/contextes/frontalier-suisse'
-import { DateField, ValeurDate } from '@/design-system'
-import { LOCALE_PAR_LANGUE, parseLangue } from '@/locales/langue'
+import { DateField, useFormatDeDate, ValeurDate } from '@/design-system'
 
 export const DateAffiliationQuestion: ComposantQuestionFournie<
 	SituationFrontalierSuisse
 > = ({ labelId }: { labelId?: string }) => {
 	const { situation, set } = useFrontalierSuisse()
-	const { t, i18n } = useTranslation()
+	const { t } = useTranslation()
+	const formatDeDate = useFormatDeDate()
 
 	const raisonDuRefus = (date: Date): O.Option<string> => {
 		if (!dateAffiliationAdmise(date)) {
@@ -26,9 +26,7 @@ export const DateAffiliationQuestion: ComposantQuestionFournie<
 					'pages.simulateurs.cotisation-maladie-frontalier-suisse.questions.date-affiliation.erreur-trop-ancienne',
 					'La date de début d’affiliation ne peut pas être antérieure au {{date}}.',
 					{
-						date: PREMIÈRE_DATE_AFFILIATION_ADMISE.toLocaleDateString(
-							LOCALE_PAR_LANGUE[parseLangue(i18n.language)]
-						),
+						date: formatDeDate(PREMIÈRE_DATE_AFFILIATION_ADMISE),
 						interpolation: { escapeValue: false },
 					}
 				)
