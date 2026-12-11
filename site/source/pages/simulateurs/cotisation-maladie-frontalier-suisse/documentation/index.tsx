@@ -48,7 +48,7 @@ export const DocumentationHub = () => {
 			)}
 			metaDescription={t(
 				'pages.simulateurs.cotisation-maladie-frontalier-suisse.documentation.meta-description',
-				'Comprendre le calcul de la cotisation maladie des travailleur·euses frontalier·ères en Suisse'
+				'Comprendre le calcul de la cotisation maladie des travailleuses et travailleurs frontaliers en Suisse'
 			)}
 			indexComponent={indexComponent}
 		/>

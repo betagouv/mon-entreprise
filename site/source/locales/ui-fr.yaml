@@ -1900,12 +1900,12 @@ pages:
           prorata: Cotisation {{année}} au prorata
           étape: Étape
         meta-description: Comprendre le calcul de la cotisation maladie des
-          travailleur·euses frontalier·ères en Suisse
+          travailleuses et travailleurs frontaliers en Suisse
         meta-titre: Documentation - Cotisation maladie frontalier suisse
         titre: Comprendre le calcul de votre cotisation maladie
       meta:
         description: Estimez le coût de votre cotisation maladie française en tant que
-          travailleur·euse frontalier·ère en Suisse.
+          travailleur frontalier ou travailleuse frontalière en Suisse.
         title: Cotisation maladie frontalier suisse
       objectifs:
         autres-revenus: Autres revenus perçus en {{annéeRevenus}}
@@ -1935,7 +1935,7 @@ pages:
           jusquà: jusqu’au {{date}}
           période: du {{début}} au {{fin}}
       shortname: Cotisation maladie frontalier suisse
-      title: Cotisations maladie des travailleuses et travailleurs frontalier·e·s en
+      title: Cotisations maladie des travailleuses et travailleurs frontaliers en
         Suisse
     coût-création-entreprise:
       meta:
