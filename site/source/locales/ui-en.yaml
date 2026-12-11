@@ -1854,7 +1854,7 @@ pages:
           until then.
         estimation: |-
           Estimate based on your income {{annéeRevenus}},
-          applicable to your contribution {{annéeApplication}}.
+          applicable to your contribution {{annéeCotisation}}.
         mensuel: Monthly health contribution
         prorata:
           depuis: starting on {{date}}

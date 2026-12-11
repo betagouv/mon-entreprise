@@ -1,4 +1,4 @@
-import { annéeDesRevenus } from './annee-de-simulation'
+import { annéeDeCotisation } from './annee-de-simulation'
 
 const MILLISECONDES_PAR_JOUR = 1000 * 60 * 60 * 24
 
@@ -12,7 +12,7 @@ export const joursAffiliésDansAnnée = (
 	dateAffiliation: Date,
 	dateFinAffiliation?: Date
 ): number => {
-	const année = annéeDesRevenus(dateAffiliation, dateFinAffiliation)
+	const année = annéeDeCotisation(dateAffiliation, dateFinAffiliation)
 	const débutAnnée = Date.UTC(année, 0, 1)
 	const finAnnée = Date.UTC(année, 11, 31)
 

@@ -1,6 +1,8 @@
+const ÉCART_ENTRE_REVENUS_ET_COTISATION = 2
+
 export const annéeDeSimulation = (): number => new Date().getFullYear()
 
-export const annéeDesRevenus = (
+export const annéeDeCotisation = (
 	dateAffiliation: Date,
 	dateFinAffiliation?: Date
 ): number => {
@@ -9,3 +11,6 @@ export const annéeDesRevenus = (
 
 	return Math.min(Math.max(annéeDeSimulation(), minimum), maximum)
 }
+
+export const annéeDesRevenus = (annéeDeCotisation: number): number =>
+	annéeDeCotisation - ÉCART_ENTRE_REVENUS_ET_COTISATION

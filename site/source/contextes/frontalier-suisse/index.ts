@@ -1,4 +1,5 @@
 export {
+	annéeDeCotisation,
 	annéeDeSimulation,
 	annéeDesRevenus,
 } from './domaine/annee-de-simulation'

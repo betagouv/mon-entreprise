@@ -107,7 +107,22 @@ describe('Simulateur cotisation maladie frontalier suisse', () => {
 		).toBeInTheDocument()
 	})
 
-	it("affiche la note d'estimation applicable deux ans plus tard", async () => {
+	it("demande les revenus perçus deux ans avant l'année de cotisation", async () => {
+		render(
+			<TestProvider>
+				<CotisationMaladieFrontalierSuisse />
+			</TestProvider>
+		)
+
+		expect(
+			await screen.findByLabelText(/Salaires perçus en 2024/i)
+		).toBeInTheDocument()
+		expect(
+			screen.getByLabelText(/Autres revenus perçus en 2024/i)
+		).toBeInTheDocument()
+	})
+
+	it("précise que l'estimation part des revenus N-2 et s'applique à la cotisation de l'année", async () => {
 		const user = userEvent.setup()
 		render(
 			<TestProvider>
@@ -118,7 +133,36 @@ describe('Simulateur cotisation maladie frontalier suisse', () => {
 		await saisirSituationComplète(user)
 
 		expect(
-			await screen.findByText(/applicable à votre cotisation 2028/i)
+			await screen.findByText(
+				/d’après vos revenus 2024,\s*applicable à votre cotisation 2026/i
+			)
+		).toBeInTheDocument()
+	})
+
+	it("suit l'année de fin d'une affiliation terminée pour l'année des revenus", async () => {
+		const user = userEvent.setup()
+		render(
+			<TestProvider>
+				<CotisationMaladieFrontalierSuisse />
+			</TestProvider>
+		)
+
+		await saisirDateAffiliation(user, '01/01/2025')
+		await user.click(
+			await screen.findByRole('button', { name: /préciser votre situation/i })
+		)
+		await user.click(
+			await screen.findByRole('button', { name: /modifier affiliation/i })
+		)
+		await user.type(
+			await screen.findByRole('textbox', {
+				name: /date de fin d.affiliation/i,
+			}),
+			'31/12/2025'
+		)
+
+		expect(
+			await screen.findByLabelText(/Salaires perçus en 2023/i)
 		).toBeInTheDocument()
 	})
 
