@@ -11,7 +11,11 @@ import {
 } from '@/domaine/MontantRecurrent'
 import { valeurPourAnnée } from '@/domaine/ValeurAnnuelle'
 
-import { annéeDesRevenus } from './annee-de-cotisation'
+import {
+	AnnéeDeCotisation,
+	AnnéeDeRevenus,
+	annéeDesRevenus,
+} from './annee-de-cotisation'
 import {
 	joursAffiliésDansAnnée,
 	joursDansAnnée,
@@ -23,19 +27,22 @@ import { SituationFrontalierSuisseValide } from './situation'
 export const TAUX_COTISATION_MALADIE = 0.08
 export const TAUX_ABATTEMENT_PASS = 0.25
 
-export const plafondSécuritéSociale = (année: number): Montant<'€/an'> =>
+export const plafondSécuritéSociale = (
+	année: AnnéeDeCotisation
+): Montant<'€/an'> =>
 	eurosParAn(valeurPourAnnée(PLAFOND_ANNUEL_SECURITE_SOCIALE, année))
 
-export const abattementSécuritéSociale = (année: number): Montant<'€/an'> =>
-	fois(plafondSécuritéSociale(année), TAUX_ABATTEMENT_PASS)
+export const abattementSécuritéSociale = (
+	année: AnnéeDeCotisation
+): Montant<'€/an'> => fois(plafondSécuritéSociale(année), TAUX_ABATTEMENT_PASS)
 
 export interface DécompositionCotisationMaladie {
 	annuel: Montant<'€/an'>
 	mensuel: Montant<'€/mois'>
 	prorataAnnéePartielle: O.Option<Montant<'€'>>
 	périodeAffiliée: PériodeAffiliée
-	annéeCotisation: number
-	annéeRevenus: number
+	annéeCotisation: AnnéeDeCotisation
+	annéeRevenus: AnnéeDeRevenus
 	salaires: Montant<'€/an'>
 	autresRevenus: Montant<'€/an'>
 	assiette: Montant<'€/an'>
@@ -45,7 +52,7 @@ export interface DécompositionCotisationMaladie {
 
 const baseDeCalcul = (
 	assiette: Montant<'€/an'>,
-	annéeCotisation: number
+	annéeCotisation: AnnéeDeCotisation
 ): Montant<'€/an'> => {
 	const baseBrute = moins(assiette, abattementSécuritéSociale(annéeCotisation))
 
@@ -55,7 +62,7 @@ const baseDeCalcul = (
 const prorataDeLAnnée = (
 	annuel: Montant<'€/an'>,
 	joursAffiliation: number,
-	annéeCotisation: number
+	annéeCotisation: AnnéeDeCotisation
 ): Montant<'€'> =>
 	arrondirÀLEuro(
 		euros((annuel.valeur * joursAffiliation) / joursDansAnnée(annéeCotisation))

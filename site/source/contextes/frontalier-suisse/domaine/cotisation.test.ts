@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { euros } from '@/domaine/MontantPonctuel'
 import { eurosParAn, eurosParMois } from '@/domaine/MontantRecurrent'
 
+import { AnnéeDeCotisation } from './annee-de-cotisation'
 import { décomposeCotisationMaladie } from './cotisation'
 import { SituationFrontalierSuisseValide } from './situation'
 
@@ -23,7 +24,7 @@ const situation = ({
 	({
 		_tag: 'Situation',
 		_type: 'frontalier-suisse',
-		annéeCotisation,
+		annéeCotisation: annéeCotisation as AnnéeDeCotisation,
 		dateAffiliation: O.fromNullable(dateAffiliation),
 		dateFinAffiliation: O.fromNullable(dateFinAffiliation),
 		salaires: O.some(eurosParAn(salaires)),

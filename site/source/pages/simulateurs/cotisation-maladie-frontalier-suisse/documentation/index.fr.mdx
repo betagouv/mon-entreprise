@@ -1,5 +1,5 @@
 import {
-	annéeDeSimulation,
+	annéeDeCotisationEnCours,
 	annéeDesRevenus,
 	TAUX_ABATTEMENT_PASS,
 	TAUX_COTISATION_MALADIE,
@@ -9,7 +9,7 @@ import { Décomposition } from './Décomposition'
 
 export const tauxAbattement = Math.round(TAUX_ABATTEMENT_PASS * 100)
 export const tauxCotisation = Math.round(TAUX_COTISATION_MALADIE * 100)
-export const annéeExemple = annéeDeSimulation()
+export const annéeExemple = annéeDeCotisationEnCours()
 export const annéeRevenusExemple = annéeDesRevenus(annéeExemple)
 
 export const metadata = {

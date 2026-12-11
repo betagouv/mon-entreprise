@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { eurosParAn } from '@/domaine/MontantRecurrent'
 import { testerEn } from '@/test/testerEn'
 
+import { AnnéeDeCotisation } from './annee-de-cotisation'
 import { SituationFrontalierSuisse, situationInitiale } from './situation'
 import { decodeSituation, encodeSituation } from './situation-query-string'
 
@@ -17,7 +18,7 @@ describe('encodeSituation / decodeSituation', () => {
 
 	const situationComplète = (): SituationFrontalierSuisse => ({
 		...situationInitiale(),
-		annéeCotisation: 2025,
+		annéeCotisation: 2025 as AnnéeDeCotisation,
 		dateAffiliation: O.some(new Date(2025, 0, 15)),
 		dateFinAffiliation: O.some(new Date(2026, 8, 30)),
 		salaires: O.some(eurosParAn(50_000)),

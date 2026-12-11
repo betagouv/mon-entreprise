@@ -4,11 +4,14 @@ import * as O from 'effect/Option'
 import { Montant } from '@/domaine/Montant'
 import { Situation } from '@/domaine/Situation'
 
-import { annéeDeSimulation } from './annee-de-cotisation'
+import {
+	AnnéeDeCotisation,
+	annéeDeCotisationEnCours,
+} from './annee-de-cotisation'
 
 export interface SituationFrontalierSuisse extends Situation {
 	_type: 'frontalier-suisse'
-	annéeCotisation: number
+	annéeCotisation: AnnéeDeCotisation
 	dateAffiliation: O.Option<Date>
 	dateFinAffiliation: O.Option<Date>
 	salaires: O.Option<Montant<'€/an'>>
@@ -22,7 +25,7 @@ export interface SituationFrontalierSuisseValide extends SituationFrontalierSuis
 export const situationInitiale = (): SituationFrontalierSuisse => ({
 	_tag: 'Situation',
 	_type: 'frontalier-suisse',
-	annéeCotisation: annéeDeSimulation(),
+	annéeCotisation: annéeDeCotisationEnCours(),
 	dateAffiliation: O.none(),
 	dateFinAffiliation: O.none(),
 	salaires: O.none(),
@@ -37,7 +40,7 @@ export const dateAffiliationAdmise = (dateAffiliation: Date): boolean =>
 export const situationEstCommencée = (
 	situation: SituationFrontalierSuisse
 ): boolean =>
-	situation.annéeCotisation !== annéeDeSimulation() ||
+	situation.annéeCotisation !== annéeDeCotisationEnCours() ||
 	O.isSome(situation.dateAffiliation) ||
 	O.isSome(situation.dateFinAffiliation) ||
 	O.isSome(situation.salaires)

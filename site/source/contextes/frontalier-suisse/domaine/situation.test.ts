@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { eurosParAn } from '@/domaine/MontantRecurrent'
 import { testerEn } from '@/test/testerEn'
 
+import { AnnéeDeCotisation } from './annee-de-cotisation'
 import {
 	dateAffiliationAdmise,
 	datesAffiliationCohérentes,
@@ -34,7 +35,11 @@ describe('situationEstCommencée', () => {
 	it("est commencée dès qu'une autre année de cotisation est choisie", () => {
 		testerEn(2026)
 
-		expect(situationEstCommencée(avec({ annéeCotisation: 2025 }))).toBe(true)
+		expect(
+			situationEstCommencée(
+				avec({ annéeCotisation: 2025 as AnnéeDeCotisation })
+			)
+		).toBe(true)
 	})
 
 	it("est commencée dès qu'une fin d'affiliation est saisie", () => {

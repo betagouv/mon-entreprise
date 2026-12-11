@@ -3,7 +3,10 @@ import { useMemo } from 'react'
 
 import { Montant } from '@/domaine/Montant'
 
-import { annéeDesRevenus } from '../domaine/annee-de-cotisation'
+import {
+	AnnéeDeCotisation,
+	annéeDesRevenus,
+} from '../domaine/annee-de-cotisation'
 import { situationInitiale } from '../domaine/situation'
 import { useSituationContext } from './FrontalierSuisseContext'
 
@@ -14,7 +17,7 @@ export const useFrontalierSuisse = () => {
 
 	const set = useMemo(
 		() => ({
-			annéeCotisation: (annéeCotisation: number) => {
+			annéeCotisation: (annéeCotisation: AnnéeDeCotisation) => {
 				updateSituation((prev) => ({ ...prev, annéeCotisation }))
 			},
 

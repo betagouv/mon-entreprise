@@ -1,5 +1,7 @@
 export {
-	annéeDeSimulation,
+	type AnnéeDeCotisation,
+	annéeDeCotisationEnCours,
+	annéeDeCotisationProposée,
 	annéeDesRevenus,
 	annéesDeCotisationProposées,
 } from './domaine/annee-de-cotisation'

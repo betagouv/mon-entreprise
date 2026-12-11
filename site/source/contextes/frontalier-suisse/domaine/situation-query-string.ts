@@ -9,7 +9,7 @@ import {
 	parseSituationSérialisée,
 } from '@/utils/URLs'
 
-import { annéesDeCotisationProposées } from './annee-de-cotisation'
+import { annéeDeCotisationProposée } from './annee-de-cotisation'
 import { SituationFrontalierSuisse, situationInitiale } from './situation'
 
 type SituationSérialisée = {
@@ -58,7 +58,7 @@ export const decodeSituation = (chaîne: string): SituationFrontalierSuisse => {
 	return {
 		...initiale,
 		annéeCotisation: pipe(
-			parseAnnéeCotisation(sérialisée.annéeCotisation),
+			annéeDeCotisationProposée(sérialisée.annéeCotisation),
 			O.getOrElse(() => initiale.annéeCotisation)
 		),
 		dateAffiliation: parseDate(sérialisée.dateAffiliation),
@@ -75,8 +75,3 @@ const parseDate = (valeur: unknown): O.Option<Date> =>
 		O.map(parseIsoDateString),
 		O.filter(isValid)
 	)
-
-const parseAnnéeCotisation = (valeur: unknown): O.Option<number> =>
-	typeof valeur === 'number' && annéesDeCotisationProposées().includes(valeur)
-		? O.some(valeur)
-		: O.none()
