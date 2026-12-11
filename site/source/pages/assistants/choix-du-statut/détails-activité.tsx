@@ -13,6 +13,7 @@ import {
 import Skeleton from '@/components/ui/Skeleton'
 import {
 	Body,
+	H3,
 	H5,
 	Li,
 	Link,
@@ -83,12 +84,17 @@ export default function DétailsActivité() {
 		'Précisions sur votre activité'
 	)
 	if (!isIdle) {
-		return <Layout title={title} />
+		return (
+			<Layout>
+				<H3 as="h2">{title}</H3>
+			</Layout>
+		)
 	}
 
 	return (
 		<>
-			<Layout title={title}>
+			<Layout>
+				<H3 as="h2">{title}</H3>
 				{!codeApe ? (
 					<CodeAPENonConnu />
 				) : !guichetEntries ? (

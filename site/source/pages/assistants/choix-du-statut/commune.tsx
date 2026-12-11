@@ -6,7 +6,7 @@ import { useDispatch } from 'react-redux'
 import { Commune as CommuneType } from '@/api/commune'
 import SelectCommune from '@/components/conversation/select/SelectCommune'
 import { usePersistingState } from '@/components/utils/persistState'
-import { Body, InfoButton } from '@/design-system'
+import { Body, H3, InfoButton } from '@/design-system'
 import { ValeurPublicodes } from '@/domaine/engine/PublicodesAdapter'
 import { DottedName } from '@/domaine/publicodes/DottedName'
 import {
@@ -24,8 +24,8 @@ export default function Commune() {
 
 	return (
 		<>
-			<Layout
-				title={
+			<Layout>
+				<H3 as="h2">
 					<Trans i18nKey="pages.assistants.choix-statut.commune.title">
 						Dans quelle commune voulez-vous créer votre entreprise ?
 						<InfoButton
@@ -48,8 +48,7 @@ export default function Commune() {
 							</Body>
 						</InfoButton>
 					</Trans>
-				}
-			>
+				</H3>
 				<SelectCommune
 					onChange={setCommune}
 					value={commune && `${commune.nom} (${commune['code postal']})`}

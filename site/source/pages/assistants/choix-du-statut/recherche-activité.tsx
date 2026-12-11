@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import { useDispatch } from 'react-redux'
 
-import { Body, H5, InfoButton, Link, Message } from '@/design-system'
+import { Body, H3, H5, InfoButton, Link, Message } from '@/design-system'
 import { useIsEmbedded } from '@/hooks/useIsEmbedded'
 import { useIsEmbeddedOnBPISite } from '@/hooks/useIsEmbeddedOnBPISite'
 import {
@@ -42,8 +42,8 @@ export default function RechercheActivité() {
 
 	return (
 		<>
-			<Layout
-				title={
+			<Layout>
+				<H3 as="h2">
 					<Trans i18nKey={'pages.assistants.choix-statut.activité.title'}>
 						Mon activité principale est…
 						<InfoButton
@@ -82,8 +82,7 @@ export default function RechercheActivité() {
 							</Message>
 						</InfoButton>
 					</Trans>
-				}
-			>
+				</H3>
 				<SearchCodeAPE
 					onCodeAPESelected={setCodeApe}
 					underSelection={isEmbedded ? NavigationComponent : null}
