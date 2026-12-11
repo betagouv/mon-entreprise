@@ -1,4 +1,3 @@
-import * as O from 'effect/Option'
 import { Route, Routes } from 'react-router-dom'
 
 import { Simulateur } from '@/components/Simulateur/Simulateur'
@@ -40,7 +39,6 @@ const PageSimulateur = () => {
 			<Simulateur
 				metadata={metadata}
 				situation={situation}
-				questionsPrincipalesRépondues={O.isSome(situation.dateAffiliation)}
 				questionsFourniesPrincipales={questionsPrincipales}
 				groupesDeQuestionsFournies={groupesDeQuestions}
 				montantsÀSaisir={

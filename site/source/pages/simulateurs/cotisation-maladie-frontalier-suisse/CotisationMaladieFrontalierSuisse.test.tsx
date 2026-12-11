@@ -181,22 +181,12 @@ describe('Simulateur cotisation maladie frontalier suisse', () => {
 		).toBeInTheDocument()
 	})
 
-	it('propose de préciser la situation dès que la question principale est répondue', async () => {
-		const user = userEvent.setup()
+	it("propose de préciser la situation dès l'arrivée", async () => {
 		render(
 			<TestProvider>
 				<CotisationMaladieFrontalierSuisse />
 			</TestProvider>
 		)
-
-		await screen.findByRole('textbox', {
-			name: /date de début d.affiliation/i,
-		})
-		expect(
-			screen.queryByRole('button', { name: /préciser votre situation/i })
-		).not.toBeInTheDocument()
-
-		await saisirDateAffiliation(user, '15/01/2026')
 
 		expect(
 			await screen.findByRole('button', { name: /préciser votre situation/i })
