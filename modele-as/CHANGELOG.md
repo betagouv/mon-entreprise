@@ -31,6 +31,7 @@
 - Corrige le calcul de la CEHR
 - Borne à 0 l'inversion de `assimilé salarié . rémunération . salaire brut`, qui renvoyait -1 000 000 €/an lorsque la rémunération totale valait 0 €
 - Rend `assimilé salarié . cotisations . prévoyances` non applicable en l'absence de rémunération brute
+- Corrige le calcul du montant net social : suppression de l'Acre, suppression de la double prise en compte des avantages en nature, ajout des cotisations patronales de prévoyances et déduction des avantages en nature de nourriture
 
 
 ## 0.1.0
