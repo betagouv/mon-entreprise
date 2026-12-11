@@ -1,4 +1,6 @@
 import {
+	annéeDeSimulation,
+	annéeDesRevenus,
 	TAUX_ABATTEMENT_PASS,
 	TAUX_COTISATION_MALADIE,
 } from '@/contextes/frontalier-suisse'
@@ -7,6 +9,8 @@ import { Décomposition } from './Décomposition'
 
 export const tauxAbattement = Math.round(TAUX_ABATTEMENT_PASS * 100)
 export const tauxCotisation = Math.round(TAUX_COTISATION_MALADIE * 100)
+export const annéeExemple = annéeDeSimulation()
+export const annéeRevenusExemple = annéeDesRevenus(annéeExemple)
 
 export const metadata = {
 	title: 'Comprendre le calcul de votre cotisation maladie',
@@ -20,12 +24,10 @@ En tant que **travailleur·euse frontalier·ère en Suisse**, affilié·e à l�
 
 > **Cotisation annuelle = (assiette − abattement) × {tauxCotisation} %**
 
-- **Assiette retenue** : la somme de vos **salaires** et de vos **autres revenus** de l’année.
-- **Abattement** : **{tauxAbattement} % du plafond annuel de la Sécurité sociale (PASS)**, revalorisé chaque année.
+- **Assiette retenue** : la somme de vos **salaires** et de vos **autres revenus** de l’avant-dernière année : vos revenus {annéeRevenusExemple} pour la cotisation {annéeExemple}.
+- **Abattement** : **{tauxAbattement} % du plafond annuel de la Sécurité sociale (PASS)** de l’année de cotisation.
 - **Taux** : **{tauxCotisation} %**.
 - **Arrondi** : à l’euro le plus proche.
-
-La cotisation estimée à partir de ces revenus s’appliquera deux ans plus tard.
 
 ## Les années partielles (prorata)
 

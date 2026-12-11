@@ -11,7 +11,7 @@ import {
 } from '@/domaine/MontantRecurrent'
 import { valeurPourAnnée } from '@/domaine/ValeurAnnuelle'
 
-import { annéeDesRevenus } from './annee-de-simulation'
+import { annéeDeCotisation, annéeDesRevenus } from './annee-de-simulation'
 import { joursAffiliésDansAnnée, joursDansAnnée } from './jours-affiliation'
 import { SituationFrontalierSuisseValide } from './situation'
 
@@ -31,6 +31,7 @@ export interface CotisationMaladie {
 }
 
 export interface DécompositionCotisationMaladie extends CotisationMaladie {
+	annéeCotisation: number
 	annéeRevenus: number
 	salaires: Montant<'€/an'>
 	autresRevenus: Montant<'€/an'>
@@ -44,7 +45,7 @@ export const décomposeCotisationMaladie = (
 ): DécompositionCotisationMaladie => {
 	const dateAffiliation = situation.dateAffiliation.value
 	const dateFinAffiliation = O.getOrUndefined(situation.dateFinAffiliation)
-	const annéeRevenus = annéeDesRevenus(dateAffiliation, dateFinAffiliation)
+	const annéeCotisation = annéeDeCotisation(dateAffiliation, dateFinAffiliation)
 
 	const salaires = situation.salaires.value
 	const autresRevenus = O.getOrElse(situation.autresRevenus, () =>
@@ -52,7 +53,7 @@ export const décomposeCotisationMaladie = (
 	)
 	const assiette = plus(salaires, autresRevenus)
 
-	const baseBrute = moins(assiette, abattementSécuritéSociale(annéeRevenus))
+	const baseBrute = moins(assiette, abattementSécuritéSociale(annéeCotisation))
 	const base = estNégatif(baseBrute) ? eurosParAn(0) : baseBrute
 
 	const annuel = arrondirÀLEuro(fois(base, TAUX_COTISATION_MALADIE))
@@ -62,7 +63,7 @@ export const décomposeCotisationMaladie = (
 		dateAffiliation,
 		dateFinAffiliation
 	)
-	const joursAnnée = joursDansAnnée(annéeRevenus)
+	const joursAnnée = joursDansAnnée(annéeCotisation)
 	const prorataAnnéePartielle =
 		joursAffiliation < joursAnnée
 			? O.some(
@@ -71,7 +72,8 @@ export const décomposeCotisationMaladie = (
 			: O.none()
 
 	return {
-		annéeRevenus,
+		annéeCotisation,
+		annéeRevenus: annéeDesRevenus(annéeCotisation),
 		salaires,
 		autresRevenus,
 		assiette,

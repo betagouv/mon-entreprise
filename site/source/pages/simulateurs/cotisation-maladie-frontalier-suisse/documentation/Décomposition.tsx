@@ -30,9 +30,9 @@ export const Décomposition = () => {
 	}
 
 	const détail = décomposeCotisationMaladie(situation)
-	const plafond = plafondSécuritéSociale(détail.annéeRevenus)
-	const abattement = abattementSécuritéSociale(détail.annéeRevenus)
-	const joursAnnée = joursDansAnnée(détail.annéeRevenus)
+	const plafond = plafondSécuritéSociale(détail.annéeCotisation)
+	const abattement = abattementSécuritéSociale(détail.annéeCotisation)
+	const joursAnnée = joursDansAnnée(détail.annéeCotisation)
 	const euro = (montant: Montant) => montantToString(arrondirÀLEuro(montant))
 	const pourcent = (taux: number) => Math.round(taux * 100)
 
@@ -85,7 +85,7 @@ export const Décomposition = () => {
 						</td>
 						<td>
 							{pourcent(TAUX_ABATTEMENT_PASS)}&nbsp;% × PASS{' '}
-							{détail.annéeRevenus} ({euro(plafond)})
+							{détail.annéeCotisation} ({euro(plafond)})
 						</td>
 						<td>
 							<Valeur couleur="primary">{euro(abattement)}</Valeur>
@@ -137,7 +137,7 @@ export const Décomposition = () => {
 								{t(
 									'pages.simulateurs.cotisation-maladie-frontalier-suisse.documentation.décomposition.prorata',
 									'Cotisation {{année}} au prorata',
-									{ année: détail.annéeRevenus }
+									{ année: détail.annéeCotisation }
 								)}
 							</td>
 							<td>

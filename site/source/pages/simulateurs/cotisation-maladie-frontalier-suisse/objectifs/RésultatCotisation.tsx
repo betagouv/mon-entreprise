@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 
 import { ObjectifDeSimulation } from '@/components/Simulation/ObjectifDeSimulation'
 import {
+	annéeDeCotisation,
 	annéeDeSimulation,
 	annéeDesRevenus,
 	calculeCotisationMaladie,
@@ -22,7 +23,7 @@ export const RésultatCotisation = ({
 
 	const dateAffiliation = situation.dateAffiliation.value
 	const dateFinAffiliation = Option.getOrUndefined(situation.dateFinAffiliation)
-	const annéeRevenus = annéeDesRevenus(dateAffiliation, dateFinAffiliation)
+	const annéeCotisation = annéeDeCotisation(dateAffiliation, dateFinAffiliation)
 	const cotisation = calculeCotisationMaladie(situation)
 
 	const documentationUrl =
@@ -32,8 +33,8 @@ export const RésultatCotisation = ({
 	const formatDate = (date: Date) =>
 		date.toLocaleDateString(LOCALE_PAR_LANGUE[parseLangue(i18n.language)])
 
-	const débuteDansLAnnée = dateAffiliation.getFullYear() === annéeRevenus
-	const finitDansLAnnée = dateFinAffiliation?.getFullYear() === annéeRevenus
+	const débuteDansLAnnée = dateAffiliation.getFullYear() === annéeCotisation
+	const finitDansLAnnée = dateFinAffiliation?.getFullYear() === annéeCotisation
 
 	const descriptionProrata =
 		débuteDansLAnnée && finitDansLAnnée
@@ -78,8 +79,8 @@ export const RésultatCotisation = ({
 				}
 				sousTitre={t(
 					'pages.simulateurs.cotisation-maladie-frontalier-suisse.résultat.estimation',
-					'Estimation d’après vos revenus {{annéeRevenus}},\napplicable à votre cotisation {{annéeApplication}}.',
-					{ annéeRevenus, annéeApplication: annéeRevenus + 2 }
+					'Estimation d’après vos revenus {{annéeRevenus}},\napplicable à votre cotisation {{annéeCotisation}}.',
+					{ annéeRevenus: annéeDesRevenus(annéeCotisation), annéeCotisation }
 				)}
 				valeur={Option.some(cotisation.annuel)}
 			/>
@@ -103,7 +104,7 @@ export const RésultatCotisation = ({
 							{t(
 								'pages.simulateurs.cotisation-maladie-frontalier-suisse.résultat.prorata.titre',
 								'Cotisation {{année}} au prorata',
-								{ année: annéeRevenus }
+								{ année: annéeCotisation }
 							)}
 						</Link>
 					}
@@ -112,7 +113,7 @@ export const RésultatCotisation = ({
 					small
 				/>
 			)}
-			{annéeRevenus > annéeDeSimulation() && (
+			{annéeCotisation > annéeDeSimulation() && (
 				<Message type="info" mini>
 					<Body>
 						{t(
