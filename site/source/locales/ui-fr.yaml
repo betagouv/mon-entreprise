@@ -1923,6 +1923,8 @@ pages:
           libellé: Date de fin d’affiliation
       résultat:
         annuel: Cotisation maladie annuelle
+        année-partielle: Cotisation maladie {{année}}
+        année-pleine: Cotisation en année pleine
         estimation: |-
           Estimation d’après vos revenus {{annéeRevenus}},
           applicable à votre cotisation {{annéeCotisation}}.
@@ -1932,7 +1934,6 @@ pages:
           depuis: à partir du {{date}}
           jusquà: jusqu’au {{date}}
           période: du {{début}} au {{fin}}
-          titre: Cotisation {{année}} au prorata
       shortname: Cotisation maladie frontalier suisse
       title: Cotisations maladie des travailleuses et travailleurs frontalier·e·s en
         Suisse

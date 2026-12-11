@@ -1848,6 +1848,8 @@ pages:
           libellé: Affiliation end date
       résultat:
         annuel: Annual health contribution
+        année-partielle: Health contribution {{année}}
+        année-pleine: Full-year contribution
         estimation: |-
           Estimate based on your income {{annéeRevenus}},
           applicable to your contribution {{annéeCotisation}}.
@@ -1857,7 +1859,6 @@ pages:
           depuis: starting on {{date}}
           jusquà: until {{date}}
           période: from {{début}} to {{fin}}
-          titre: Prorated contribution for {{année}}
       shortname: Swiss cross-border health insurance contribution
       title: Health insurance contributions for cross-border workers in Switzerland
     coût-création-entreprise:

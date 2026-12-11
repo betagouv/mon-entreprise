@@ -25,62 +25,75 @@ export const RésultatCotisation = ({
 	const documentationUrl =
 		absoluteSitePaths.simulateurs['cotisation-maladie-frontalier-suisse'] +
 		'/documentation'
+	const lienVersLaDocumentation = (libellé: string) => (
+		<Link to={documentationUrl}>{libellé}</Link>
+	)
+	const estimation = t(
+		'pages.simulateurs.cotisation-maladie-frontalier-suisse.résultat.estimation',
+		'Estimation d’après vos revenus {{annéeRevenus}},\napplicable à votre cotisation {{annéeCotisation}}.',
+		{ annéeRevenus, annéeCotisation }
+	)
 
-	return (
-		<>
-			<ObjectifDeSimulation
-				id="frontalier-suisse-cotisation-annuelle"
-				titre={
-					<Link to={documentationUrl}>
-						{t(
+	return Option.match(cotisation.prorataAnnéePartielle, {
+		onNone: () => (
+			<>
+				<ObjectifDeSimulation
+					id="frontalier-suisse-cotisation-annuelle"
+					titre={lienVersLaDocumentation(
+						t(
 							'pages.simulateurs.cotisation-maladie-frontalier-suisse.résultat.annuel',
 							'Cotisation maladie annuelle'
-						)}
-					</Link>
-				}
-				sousTitre={t(
-					'pages.simulateurs.cotisation-maladie-frontalier-suisse.résultat.estimation',
-					'Estimation d’après vos revenus {{annéeRevenus}},\napplicable à votre cotisation {{annéeCotisation}}.',
-					{ annéeRevenus, annéeCotisation }
-				)}
-				valeur={Option.some(cotisation.annuel)}
-			/>
-			<ObjectifDeSimulation
-				id="frontalier-suisse-cotisation-mensuelle"
-				titre={
-					<Link to={documentationUrl}>
-						{t(
+						)
+					)}
+					sousTitre={estimation}
+					valeur={Option.some(cotisation.annuel)}
+				/>
+				<ObjectifDeSimulation
+					id="frontalier-suisse-cotisation-mensuelle"
+					titre={lienVersLaDocumentation(
+						t(
 							'pages.simulateurs.cotisation-maladie-frontalier-suisse.résultat.mensuel',
 							'Cotisation maladie mensuelle'
-						)}
-					</Link>
-				}
-				valeur={Option.some(cotisation.mensuel)}
-			/>
-			{Option.isSome(cotisation.prorataAnnéePartielle) && (
+						)
+					)}
+					valeur={Option.some(cotisation.mensuel)}
+				/>
+			</>
+		),
+		onSome: (cotisationDeLAnnée) => (
+			<>
 				<ObjectifDeSimulation
-					id="frontalier-suisse-cotisation-prorata"
-					titre={
-						<Link to={documentationUrl}>
-							{t(
-								'pages.simulateurs.cotisation-maladie-frontalier-suisse.résultat.prorata.titre',
-								'Cotisation {{année}} au prorata',
-								{ année: annéeCotisation }
-							)}
-						</Link>
-					}
-					valeur={Option.some(cotisation.prorataAnnéePartielle.value)}
+					id="frontalier-suisse-cotisation-annee-partielle"
+					titre={lienVersLaDocumentation(
+						t(
+							'pages.simulateurs.cotisation-maladie-frontalier-suisse.résultat.année-partielle',
+							'Cotisation maladie {{année}}',
+							{ année: annéeCotisation }
+						)
+					)}
 					sousTitre={
 						<DescriptionPériode
 							période={cotisation.périodeAffiliée}
 							année={annéeCotisation}
 						/>
 					}
+					valeur={Option.some(cotisationDeLAnnée)}
+				/>
+				<ObjectifDeSimulation
+					id="frontalier-suisse-cotisation-annee-pleine"
+					titre={lienVersLaDocumentation(
+						t(
+							'pages.simulateurs.cotisation-maladie-frontalier-suisse.résultat.année-pleine',
+							'Cotisation en année pleine'
+						)
+					)}
+					sousTitre={estimation}
+					valeur={Option.some(cotisation.annuel)}
 					small
 				/>
-			)}
-		</>
-	)
+			</>
+		),
+	})
 }
 
 const DescriptionPériode = ({
