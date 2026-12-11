@@ -19,6 +19,7 @@
 - Calcul de la RGDU à Mayotte
 
 ### Mises à jour
+- Mise à jour du calcul du montant net social (MNS) : ajout des cotisations patronales de prévoyances et déduction des avantages en nature de nourriture
 - Taux minimum pour la cotisation ATMP applicable depuis le 1er janvier 2026
 - Taux 2026 de la cotisation congés payés des caisses CIBTP du bâtiment (`salarié . convention collective . BTP . congés intempéries`), datés selon leur entrée en vigueur au 1er janvier, au 1er avril ou au 1er novembre 2026 ; les taux antérieurs des caisses Île-de-France, Nord-Ouest, Grand Ouest, Centre, Grand Est et Sud-Ouest sont corrigés
 - `salarié . rémunération . avantages en nature . ntic` vaut `non` par défaut : l'avantage NTIC n'est plus compté s'il n'a pas été déclaré

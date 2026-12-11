@@ -927,16 +927,18 @@ salarié . rémunération . montant net social:
   unité: €/mois
   somme:
     - contrat . salaire brut
-    - avantages en nature . montant
     - primes
-    - indemnités CDD
+    - avantages en nature . montant
+    - cotisations . prévoyances . employeur
     - heures supplémentaires
     - heures complémentaires
+    - indemnités CDD
     - frais professionnels . non déductible
   abattement:
       somme:
         - activité partielle . retrait absence
         - salarié . cotisations . salarié
+        - avantages en nature . nourriture . montant
   références :
     Le montant net social: https://solidarites.gouv.fr/le-montant-net-social
     Calcul du montant net social: https://boss.gouv.fr/portail/accueil/bulletin-de-paie/montant-net-social.html#titre-iicalcul-du-montant-net-social
