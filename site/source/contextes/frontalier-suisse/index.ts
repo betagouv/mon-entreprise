@@ -1,6 +1,6 @@
 export {
 	type AnnéeDeCotisation,
-	annéeDeCotisationEnCours,
+	annéeDeCotisationParDéfaut,
 	annéeDeCotisationProposée,
 	annéeDesRevenus,
 	annéesDeCotisationProposées,

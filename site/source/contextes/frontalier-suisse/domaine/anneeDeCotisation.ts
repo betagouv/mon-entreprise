@@ -8,23 +8,23 @@ export type AnnéeDeRevenus = Brand<number, 'AnnéeDeRevenus'>
 
 const ÉCART_ENTRE_REVENUS_ET_COTISATION = 2
 
-export const annéeDeCotisationEnCours = (): AnnéeDeCotisation =>
-	new Date().getFullYear() as AnnéeDeCotisation
+const annéeEnCours = (): number => new Date().getFullYear()
 
 const plafondConnu = (année: number): boolean =>
 	Object.hasOwn(PLAFOND_ANNUEL_SECURITE_SOCIALE, année)
 
-export const annéesDeCotisationProposées = (): AnnéeDeCotisation[] => {
-	const annéeEnCours = annéeDeCotisationEnCours()
-	const annéeSuivante = (annéeEnCours + 1) as AnnéeDeCotisation
-	const annéesEnCoursEtPrécédente = [
-		annéeEnCours,
-		(annéeEnCours - 1) as AnnéeDeCotisation,
-	]
+const dernièreAnnéeAuPlafondConnu = (): number =>
+	Math.max(...Object.keys(PLAFOND_ANNUEL_SECURITE_SOCIALE).map(Number))
 
-	return plafondConnu(annéeSuivante)
-		? [annéeSuivante, ...annéesEnCoursEtPrécédente]
-		: annéesEnCoursEtPrécédente
+export const annéeDeCotisationParDéfaut = (): AnnéeDeCotisation =>
+	Math.min(annéeEnCours(), dernièreAnnéeAuPlafondConnu()) as AnnéeDeCotisation
+
+export const annéesDeCotisationProposées = (): AnnéeDeCotisation[] => {
+	const année = annéeEnCours()
+
+	return [année + 1, année, année - 1].filter(
+		plafondConnu
+	) as AnnéeDeCotisation[]
 }
 
 export const annéeDeCotisationProposée = (

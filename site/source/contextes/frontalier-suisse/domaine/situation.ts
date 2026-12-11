@@ -6,7 +6,7 @@ import { Situation } from '@/domaine/Situation'
 
 import {
 	AnnéeDeCotisation,
-	annéeDeCotisationEnCours,
+	annéeDeCotisationParDéfaut,
 } from './anneeDeCotisation'
 
 export interface SituationFrontalierSuisse extends Situation {
@@ -25,7 +25,7 @@ export interface SituationFrontalierSuisseValide extends SituationFrontalierSuis
 export const situationInitiale = (): SituationFrontalierSuisse => ({
 	_tag: 'Situation',
 	_type: 'frontalier-suisse',
-	annéeCotisation: annéeDeCotisationEnCours(),
+	annéeCotisation: annéeDeCotisationParDéfaut(),
 	dateAffiliation: O.none(),
 	dateFinAffiliation: O.none(),
 	salaires: O.none(),
@@ -40,7 +40,7 @@ export const dateAffiliationAdmise = (dateAffiliation: Date): boolean =>
 export const situationEstCommencée = (
 	situation: SituationFrontalierSuisse
 ): boolean =>
-	situation.annéeCotisation !== annéeDeCotisationEnCours() ||
+	situation.annéeCotisation !== annéeDeCotisationParDéfaut() ||
 	O.isSome(situation.dateAffiliation) ||
 	O.isSome(situation.dateFinAffiliation) ||
 	O.isSome(situation.salaires)

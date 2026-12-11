@@ -4,6 +4,7 @@ import { testerEn } from '@/test/testerEn'
 
 import {
 	AnnéeDeCotisation,
+	annéeDeCotisationParDéfaut,
 	AnnéeDeRevenus,
 	annéeDesRevenus,
 	annéesDeCotisationProposées,
@@ -21,6 +22,26 @@ describe('annéesDeCotisationProposées', () => {
 		testerEn(2027)
 
 		expect(annéesDeCotisationProposées()).toEqual([2027, 2026])
+	})
+
+	it("ne propose pas l'année en cours tant que son PASS n'est pas connu", () => {
+		testerEn(2028)
+
+		expect(annéesDeCotisationProposées()).toEqual([2027])
+	})
+})
+
+describe('annéeDeCotisationParDéfaut', () => {
+	it("retient l'année en cours", () => {
+		testerEn(2026)
+
+		expect(annéeDeCotisationParDéfaut()).toBe(2026)
+	})
+
+	it("retient la dernière année dont le PASS est connu tant que celui de l'année en cours ne l'est pas", () => {
+		testerEn(2028)
+
+		expect(annéeDeCotisationParDéfaut()).toBe(2027)
 	})
 })
 
