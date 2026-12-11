@@ -8,7 +8,7 @@ import RuleInput from '@/components/conversation/RuleInput'
 import { BoutonDeDocumentation } from '@/components/documentation/publicodes'
 import { FadeIn } from '@/components/ui/animate'
 import { normalizeRuleName } from '@/components/utils/normalizeRuleName'
-import { Fieldset, Intro, Markdown, type DateFieldProps } from '@/design-system'
+import { Fieldset, Intro, Markdown, type ValidationDate } from '@/design-system'
 import {
 	PublicodesAdapter,
 	ValeurPublicodes,
@@ -24,7 +24,7 @@ type SimpleFieldProps = {
 	dottedName: DottedName
 	question?: string
 	labelStyle?: IStyledComponent<'web', object>
-	validation?: DateFieldProps['validation']
+	validationDate?: ValidationDate
 	onChange?: (value: ValeurPublicodes | undefined) => void
 }
 
@@ -32,7 +32,7 @@ export function SimpleField({
 	dottedName,
 	question,
 	labelStyle,
-	validation,
+	validationDate,
 	onChange,
 }: SimpleFieldProps) {
 	const dispatch = useDispatch()
@@ -106,7 +106,7 @@ export function SimpleField({
 				Object.keys(evaluation.missingVariables).length > 0
 			}
 			onChange={dispatchValue}
-			validation={validation}
+			validationDate={validationDate}
 		/>
 	)
 

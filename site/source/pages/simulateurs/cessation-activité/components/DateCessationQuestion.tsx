@@ -69,7 +69,7 @@ export const DateCessationQuestion = () => {
 		<SimpleField
 			dottedName="entreprise . date de cessation"
 			labelStyle={H3}
-			validation={validationDate}
+			validationDate={validationDate}
 		/>
 	)
 }

@@ -27,8 +27,10 @@ export interface DateFieldProps {
 	label?: string
 	'aria-labelledby'?: string
 	type?: 'date passé' | 'date' | 'date futur'
-	validation?: (date: Date) => O.Option<string>
+	validation?: ValidationDate
 }
+
+export type ValidationDate = (date: Date) => O.Option<string>
 
 export const DateField = (props: DateFieldProps) => {
 	const { aria: ariaProps, rest } = splitAriaProps(props)
