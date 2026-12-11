@@ -27,6 +27,7 @@
 - Corrige l'abattement des revenus dans le calcul de l'assiette sociale à Mayotte
 - Corrige l'unité de `protection sociale . invalidité et décès . capital décès . orphelin`
 - Corrige la règle `protection sociale . retraite . complémentaire . points acquis` (inversion entre RCI et Cipav)
+- Remplace le lien vers shine.fr par la fiche Service-Public F33339 dans les références de `entreprise . activité`
 
 
 ## 0.1.0
