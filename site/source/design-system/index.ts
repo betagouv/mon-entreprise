@@ -18,7 +18,7 @@ export * from './typography'
 export { TitreObjectif } from './typography/TitreObjectif'
 export { TitreObjectifRadio } from './typography/TitreObjectifRadio'
 export { TitreObjectifSaisissable } from './typography/TitreObjectifSaisissable'
-export { ValeurDate } from './typography/ValeurDate'
+export { useFormatDeDate, ValeurDate } from './typography/ValeurDate'
 
 // Atoms
 export { Fieldset } from './atoms/Fieldset'
