@@ -43,38 +43,40 @@ export interface DécompositionCotisationMaladie {
 	joursAffiliation: number
 }
 
+const baseDeCalcul = (
+	assiette: Montant<'€/an'>,
+	annéeCotisation: number
+): Montant<'€/an'> => {
+	const baseBrute = moins(assiette, abattementSécuritéSociale(annéeCotisation))
+
+	return estNégatif(baseBrute) ? eurosParAn(0) : arrondirÀLEuro(baseBrute)
+}
+
+const prorataDeLAnnée = (
+	annuel: Montant<'€/an'>,
+	joursAffiliation: number,
+	annéeCotisation: number
+): Montant<'€'> =>
+	arrondirÀLEuro(
+		euros((annuel.valeur * joursAffiliation) / joursDansAnnée(annéeCotisation))
+	)
+
 export const décomposeCotisationMaladie = (
 	situation: SituationFrontalierSuisseValide
 ): DécompositionCotisationMaladie => {
 	const { annéeCotisation } = situation
+	const début = O.getOrUndefined(situation.dateAffiliation)
+	const fin = O.getOrUndefined(situation.dateFinAffiliation)
 
 	const salaires = situation.salaires.value
 	const autresRevenus = O.getOrElse(situation.autresRevenus, () =>
 		eurosParAn(0)
 	)
 	const assiette = plus(salaires, autresRevenus)
-
-	const baseBrute = moins(assiette, abattementSécuritéSociale(annéeCotisation))
-	const base = estNégatif(baseBrute) ? eurosParAn(0) : arrondirÀLEuro(baseBrute)
-
+	const base = baseDeCalcul(assiette, annéeCotisation)
 	const annuel = arrondirÀLEuro(fois(base, TAUX_COTISATION_MALADIE))
-	const mensuel = arrondirÀLEuro(toEurosParMois(annuel))
-
-	const début = O.getOrUndefined(situation.dateAffiliation)
-	const fin = O.getOrUndefined(situation.dateFinAffiliation)
 	const joursAffiliation = joursAffiliésDansAnnée(annéeCotisation, début, fin)
 	const périodeAffiliée = périodeAffiliéeDansAnnée(annéeCotisation, début, fin)
-	const prorataAnnéePartielle =
-		périodeAffiliée._tag === 'AnnéeComplète'
-			? O.none()
-			: O.some(
-					arrondirÀLEuro(
-						euros(
-							(annuel.valeur * joursAffiliation) /
-								joursDansAnnée(annéeCotisation)
-						)
-					)
-				)
 
 	return {
 		annéeCotisation,
@@ -85,8 +87,11 @@ export const décomposeCotisationMaladie = (
 		base,
 		joursAffiliation,
 		annuel,
-		mensuel,
-		prorataAnnéePartielle,
+		mensuel: arrondirÀLEuro(toEurosParMois(annuel)),
+		prorataAnnéePartielle:
+			périodeAffiliée._tag === 'AnnéeComplète'
+				? O.none()
+				: O.some(prorataDeLAnnée(annuel, joursAffiliation, annéeCotisation)),
 		périodeAffiliée,
 	}
 }
