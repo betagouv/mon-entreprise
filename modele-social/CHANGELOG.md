@@ -25,6 +25,7 @@
 - Revalorisation du Smic au 1er décembre 2026
 - Mise à jour de la date (01/12/2026)
 - Mise à jour de la valeur du point de retraite complémentaire Agirc-Arrco
+- Supprime les chiffres clés en dur de la description de l'assurance maladie ainsi que la référence au rapport OCDE qui les justifiait, puis ajoute les références « Chiffres clés de l'Assurance Maladie » et « Parlons cash »
 
 ### Corrections
 - Corrige les taux de cotisation réduits pour la maladie-maternité-invalidité-décès et les allocations familiales à Mayotte

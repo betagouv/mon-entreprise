@@ -832,15 +832,6 @@ dirigeant . auto-entrepreneur . cotisations et contributions . cotisations:
             of
 
             serious or long-term illness, 100% of treatment is reimbursed.
-
-
-            ### Health insurance in France in a few figures
-              - 92%** of healthcare expenses reimbursed on average by health insurance
-              and supplementary health insurance
-              - 30,000 / year / patient**: example of full coverage
-              for a person with cystic fibrosis
-              - 82.4 years** average life expectancy in france (in the top 10 worldwide)
-              worldwide 🏅)
           description.fr: >
             Part des cotisations auto-entrepreneur qui alimentent l’assurance
 
@@ -869,15 +860,6 @@ dirigeant . auto-entrepreneur . cotisations et contributions . cotisations:
 
             de maladie grave ou de longue durée, 100 % des soins sont
             remboursés.
-
-
-            ### L’assurance maladie en France en quelques chiffres
-              - **92 %** des dépenses de santé remboursées en moyenne par l’assurance
-              maladie et la complémentaire
-              - **30 000 € / an / patient** : exemple de prise en charge complète
-              pour une personne atteinte de mucoviscidose
-              - **82,4 ans** d’espérance de vie moyenne en france (dans le top 10
-              mondial 🏅)
           titre.en: '[automatic] illness-maternity'
           titre.fr: maladie-maternité
         retraite:
@@ -8272,14 +8254,6 @@ protection sociale . maladie:
     It means you're covered for most healthcare services. In the event of
 
     serious or long-term illness, 100% of care is reimbursed.
-
-
-    ### Health insurance in France in figures
-      - 92%** of healthcare expenses reimbursed on average by health insurance
-      and supplementary health insurance
-      - 30,000 / year / patient**: example of full coverage for a person with
-      cystic fibrosis patient
-      - 82.4 years** average life expectancy in France (in the top 10 worldwide 🏅)
   description.fr: >
     L’Assurance Maladie protège durablement la santé de chacun dans sa vie
 
@@ -8301,14 +8275,6 @@ protection sociale . maladie:
     Grâce à elle, vous êtes couvert sur la plupart des soins de santé. En cas de
 
     maladie grave ou de longue durée, 100 % des soins sont remboursés.
-
-
-    ### L’assurance maladie en France en quelques chiffres
-      - **92 %** des dépenses de santé remboursées en moyenne par l’assurance
-      maladie et la complémentaire
-      - **30 000 € / an / patient** : exemple de prise en charge complète pour une
-      personne atteinte de mucoviscidose
-      - **82,4 ans** d’espérance de vie moyenne en france (dans le top 10 mondial 🏅)
   résumé.en: '[automatic] Covers most day-to-day healthcare and 100% of critical
     illnesses such as hospital stays.'
   résumé.fr: Couvre la plupart des soins de santé de la vie quotidienne et 100 %
