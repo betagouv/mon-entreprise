@@ -13,7 +13,7 @@ const ComparateurDeStatuts = lazy(() =>
 	}))
 )
 
-export const ComparateurDeStatutsDifféré = () => (
+export const LazyComparateurDeStatuts = () => (
 	<Suspense fallback={<Loader />}>
 		<ComparateurDeStatuts />
 	</Suspense>
