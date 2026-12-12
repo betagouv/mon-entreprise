@@ -88,9 +88,11 @@ const referencesImages = {
 	'lassuranceretraite.fr': ASSURANCE_RETRAITE,
 	'legislation.lassuranceretraite.fr': ASSURANCE_RETRAITE,
 	'legifrance.gouv.fr': LEGIFRANCE,
+	'rapport-annuel.assurance-maladie.fr': ASSURANCE_MALADIE,
 	'secu-independants.fr': CPSTI,
 	'service-public.fr': SERVICE_PUBLIC,
 	'urssaf.fr': URSSAF,
+	'urssaf.org': URSSAF,
 }
 
 const getDomain = (link: string) =>
