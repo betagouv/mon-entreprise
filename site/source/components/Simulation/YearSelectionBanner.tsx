@@ -16,7 +16,7 @@ const Bold = styled.span<{ $bold: boolean }>`
 export const YearSelectionBanner = () => {
 	const dispatch = useDispatch()
 	const currentYear = getCurrentYear()
-	const choices = getYearsBetween(2023, currentYear)
+	const choices = getYearsBetween(currentYear - 1, currentYear)
 	const currentEngineYear = useYear()
 
 	return (
