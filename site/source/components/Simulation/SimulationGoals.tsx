@@ -9,6 +9,7 @@ import { WatchInitialRender } from '@/hooks/useInitialRender'
 import { useIsEmbedded } from '@/hooks/useIsEmbedded'
 import { firstStepCompletedSelector } from '@/store/selectors/simulation/firstStepCompleted.selector'
 
+import { ChoixDeLangue } from '../ChoixDeLangue'
 import { LogoWithLink } from '../Logo'
 import { SimulationGoalsContainer } from './SimulationGoalsContainer'
 
@@ -60,18 +61,12 @@ function TopSection({ toggles }: { toggles?: React.ReactNode }) {
 
 	return (
 		<Section container>
-			{inIframe && (
-				<Grid
-					item
-					style={{
-						display: 'flex',
-						justifyContent: 'center',
-						alignItems: 'flex-end',
-					}}
-				>
-					<LogoWithLink />
-				</Grid>
-			)}
+			<LigneDuLogoEtDeLaLangue>
+				<LogoEtLangue>
+					{inIframe && <LogoWithLink />}
+					<ChoixDeLangue />
+				</LogoEtLangue>
+			</LigneDuLogoEtDeLaLangue>
 			{toggles && (
 				<Grid item xs>
 					<ToggleSection
@@ -89,6 +84,27 @@ function TopSection({ toggles }: { toggles?: React.ReactNode }) {
 const Section = styled(Grid)`
 	justify-content: space-between;
 	gap: ${({ theme }) => theme.spacings.xs};
+`
+
+const LigneDuLogoEtDeLaLangue = styled.div`
+	flex: 1 1 100%;
+	container-type: inline-size;
+	padding-top: ${({ theme }) => theme.spacings.sm};
+`
+
+const LogoEtLangue = styled.div`
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: ${({ theme }) => theme.spacings.xs};
+
+	> :only-child {
+		margin: 0 auto;
+	}
+
+	@container (max-width: 25rem) {
+		flex-direction: column;
+	}
 `
 
 export const ToggleSection = styled.div`

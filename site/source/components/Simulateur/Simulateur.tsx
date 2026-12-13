@@ -9,6 +9,7 @@ import { Situation } from '@/domaine/Situation'
 import { MergedSimulatorMetadata } from '@/hooks/useSimulatorsMetadata'
 import { useTracking } from '@/hooks/useTracking'
 
+import { ChoixDeLangue } from '../ChoixDeLangue'
 import { type ConseillersEntreprisesVariant } from '../ConseillersEntreprises/BoutonConseillersEntreprises'
 import { ACCUEIL, SIMULATION_COMMENCEE } from '../PianoAnalytics'
 import SimulateurWarning from '../SimulateurWarning'
@@ -66,6 +67,8 @@ export const Simulateur = <S extends Situation = Situation>({
 				informationsComplémentaires={avertissement}
 			/>
 
+			<ChoixDeLangueCentré />
+
 			{/* Année précédente */}
 
 			<AutoScrollToQuestionsProvider>
@@ -100,4 +103,8 @@ const Container = styled.div`
 	display: flex;
 	flex-direction: column;
 	gap: ${({ theme }) => theme.spacings.lg};
+`
+
+const ChoixDeLangueCentré = styled(ChoixDeLangue)`
+	align-self: center;
 `

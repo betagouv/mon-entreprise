@@ -162,6 +162,8 @@ components:
     conseil: Conseil
     information: Information
     note: Note
+  choix-de-langue:
+    aria-label: Langue
   conseillersEntreprises:
     description: Décrivez votre projet ou votre problème en donnant quelques
       éléments de contexte. Conseillers-Entreprises Service Public identifiera,

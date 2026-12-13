@@ -156,6 +156,8 @@ components:
     conseil: Tip
     information: Information
     note: Note
+  choix-de-langue:
+    aria-label: Language
   conseillersEntreprises:
     description: Describe your project or problem and provide some background
       information. Conseillers-Entreprises Service Public will identify the
