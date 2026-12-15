@@ -13322,50 +13322,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"csv-generate@npm:^4.2.2":
-  version: 4.2.2
-  resolution: "csv-generate@npm:4.2.2"
-  checksum: 10/0f733755ef9c543daabe468e51cd25bfedac987f82fd3803e065038fccdf09d6999d7bccea7b7a5d625814dbf4ba73ee22288be86655cb9b80a875717ed3ce71
-  languageName: node
-  linkType: hard
-
-"csv-parse@npm:^5.3.5":
-  version: 5.3.5
-  resolution: "csv-parse@npm:5.3.5"
-  checksum: 10/8aaba9f592bbf189698f52337cb40e645508835eddfac6b90fe5b75fae8d6e6b84a54721bf383b3aaea8b2bd96bde6a6eb3b74a02bc301000fcb9927746e69ec
-  languageName: node
-  linkType: hard
-
-"csv-parser@npm:^3.0.0":
-  version: 3.0.0
-  resolution: "csv-parser@npm:3.0.0"
-  dependencies:
-    minimist: "npm:^1.2.0"
-  bin:
-    csv-parser: bin/csv-parser
-  checksum: 10/2f003d15d8361a94359d6715a8f05feac1252ab4d1d4e2908ea1baa0454c7e00fb99c53cdc86336635c5fd04f17b510291338df93da1e54944695f0c3b4a6bc1
-  languageName: node
-  linkType: hard
-
-"csv-stringify@npm:^6.2.4":
-  version: 6.2.4
-  resolution: "csv-stringify@npm:6.2.4"
-  checksum: 10/b6be4ba3b478e148ab0ecee9974298945758c062036aa18b487c650b3032200e4b797afd0ee4d93ad24f3054f5ef716c5083e4990f0111a77a75533cdbe75069
-  languageName: node
-  linkType: hard
-
-"csv@npm:^6.2.7":
-  version: 6.2.7
-  resolution: "csv@npm:6.2.7"
-  dependencies:
-    csv-generate: "npm:^4.2.2"
-    csv-parse: "npm:^5.3.5"
-    csv-stringify: "npm:^6.2.4"
-    stream-transform: "npm:^3.2.2"
-  checksum: 10/be99008472898e7de82f885fce45175c752b979e14911afaf09c83403377c6827c3481e56ed93764adbf42eb7ee01daf5a23936b26ef581356cedefec334f5f6
-  languageName: node
-  linkType: hard
-
 "cyclist@npm:^1.0.1":
   version: 1.0.1
   resolution: "cyclist@npm:1.0.1"
@@ -23055,24 +23011,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"pdfdataextract@npm:^3.2.0":
-  version: 3.2.0
-  resolution: "pdfdataextract@npm:3.2.0"
-  dependencies:
-    pdfjs-dist: "npm:2.10.377"
-  checksum: 10/b58462322734c01ca9d3e2056c36d59eb4bf93abbc3dca9a692d9aacf2cfbc988272767a9ef7589493a00cf69bf532785c6ba5b18b0ae41926acc995b2431e72
-  languageName: node
-  linkType: hard
-
-"pdfjs-dist@npm:2.10.377":
-  version: 2.10.377
-  resolution: "pdfjs-dist@npm:2.10.377"
-  peerDependencies:
-    worker-loader: ^3.0.7
-  checksum: 10/89f14e41095c8b33812f33681f52df4cc14f4c946cc8a0cfc7313339962e18571aa89e8cbf8b765d045a345055a8f856dcd0ed622df58c37a56554562dde94d4
-  languageName: node
-  linkType: hard
-
 "peek-readable@npm:^5.0.0":
   version: 5.0.0
   resolution: "peek-readable@npm:5.0.0"
@@ -25410,17 +25348,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"scripts@workspace:site/scripts/NAFAndGuichetData":
-  version: 0.0.0-use.local
-  resolution: "scripts@workspace:site/scripts/NAFAndGuichetData"
-  dependencies:
-    csv: "npm:^6.2.7"
-    csv-parser: "npm:^3.0.0"
-    pdfdataextract: "npm:^3.2.0"
-    ts-node: "npm:^10.9.1"
-  languageName: unknown
-  linkType: soft
-
 "secure-json-parse@npm:^2.5.0":
   version: 2.7.0
   resolution: "secure-json-parse@npm:2.7.0"
@@ -26509,13 +26436,6 @@ __metadata:
   version: 1.0.1
   resolution: "stream-shift@npm:1.0.1"
   checksum: 10/59b82b44b29ec3699b5519a49b3cedcc6db58c72fb40c04e005525dfdcab1c75c4e0c180b923c380f204bed78211b9bad8faecc7b93dece4d004c3f6ec75737b
-  languageName: node
-  linkType: hard
-
-"stream-transform@npm:^3.2.2":
-  version: 3.2.2
-  resolution: "stream-transform@npm:3.2.2"
-  checksum: 10/d0445222d27049e3f692376bbb427c47cdf3d68dedf31340741111a1792281488940e87ea16e4eac9bd6ca175e325e261fb55c1e1b8efcc50236a49e0d66aea2
   languageName: node
   linkType: hard
 
