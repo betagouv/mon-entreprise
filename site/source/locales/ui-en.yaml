@@ -527,20 +527,8 @@ pages:
     07</2><3>Contact the D&eacute;fenseur des droits by telephone: <2>+33 9 69
     39 00 00</2></3></43>"
   assistants:
-    activité-détails:
-      next1: Continue with this activity
     choix-statut:
       accordion-title: Compare…
-      activité:
-        help:
-          subject: core business
-          title: Choosing the right status for your situation
-        title: My main activity is...<1><0>The choice of status and contributions
-          depends on your professional activity. Entering your occupation will
-          give you a clearer idea of the possible statuses and enable you to
-          simulate your income more accurately.</0><1><0>Do you combine several
-          activities?</0><1>Your company must still declare one main activity to
-          the authorities. To find out how, <2>see this guide</2>.</1></1></1>
       association:
         help:
           subject: the nonprofit association or organization
@@ -603,20 +591,6 @@ pages:
           are specific to certain regions or departments (Alsace-Moselle, DOM
           exemption, etc.).</0><1>In addition, some communes have special
           incentives for business start-ups (ZRR, ZFU, etc.).</1></1>
-      détails-activité:
-        aide-bnc-bic: <0>The choice between working as a <2>commercial</2> (with
-          BIC-type income) or as a <4>independent</4> (with BNC-type income)
-          depends mainly on the nature of your work:</0><1><0>If you sell goods
-          or services on a regular basis and act like a trader, you're likely to
-          fall under the <1>BIC regime.</1></0><1>On the other hand, if your
-          activity is based on professional, intellectual or artistic skills,
-          such as medicine, consulting or writing, you'll probably come under
-          the <1>BNC regime.</1></1></1><2>To find out more, visit the
-          <2>URSSAF</2> website.</2>
-        aide-cci-cma: If you're not sure whether to choose a craft or commercial
-          activity, you can consult the websites of the <2>CCI</2> or the
-          <5>CMA</5>.
-        title: Details of your business
       home:
         estimated-duration: "Estimated duration: 10 minutes."
         find-statut: Finding the right status
@@ -771,6 +745,23 @@ pages:
         title: Change My Settings
         versement-libératoire:
           label: Enable the lump-sum payment in the simulation
+      questions:
+        activité-nature:
+          artisanale:
+            label: Handcrafted
+          commerciale:
+            label: Sales
+          libellé: Primary Business Activity
+          libérale:
+            label: Liberal
+        activité-réglementée:
+          libellé: Regulated Activity
+        activité-type:
+          libellé: Type of Business
+          service:
+            label: Service Provision (BIC Services)
+          vente:
+            label: Sales of goods, food service, or lodging (BIC sales)
       revenu-table:
         net: Table showing the details of the net income calculation for each status
         net-après-impôt: Table showing the breakdown of the calculation of net income

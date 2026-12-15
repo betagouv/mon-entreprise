@@ -11,8 +11,7 @@ export type Statuts = Exclude<keyof ChoixStatut['résultat'], 'index'>
 
 const stepOrder: readonly Step[] = [
 	'index',
-	'recherche-activité',
-	'détails-activité',
+	'activité',
 	'commune',
 	'association',
 	'associé',

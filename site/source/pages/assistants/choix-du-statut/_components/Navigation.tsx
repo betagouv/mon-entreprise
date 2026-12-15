@@ -1,5 +1,5 @@
 import { Trans } from 'react-i18next'
-import { css, styled } from 'styled-components'
+import { styled } from 'styled-components'
 
 import { TrackPage } from '@/components/PianoAnalytics'
 import { Button, Grid, Spacing } from '@/design-system'
@@ -14,20 +14,12 @@ import {
 
 export default function Navigation({
 	currentStepIsComplete,
-	nextStepLabel,
-	onNextStep,
 	onPreviousStep, // TODO : prefer resetOnLeave
 	assistantIsCompleted = false,
-	children,
-	small = false,
 }: {
 	currentStepIsComplete: boolean
-	nextStepLabel?: false | string
-	onNextStep?: () => void
 	onPreviousStep?: () => void
 	assistantIsCompleted?: false | Statuts
-	children?: React.ReactNode
-	small?: boolean
 }) {
 	const nextStep = useNextStep()
 	const currentStep = useCurrentStep()
@@ -37,8 +29,8 @@ export default function Navigation({
 	return (
 		<>
 			<TrackPage chapter3="pas_a_pas" name={currentStep} />
-			{!small && <Spacing xs />}
-			<StyledNavigation $small={small}>
+			<Spacing xs />
+			<StyledNavigation>
 				<Grid
 					container
 					spacing={2}
@@ -46,15 +38,10 @@ export default function Navigation({
 						flexWrap: 'wrap-reverse',
 					}}
 				>
-					{children && (
-						<Grid item xs={12}>
-							{children}
-						</Grid>
-					)}
 					<Grid item xs={12} sm="auto">
 						<Button
 							light
-							size={small ? 'XS' : 'MD'}
+							size="MD"
 							color={'secondary'}
 							to={toStep(previousStep)}
 							onPress={onPreviousStep}
@@ -65,12 +52,11 @@ export default function Navigation({
 					{nextStep && !assistantIsCompleted && (
 						<Grid item xs={12} sm="auto">
 							<Button
-								size={small ? 'XS' : 'MD'}
-								onPress={onNextStep}
+								size="MD"
 								to={toStep(nextStep)}
 								isDisabled={!currentStepIsComplete}
 							>
-								{nextStepLabel || <Trans>Enregistrer et continuer</Trans>}{' '}
+								<Trans>Enregistrer et continuer</Trans>{' '}
 								<span aria-hidden>→</span>
 							</Button>
 						</Grid>
@@ -78,30 +64,24 @@ export default function Navigation({
 					{assistantIsCompleted && (
 						<Grid item xs={12} sm="auto">
 							<Button to={toResult(assistantIsCompleted)}>
-								{nextStepLabel || (
-									<Trans>Enregistrer et voir le résultat</Trans>
-								)}{' '}
+								<Trans>Enregistrer et voir le résultat</Trans>{' '}
 								<span aria-hidden>→</span>
 							</Button>
 						</Grid>
 					)}
 				</Grid>
 			</StyledNavigation>
-			{!small && <Shadow />}
+			<Shadow />
 		</>
 	)
 }
 
-const StyledNavigation = styled.div<{ $small: boolean }>`
+const StyledNavigation = styled.div`
 	display: flex;
 	align-items: center;
-	${({ $small }) =>
-		!$small &&
-		css`
-			height: fit-content;
-		`}
+	height: fit-content;
 	position: sticky;
-	padding: ${({ theme, $small }) => theme.spacings[$small ? 'sm' : 'lg']} 1rem;
+	padding: ${({ theme }) => theme.spacings.lg} 1rem;
 	margin: 0 -1rem;
 	bottom: 0;
 	background: ${({ theme }) =>
