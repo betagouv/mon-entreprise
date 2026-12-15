@@ -40,7 +40,6 @@ Donner votre avis: Donner votre avis
 "Détail du montant :": "Détail du montant :"
 Effacer mes réponses: Effacer mes réponses
 En savoir plus: En savoir plus
-"En savoir plus sur ": "En savoir plus sur "
 Enregistrer et continuer: Enregistrer et continuer
 Enregistrer et voir le résultat: Enregistrer et voir le résultat
 ExportSimulation:
@@ -72,7 +71,6 @@ Ma situation: Ma situation
 Message à caractère informatif: Message à caractère informatif
 "Mettre la valeur :": "Mettre la valeur :"
 Modifier mes réponses: Modifier mes réponses
-Mots-clés définissants l'activité: Mots-clés définissants l'activité
 Nombres: Nombres
 Nouveau contenu disponible, cliquez sur recharger pour mettre à jour la page.: Nouveau contenu disponible, cliquez sur recharger pour mettre à jour la page.
 Nouveautés: Nouveautés
@@ -81,7 +79,6 @@ Options: Options
 Outils pour les développeurs: Outils pour les développeurs
 PFU (<1>"flat tax"</1>): PFU (<1>"flat tax"</1>)
 Page d'accueil: Page d'accueil
-"Par exemple : coiffure, boulangerie ou restauration": "Par exemple : coiffure, boulangerie ou restauration"
 Passer: Passer
 Personnalisez l'intégration: Personnalisez l'intégration
 Plan du site: Plan du site
@@ -93,7 +90,6 @@ Quel est l’effectif de votre entreprise ?: Quel est l’effectif de votre entr
 Recharger: Recharger
 Rechercher un simulateur ou une règle: Rechercher un simulateur ou une règle
 Rechercher une règle dans la documentation: Rechercher une règle dans la documentation
-Replier: Replier
 Revenu après impôt: Revenu après impôt
 Revenu avant impôt: Revenu avant impôt
 Règles de calculs: Règles de calculs
@@ -880,15 +876,12 @@ pages:
       avons donc décidé de le retirer du site. En effet, il était trop difficile
       de maintenir à jour les informations et les calculs.
     recherche-code-ape:
-      alternative: Vous pouvez essayer "{{proposal}}" au lieu de "{{match}}"
       indisponible: <0>Cet assistant n'est plus disponible.</0><1>Retrouvez plus
         d'informations sur le code APE sur <2>entreprendre.service-public.fr</2>
         et <6>economie.gouv.fr</6>.</1>
       meta:
         description: L'assistant de recherche de code APE n'est plus disponible.
         title: Recherche de code APE
-      radio-card-group:
-        aria-label: Liste des activités
       shortname: Recherche de code APE
       title: "Quel code APE pour mon activité ? "
     économie-collaborative:

@@ -5120,13 +5120,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@leeoniya/ufuzzy@npm:^1.0.10":
-  version: 1.0.10
-  resolution: "@leeoniya/ufuzzy@npm:1.0.10"
-  checksum: 10/81bae3cb5b6a187f5fffccacce44d810a8ddce1c367f2cd4b66af5628c9f55154871fc40a27f10f08338e1e7acf2f9c4a945cbdd2ecabdaf89383fc62de5fc50
-  languageName: node
-  linkType: hard
-
 "@lukeed/ms@npm:^2.0.1":
   version: 2.0.1
   resolution: "@lukeed/ms@npm:2.0.1"
@@ -25929,7 +25922,6 @@ __metadata:
     "@floating-ui/react-dom": "npm:^1.3.0"
     "@internationalized/number": "npm:^3.2.1"
     "@juggle/resize-observer": "npm:^3.4.0"
-    "@leeoniya/ufuzzy": "npm:^1.0.10"
     "@mdx-js/react": "npm:^3.1.1"
     "@mdx-js/rollup": "npm:^3.1.0"
     "@publicodes/react-ui": "npm:^1.10.0"

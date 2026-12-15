@@ -38,7 +38,6 @@ Donner votre avis: Give your opinion
 "Détail du montant :": "Amount in detail :"
 Effacer mes réponses: Delete my answers
 En savoir plus: Read more
-"En savoir plus sur ": "Find out more about "
 Enregistrer et continuer: Save and continue
 Enregistrer et voir le résultat: Save and view results
 ExportSimulation:
@@ -68,7 +67,6 @@ Ma situation: My situation
 Message à caractère informatif: Informative message
 "Mettre la valeur :": "Set value to:"
 Modifier mes réponses: Modify my answers
-Mots-clés définissants l'activité: Keywords defining the activity
 Nombres: Numbers
 Nouveau contenu disponible, cliquez sur recharger pour mettre à jour la page.: New content available, click reload to update page.
 Nouveautés: News
@@ -77,7 +75,6 @@ Options: Options
 Outils pour les développeurs: Tools for developers
 PFU (<1>"flat tax"</1>): PFU (<1>"flat tax"</1>)
 Page d'accueil: Home page
-"Par exemple : coiffure, boulangerie ou restauration": "For example: hairdressing, bakery or catering"
 Passer: Pass
 Personnalisez l'intégration: Customize integration
 Plan du site: Site map
@@ -89,7 +86,6 @@ Quel est l’effectif de votre entreprise ?: How many employees does your compan
 Recharger: Reload
 Rechercher un simulateur ou une règle: Search for a simulator or a rule
 Rechercher une règle dans la documentation: Search for a rule in the documentation
-Replier: Fold
 Revenu après impôt: After-tax income
 Revenu avant impôt: Income before tax
 Règles de calculs: Calculation rules
@@ -848,15 +844,12 @@ pages:
       therefore decided to remove it from the site. It was too difficult to keep
       the information and calculations up to date.
     recherche-code-ape:
-      alternative: You can try "{{proposal}}" instead of "{{match}}".
       indisponible: <0>This wizard is no longer available.</0><1>Find out more about
         the APE code on <2>entreprendre.service-public.fr</2> and
         <6>economie.gouv.fr</6>.</1>
       meta:
         description: The APE code search wizard is no longer available.
         title: APE code search
-      radio-card-group:
-        aria-label: List of activities
       shortname: APE code search
       title: "Which APE code for my business? "
     économie-collaborative:
