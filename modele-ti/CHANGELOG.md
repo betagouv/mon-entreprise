@@ -22,6 +22,7 @@
 ### Mises à jour
 - Revalorisation du Smic au 1er décembre 2026
 - Mise à jour de la date (01/12/2026)
+- Supprime les chiffres clés en dur de la description de l'assurance maladie ainsi que la référence au rapport OCDE qui les justifiait, puis ajoute les références « Chiffres clés de l'Assurance Maladie » et « Parlons cash »
 
 ### Corrections
 - Corrige le calcul de la CEHR
