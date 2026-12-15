@@ -284,20 +284,3 @@ entreprise . activités . saisonnière:
     Vous pouvez demander l’application de cette dispense depuis votre espace en urssaf: Messagerie > Nouveau message > Un autre sujet (informations, documents ou justificatifs) > Demander des informations sur mon compte ou un récapitulatif > Faire une demande ou un complément de demande »
 
     > À noter : l’assiette minimale pour la retraite de base permet de garantir la validation de 3 trimestres d’assurance vieillesse.
-
-entreprise . activités . principale:
-  experimental: oui
-  titre: Activité principale
-
-  avec:
-    code APE:
-      description: |
-        Le code APE est un code qui permet d’identifier l’activité principale de l’entreprise.
-        Il est composé de 5 chiffres.
-
-    code guichet:
-      description: |
-        Le code guichet est utilisé pour identifier l’activité principale lors de la déclaration de 
-        la nouvelle entreprise via le guichet unique. Il diffère du code APE : certains code APE ont plusieurs code guichet associés.
-
-        Il permet de connaître le type d’imposition de bénéfince (BIC, BNC, BA), la nature d’activité ou encore les régimes de retraite spécifiques associés au type d’activité.
