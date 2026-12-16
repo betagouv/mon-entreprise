@@ -11,7 +11,6 @@ export function cotisationMaladieFrontalierSuisseMetadata({
 		iframePath: 'simulateur-cotisation-maladie-frontalier-suisse',
 		icône: '🇨🇭',
 		beta: true,
-		hidden: true,
 		tracking: {
 			chapter1: 'simulateurs',
 			chapter2: 'cotisation_maladie_frontalier_suisse',

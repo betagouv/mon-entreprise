@@ -157,11 +157,10 @@ export default function SimulateursEtAssistants() {
 						role="listitem"
 						{...simulators['location-de-logement-meublé']}
 					/>
-					{/* <SimulateurCard
+					<SimulateurCard
 						role="listitem"
 						{...simulators['cotisation-maladie-frontalier-suisse']}
-					/> */}
-
+					/>
 					<SimulateurCard
 						{...simulators['coût-création-entreprise']}
 						role="listitem"
