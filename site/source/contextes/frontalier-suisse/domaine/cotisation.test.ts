@@ -113,8 +113,8 @@ describe('décomposeCotisationMaladie', () => {
 
 	it("applique le PASS de l'année choisie", () => {
 		expect(
-			décomposeCotisationMaladie(situation({ annéeCotisation: 2023 })).annuel
-		).toEqual(eurosParAn(3_520))
+			décomposeCotisationMaladie(situation({ annéeCotisation: 2025 })).annuel
+		).toEqual(eurosParAn(3_458))
 		expect(
 			décomposeCotisationMaladie(situation({ annéeCotisation: 2027 })).annuel
 		).toEqual(eurosParAn(3_422))
