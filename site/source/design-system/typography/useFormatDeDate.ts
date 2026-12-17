@@ -8,13 +8,3 @@ export const useFormatDeDate = (): ((date: Date) => string) => {
 
 	return (date) => date.toLocaleDateString(locale)
 }
-
-type Props = {
-	date?: Date
-}
-
-export const ValeurDate = ({ date }: Props) => {
-	const formatDeDate = useFormatDeDate()
-
-	return <>{date ? formatDeDate(date) : null}</>
-}

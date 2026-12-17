@@ -10,7 +10,7 @@ import {
 	SituationFrontalierSuisse,
 	useFrontalierSuisse,
 } from '@/contextes/frontalier-suisse'
-import { DateField, useFormatDeDate, ValeurDate } from '@/design-system'
+import { DateField, useFormatDeDate } from '@/design-system'
 
 export const DateAffiliationQuestion: ComposantQuestionFournie<
 	SituationFrontalierSuisse
@@ -70,11 +70,4 @@ DateAffiliationQuestion.libellé = (t) =>
 		'Date de début d’affiliation'
 	)
 DateAffiliationQuestion.typeRadioGroup = false
-const ValeurDateAffiliation = () => {
-	const { situation } = useFrontalierSuisse()
-
-	return <ValeurDate date={O.getOrUndefined(situation.dateAffiliation)} />
-}
-
 DateAffiliationQuestion.applicable = () => true
-DateAffiliationQuestion.Valeur = ValeurDateAffiliation

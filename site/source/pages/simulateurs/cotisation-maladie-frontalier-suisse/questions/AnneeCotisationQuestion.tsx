@@ -45,12 +45,6 @@ const ChampAjustéAuContenu = styled.div`
 	width: fit-content;
 `
 
-const ValeurAnnéeCotisation = () => {
-	const { situation } = useFrontalierSuisse()
-
-	return situation.annéeCotisation
-}
-
 AnnéeCotisationQuestion._tag = 'QuestionFournie'
 AnnéeCotisationQuestion.id = 'annee-cotisation'
 AnnéeCotisationQuestion.libellé = (t) =>
@@ -60,4 +54,3 @@ AnnéeCotisationQuestion.libellé = (t) =>
 	)
 AnnéeCotisationQuestion.typeRadioGroup = false
 AnnéeCotisationQuestion.applicable = () => true
-AnnéeCotisationQuestion.Valeur = ValeurAnnéeCotisation
