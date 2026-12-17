@@ -6,7 +6,7 @@ import { testerEn } from '@/test/testerEn'
 
 import { AnnéeDeCotisation } from './anneeDeCotisation'
 import { SituationFrontalierSuisse, situationInitiale } from './situation'
-import { decodeSituation, encodeSituation } from './situation-query-string'
+import { decodeSituation, encodeSituation } from './situationQueryString'
 
 const encodeBrut = (valeur: object) =>
 	Buffer.from(JSON.stringify(valeur)).toString('base64url')

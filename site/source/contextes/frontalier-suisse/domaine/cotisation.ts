@@ -21,7 +21,7 @@ import {
 	joursDansAnnée,
 	PériodeAffiliée,
 	périodeAffiliéeDansAnnée,
-} from './jours-affiliation'
+} from './joursAffiliation'
 import { SituationFrontalierSuisseValide } from './situation'
 
 export const TAUX_COTISATION_MALADIE = 0.08

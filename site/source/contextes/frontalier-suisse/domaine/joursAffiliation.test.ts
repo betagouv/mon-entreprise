@@ -4,7 +4,7 @@ import {
 	joursAffiliésDansAnnée,
 	joursDansAnnée,
 	périodeAffiliéeDansAnnée,
-} from './jours-affiliation'
+} from './joursAffiliation'
 
 describe('joursAffiliésDansAnnée', () => {
 	it("compte l'année entière sans date d'affiliation", () => {

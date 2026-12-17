@@ -18,7 +18,7 @@ import {
 import {
 	decodeSituation,
 	encodeSituation,
-} from '../domaine/situation-query-string'
+} from '../domaine/situationQueryString'
 
 type SituationContextType = {
 	situation: SituationFrontalierSuisse

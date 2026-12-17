@@ -8,7 +8,7 @@ export {
 export {
 	joursDansAnnée,
 	type PériodeAffiliée,
-} from './domaine/jours-affiliation'
+} from './domaine/joursAffiliation'
 export { FrontalierSuisseProvider } from './hooks/FrontalierSuisseContext'
 export { useFrontalierSuisse } from './hooks/useFrontalierSuisse'
 export {
