@@ -37,8 +37,8 @@ export const abattementSécuritéSociale = (
 ): Montant<'€/an'> => fois(plafondSécuritéSociale(année), TAUX_ABATTEMENT_PASS)
 
 export interface DécompositionCotisationMaladie {
-	annuel: Montant<'€/an'>
-	mensuel: Montant<'€/mois'>
+	parAn: Montant<'€/an'>
+	parMois: Montant<'€/mois'>
 	prorataAnnéePartielle: O.Option<Montant<'€'>>
 	périodeAffiliée: PériodeAffiliée
 	annéeCotisation: AnnéeDeCotisation
@@ -60,12 +60,15 @@ const baseDeCalcul = (
 }
 
 const prorataDeLAnnée = (
-	annuel: Montant<'€/an'>,
+	cotisationParAn: Montant<'€/an'>,
 	joursAffiliation: number,
 	annéeCotisation: AnnéeDeCotisation
 ): Montant<'€'> =>
 	arrondirÀLEuro(
-		euros((annuel.valeur * joursAffiliation) / joursDansAnnée(annéeCotisation))
+		euros(
+			(cotisationParAn.valeur * joursAffiliation) /
+				joursDansAnnée(annéeCotisation)
+		)
 	)
 
 export const décomposeCotisationMaladie = (
@@ -81,7 +84,7 @@ export const décomposeCotisationMaladie = (
 	)
 	const assiette = plus(salaires, autresRevenus)
 	const base = baseDeCalcul(assiette, annéeCotisation)
-	const annuel = arrondirÀLEuro(fois(base, TAUX_COTISATION_MALADIE))
+	const cotisationParAn = arrondirÀLEuro(fois(base, TAUX_COTISATION_MALADIE))
 	const joursAffiliation = joursAffiliésDansAnnée(annéeCotisation, début, fin)
 	const périodeAffiliée = périodeAffiliéeDansAnnée(annéeCotisation, début, fin)
 
@@ -93,12 +96,14 @@ export const décomposeCotisationMaladie = (
 		assiette,
 		base,
 		joursAffiliation,
-		annuel,
-		mensuel: arrondirÀLEuro(toEurosParMois(annuel)),
+		parAn: cotisationParAn,
+		parMois: arrondirÀLEuro(toEurosParMois(cotisationParAn)),
 		prorataAnnéePartielle:
 			périodeAffiliée._tag === 'AnnéeComplète'
 				? O.none()
-				: O.some(prorataDeLAnnée(annuel, joursAffiliation, annéeCotisation)),
+				: O.some(
+						prorataDeLAnnée(cotisationParAn, joursAffiliation, annéeCotisation)
+					),
 		périodeAffiliée,
 	}
 }

@@ -116,7 +116,7 @@ export const Décomposition = () => {
 							{euro(détail.base)} × {pourcent(TAUX_COTISATION_MALADIE)}&nbsp;%
 						</td>
 						<td>
-							<ValeurImportante>{euro(détail.annuel)}</ValeurImportante>
+							<ValeurImportante>{euro(détail.parAn)}</ValeurImportante>
 						</td>
 					</tr>
 					<tr>
@@ -126,9 +126,9 @@ export const Décomposition = () => {
 								'Cotisation mensuelle'
 							)}
 						</td>
-						<td>{euro(détail.annuel)} ÷ 12</td>
+						<td>{euro(détail.parAn)} ÷ 12</td>
 						<td>
-							<ValeurImportante>{euro(détail.mensuel)}</ValeurImportante>
+							<ValeurImportante>{euro(détail.parMois)}</ValeurImportante>
 						</td>
 					</tr>
 					{O.isSome(détail.prorataAnnéePartielle) && (
@@ -141,7 +141,7 @@ export const Décomposition = () => {
 								)}
 							</td>
 							<td>
-								{euro(détail.annuel)} × {détail.joursAffiliation} ÷ {joursAnnée}
+								{euro(détail.parAn)} × {détail.joursAffiliation} ÷ {joursAnnée}
 							</td>
 							<td>
 								<ValeurImportante>

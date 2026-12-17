@@ -37,16 +37,16 @@ describe('décomposeCotisationMaladie', () => {
 			situation({ annéeCotisation: 2018 })
 		)
 
-		expect(résultat.annuel).toEqual(eurosParAn(3_605))
-		expect(résultat.mensuel).toEqual(eurosParMois(300))
+		expect(résultat.parAn).toEqual(eurosParAn(3_605))
+		expect(résultat.parMois).toEqual(eurosParMois(300))
 		expect(résultat.prorataAnnéePartielle).toEqual(O.none())
 	})
 
 	it("calcule la cotisation de l'année choisie sur une année pleine sans date d'affiliation", () => {
 		const résultat = décomposeCotisationMaladie(situation({}))
 
-		expect(résultat.annuel).toEqual(eurosParAn(3_439))
-		expect(résultat.mensuel).toEqual(eurosParMois(287))
+		expect(résultat.parAn).toEqual(eurosParAn(3_439))
+		expect(résultat.parMois).toEqual(eurosParMois(287))
 		expect(résultat.prorataAnnéePartielle).toEqual(O.none())
 	})
 
@@ -57,8 +57,8 @@ describe('décomposeCotisationMaladie', () => {
 	it('mensualise toujours sur 12 mois (coût récurrent)', () => {
 		const résultat = décomposeCotisationMaladie(situation({}))
 
-		expect(résultat.mensuel).toEqual(
-			eurosParMois(Math.round(résultat.annuel.valeur / 12))
+		expect(résultat.parMois).toEqual(
+			eurosParMois(Math.round(résultat.parAn.valeur / 12))
 		)
 	})
 
@@ -67,7 +67,7 @@ describe('décomposeCotisationMaladie', () => {
 			situation({ dateAffiliation: new Date(2026, 4, 1) })
 		)
 
-		expect(résultat.annuel).toEqual(eurosParAn(3_439))
+		expect(résultat.parAn).toEqual(eurosParAn(3_439))
 		expect(résultat.prorataAnnéePartielle).toEqual(O.some(euros(2_308)))
 	})
 
@@ -113,10 +113,10 @@ describe('décomposeCotisationMaladie', () => {
 
 	it("applique le PASS de l'année choisie", () => {
 		expect(
-			décomposeCotisationMaladie(situation({ annéeCotisation: 2025 })).annuel
+			décomposeCotisationMaladie(situation({ annéeCotisation: 2025 })).parAn
 		).toEqual(eurosParAn(3_458))
 		expect(
-			décomposeCotisationMaladie(situation({ annéeCotisation: 2027 })).annuel
+			décomposeCotisationMaladie(situation({ annéeCotisation: 2027 })).parAn
 		).toEqual(eurosParAn(3_422))
 	})
 
@@ -126,7 +126,7 @@ describe('décomposeCotisationMaladie', () => {
 		)
 
 		expect(résultat.base).toEqual(eurosParAn(10_006))
-		expect(résultat.annuel).toEqual(eurosParAn(800))
+		expect(résultat.parAn).toEqual(eurosParAn(800))
 	})
 
 	it('renvoie une cotisation nulle quand les revenus sont inférieurs à l’abattement', () => {
@@ -134,8 +134,8 @@ describe('décomposeCotisationMaladie', () => {
 			situation({ salaires: 5_000, autresRevenus: 0 })
 		)
 
-		expect(résultat.annuel).toEqual(eurosParAn(0))
-		expect(résultat.mensuel).toEqual(eurosParMois(0))
+		expect(résultat.parAn).toEqual(eurosParAn(0))
+		expect(résultat.parMois).toEqual(eurosParMois(0))
 	})
 
 	it("traite l'absence d'autres revenus comme zéro", () => {
@@ -155,7 +155,7 @@ describe('décomposeCotisationMaladie', () => {
 
 		expect(détail.assiette).toEqual(eurosParAn(55_000))
 		expect(détail.base).toEqual(eurosParAn(42_985))
-		expect(détail.annuel).toEqual(eurosParAn(3_439))
+		expect(détail.parAn).toEqual(eurosParAn(3_439))
 		expect(détail.joursAffiliation).toBe(365)
 	})
 })

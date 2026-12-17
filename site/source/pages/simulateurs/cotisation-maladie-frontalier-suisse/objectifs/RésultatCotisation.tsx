@@ -45,7 +45,7 @@ export const RésultatCotisation = ({
 						)
 					)}
 					sousTitre={estimation}
-					valeur={Option.some(cotisation.annuel)}
+					valeur={Option.some(cotisation.parAn)}
 				/>
 				<ObjectifDeSimulation
 					id="frontalier-suisse-cotisation-mensuelle"
@@ -55,7 +55,7 @@ export const RésultatCotisation = ({
 							'Cotisation maladie mensuelle'
 						)
 					)}
-					valeur={Option.some(cotisation.mensuel)}
+					valeur={Option.some(cotisation.parMois)}
 				/>
 			</>
 		),
@@ -87,7 +87,7 @@ export const RésultatCotisation = ({
 						)
 					)}
 					sousTitre={estimation}
-					valeur={Option.some(cotisation.annuel)}
+					valeur={Option.some(cotisation.parAn)}
 					small
 				/>
 			</>
