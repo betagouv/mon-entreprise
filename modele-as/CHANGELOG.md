@@ -2,6 +2,8 @@
 
 ## next
 
+## 1.0.0
+
 ### Breaking changes
 - Utilise la règle `établissement . zone` pour déterminer les règles de calculs spécifiques (la commune ne sert plus que pour le taux versement mobilité)
 - Requiert publicodes 1.8.1 ou plus récent
@@ -13,6 +15,9 @@
 - Supprime les règles enfants de `assimilé salarié . cotisations . prévoyances . incapacité invalidité décès`
 - Corrige les possibilités de `entreprise . salariés . effectif . seuil`
 - Supprime la règle enfant `assimilé salarié . rémunération . nette . imposable . sans déductions` (utiliser directement `assimilé salarié . rémunération . nette . imposable`)
+- Supprime le montant calculé par `protection sociale . retraite . complémentaire`
+- Renomme `protection sociale . retraite . trimestres` en `protection sociale . retraite . base . trimestres`
+- Renomme `protection sociale . retraite . base . cotisée` en `protection sociale . retraite . base . revenu cotisé`
 
 ### Nouveautés
 - Crée la règle `plafond sécurité sociale . mayotte`
