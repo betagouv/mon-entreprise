@@ -1,10 +1,12 @@
 import * as O from 'effect/Option'
 import { RègleModèleSocial } from 'modele-social'
-import { useDispatch } from 'react-redux'
+import { Evaluation } from 'publicodes'
+import { useDispatch, useSelector } from 'react-redux'
 
+import { decodeValue } from '@/domaine/engine/PublicodesAdapter'
 import { OuiNon } from '@/domaine/OuiNon'
-import { usePublicodes } from '@/hooks/usePublicodes'
 import { enregistreLaRéponseÀLaQuestion } from '@/store/actions/actions'
+import { situationSelector } from '@/store/selectors/simulation/situation/situation.selector'
 
 import {
 	NatureActivité,
@@ -19,13 +21,10 @@ const ACTIVITÉ_RÉGLEMENTÉE =
 
 export const useChoixDuStatut = () => {
 	const dispatch = useDispatch()
-	const { évalue } = usePublicodes()
+	const situationRenseignée = useSelector(situationSelector)
 
-	const valeurRenseignée = <T>(règle: RègleModèleSocial): O.Option<T> => {
-		const { valeur, parDéfaut } = évalue(règle)
-
-		return parDéfaut ? O.none() : (valeur as O.Option<T>)
-	}
+	const valeurRenseignée = <T>(règle: RègleModèleSocial): O.Option<T> =>
+		decodeValue(situationRenseignée[règle] as Evaluation) as O.Option<T>
 
 	const situation = {
 		_tag: 'Situation',

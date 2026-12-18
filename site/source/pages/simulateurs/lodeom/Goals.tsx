@@ -79,7 +79,7 @@ export default function LodeomSimulationGoals() {
 	const getNumberFromQuantitéPublicodes = (dottedName: DottedName) =>
 		pipe(
 			engine.evaluate(dottedName),
-			QuantitéAdapter.decode,
+			({ nodeValue, unit }) => QuantitéAdapter.decode(nodeValue, unit),
 			Option.map(quantitéToNumber),
 			Option.getOrElse(() => 0)
 		)
