@@ -8,5 +8,9 @@ export { default as TextAreaField } from './TextAreaField'
 export { NumberField } from './NumberField'
 export { MontantField } from './MontantField'
 export { QuantitéField } from './QuantitéField'
-export { DateField, type DateFieldProps } from './DateField'
+export {
+	DateField,
+	type DateFieldProps,
+	type ValidationDate,
+} from './DateField'
 export { Select } from './Select'

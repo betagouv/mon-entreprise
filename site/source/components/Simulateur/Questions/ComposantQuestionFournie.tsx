@@ -11,12 +11,16 @@ export type ComposantQuestionFournie<S extends Situation> =
 		libellé: (t: TFunction) => string
 		typeRadioGroup: boolean
 		applicable: Predicate<S | undefined>
-		Valeur: React.FunctionComponent
 		documentation?: DocumentationDeQuestion
+	}
+
+export type QuestionFournieDePrécision<S extends Situation> =
+	ComposantQuestionFournie<S> & {
+		Valeur: React.FunctionComponent
 	}
 
 export type GroupeDeQuestionsFournies<S extends Situation> = {
 	titre: (t: TFunction) => string
 	Réponse?: React.FunctionComponent
-	liste: ComposantQuestionFournie<S>[]
+	liste: QuestionFournieDePrécision<S>[]
 }

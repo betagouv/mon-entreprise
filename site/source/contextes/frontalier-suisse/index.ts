@@ -1,25 +1,31 @@
 export {
-	annéeDeSimulation,
+	type AnnéeDeCotisation,
+	annéeDeCotisationParDéfaut,
+	annéeDeCotisationProposée,
 	annéeDesRevenus,
-} from './domaine/annee-de-simulation'
-export { joursDansAnnée } from './domaine/jours-affiliation'
+	annéesDeCotisationProposées,
+} from './domaine/anneeDeCotisation'
+export {
+	joursDansAnnée,
+	type PériodeAffiliée,
+} from './domaine/joursAffiliation'
 export { FrontalierSuisseProvider } from './hooks/FrontalierSuisseContext'
 export { useFrontalierSuisse } from './hooks/useFrontalierSuisse'
 export {
+	dateAffiliationAdmise,
 	datesAffiliationCohérentes,
+	PREMIÈRE_DATE_AFFILIATION_ADMISE,
 	estSituationValide,
-	initialSituationFrontalierSuisse,
 	situationEstCommencée,
+	situationInitiale,
 	type SituationFrontalierSuisse,
 	type SituationFrontalierSuisseValide,
 } from './domaine/situation'
 export {
 	abattementSécuritéSociale,
-	calculeCotisationMaladie,
 	décomposeCotisationMaladie,
 	plafondSécuritéSociale,
 	TAUX_ABATTEMENT_PASS,
 	TAUX_COTISATION_MALADIE,
-	type CotisationMaladie,
 	type DécompositionCotisationMaladie,
 } from './domaine/cotisation'
