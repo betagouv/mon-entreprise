@@ -39,8 +39,8 @@ export default function Associés() {
 
 	return (
 		<>
-			<Layout
-				title={
+			<Layout>
+				<H3 as="h2">
 					<Trans i18nKey="pages.assistants.choix-statut.associés.title">
 						Je gère cette entreprise…
 						<InfoButton
@@ -62,8 +62,7 @@ export default function Associés() {
 							</Body>
 						</InfoButton>
 					</Trans>
-				}
-			>
+				</H3>
 				<RadioCardGroup
 					aria-label={t(
 						'pages.assistants.choix-statut.associés.question1.label',

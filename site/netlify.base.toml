@@ -119,6 +119,28 @@ from = ":SITE_EN/assistants/for-my-business/*"
 to = ":SITE_EN/"
 status = 301
 
+# FR | assistants/choix-du-statut/recherche-activite et /details-activite -> assistants/choix-du-statut/activite
+[[redirects]]
+from = ":SITE_FR/assistants/choix-du-statut/recherche-activite"
+to = ":SITE_FR/assistants/choix-du-statut/activite"
+status = 301
+
+[[redirects]]
+from = ":SITE_FR/assistants/choix-du-statut/details-activite"
+to = ":SITE_FR/assistants/choix-du-statut/activite"
+status = 301
+
+# EN| assistants/choice-of-status/recherche-activite et /details-activite -> assistants/choice-of-status/activity
+[[redirects]]
+from = ":SITE_EN/assistants/choice-of-status/recherche-activite"
+to = ":SITE_EN/assistants/choice-of-status/activity"
+status = 301
+
+[[redirects]]
+from = ":SITE_EN/assistants/choice-of-status/details-activite"
+to = ":SITE_EN/assistants/choice-of-status/activity"
+status = 301
+
 ## Older changes
 
 # FR | coronavirus -> simulateurs/chômage-partiel

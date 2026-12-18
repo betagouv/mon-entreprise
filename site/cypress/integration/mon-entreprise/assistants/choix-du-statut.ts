@@ -25,7 +25,7 @@ describe('Assistant choix du statut', { testIsolation: false }, function () {
 			cy.contains('Trouver le bon statut').click()
 			cy.url().should(
 				'eq',
-				Cypress.config().baseUrl + simulateurBaseUrl + '/recherche-activite'
+				Cypress.config().baseUrl + simulateurBaseUrl + '/activite'
 			)
 		})
 	})
@@ -36,56 +36,31 @@ describe('Assistant choix du statut', { testIsolation: false }, function () {
 		function () {
 			it('devrait s’afficher', function () {
 				cy.contains('Choisir votre statut')
-				cy.contains('Mon activité principale est...')
+				cy.contains('Activité principale')
 			})
 
 			it('devrait respecter le RGAA', function () {
 				checkA11Y()
 			})
 
-			it('devrait permettre de chercher une activité', function () {
-				cy.get('input[type=search]').type('coiff')
-				cy.contains('Coiffure')
+			it('devrait permettre de sélectionner une nature d’activité', function () {
+				cy.contains('Artisanale').click()
+				cy.contains('Type d’activité')
 			})
 
-			it('devrait respecter le RGAA pendant la recherche', function () {
-				checkA11Y()
-			})
-
-			it('devrait permettre de sélectionner une activité', function () {
-				cy.contains('Coiffure').click()
+			it('devrait permettre de sélectionner un type d’activité', function () {
+				cy.contains(
+					'Vente de biens, restauration ou hébergement (BIC ventes)'
+				).click()
 				cy.contains('Enregistrer et continuer').not('[disabled]')
 			})
 
-			it('devrait respecter le RGAA après la sélection', function () {
+			it('devrait respecter le RGAA', function () {
 				checkA11Y()
 			})
 
 			it('devrait permettre d’aller à l’étape suivante', function () {
 				cy.contains('Enregistrer et continuer').click()
-				cy.url().should(
-					'eq',
-					Cypress.config().baseUrl + simulateurBaseUrl + '/details-activite'
-				)
-			})
-		}
-	)
-
-	describe(
-		'La page confirmation d’activité',
-		{ testIsolation: false },
-		function () {
-			it('devrait s’afficher', function () {
-				cy.contains('Choisir votre statut')
-				cy.contains('Précisions sur votre activité')
-			})
-
-			it('devrait respecter le RGAA', function () {
-				checkA11Y()
-			})
-
-			it('devrait permettre d’aller à l’étape suivante', function () {
-				cy.contains('Continuer avec cette activité').not('[disabled]').click()
 				cy.url().should(
 					'eq',
 					Cypress.config().baseUrl + simulateurBaseUrl + '/commune'

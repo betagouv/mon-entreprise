@@ -6,6 +6,7 @@ import { useDispatch } from 'react-redux'
 import { usePersistingState } from '@/components/utils/persistState'
 import {
 	Body,
+	H3,
 	InfoButton,
 	Message,
 	RadioCard,
@@ -28,8 +29,8 @@ export default function Association() {
 
 	return (
 		<>
-			<Layout
-				title={
+			<Layout>
+				<H3 as="h2">
 					<Trans i18nKey="pages.assistants.choix-statut.association.title">
 						Je crée cette activité…
 						<InfoButton
@@ -53,8 +54,7 @@ export default function Association() {
 							</Body>
 						</InfoButton>
 					</Trans>
-				}
-			>
+				</H3>
 				<RadioCardGroup
 					aria-label={t(
 						'pages.assistants.choix-statut.association.question.label',

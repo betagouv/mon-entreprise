@@ -18,8 +18,7 @@ const rawSitePathsFr = {
 		},
 		'choix-du-statut': {
 			index: 'choix-du-statut',
-			'recherche-activité': 'recherche-activite',
-			'détails-activité': 'details-activite',
+			activité: 'activite',
 			commune: 'commune',
 			association: 'association',
 			associé: 'associe',
@@ -116,8 +115,7 @@ const rawSitePathsEn = {
 		},
 		'choix-du-statut': {
 			index: 'choice-of-status',
-			'recherche-activité': 'recherche-activite',
-			'détails-activité': 'details-activite',
+			activité: 'activity',
 			après: 'after-registration',
 			commune: 'commune',
 			association: 'association',
