@@ -2,6 +2,8 @@
 
 ## next
 
+## 12.0.0
+
 ### Breaking changes
 - Requiert publicodes 1.8.1 ou plus récent
 - Renomme `plafond sécurité sociale . N-1` en `plafond sécurité sociale . cas général . N-1`
@@ -32,7 +34,8 @@
 - Supprime les cotisations retraite complémentaires obligatoires pour Mayotte
 - Supprime le forfait social à Mayotte
 - Corrige le taux de la cotisation vieillesse à Mayotte
-- Utilisation du Smic au 1er janvier 2026 dans les calculs de la RGDU et de la Lodeom
+- Corrige le plafond du coefficient T à Saint-Barthélémy et Saint-Martin
+- Utilisation du Smic au 1er janvier 2026 dans les calculs de la RGDU et de la Lodeom (et des mois incomplets)
 - Corrige l'unité de `protection sociale . invalidité et décès . capital décès . orphelin`
 - Corrige le calcul des exonérations en zone un Lodeom lorsqu'aucun barème n'est applicable
 - Corrige les taux de la prévoyance conventionnelle HCR (`salarié . convention collective . HCR . prévoyance conventionnelle`) : 0,43 % pour l'employeur et 0,43 % pour le salarié, au lieu de 0,90 % et 0,47 %
