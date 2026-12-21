@@ -1812,6 +1812,11 @@ pages:
         auto-entrepreneur: You are about to <2>exceed the micro-enterprise revenue
           threshold</2> ({{montant}} in revenue).
     cotisation-maladie-frontalier-suisse:
+      aucune-cotisation:
+        autre-année: To estimate a different year, change the contribution year.
+        terminée: Your affiliation ended on {{date}}.
+        titre: No health contribution for {{année}}.
+        à-venir: Your affiliation starts on {{date}}.
       documentation:
         décomposition:
           abattement: Allowance
@@ -1850,7 +1855,6 @@ pages:
           health contribution {{annéeCotisation}}.
         mensuel: Monthly contribution
         prorata:
-          aucun-jour: no days of affiliation in {{année}}
           depuis: starting on {{date}}
           jusquà: until {{date}}
           période: from {{début}} to {{fin}}

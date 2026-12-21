@@ -8,6 +8,11 @@ import {
 	AnnéeDeCotisation,
 	annéeDeCotisationParDéfaut,
 } from './anneeDeCotisation'
+import {
+	estHorsDeLAnnée,
+	HorsDeLAnnée,
+	périodeAffiliéeDansAnnée,
+} from './joursAffiliation'
 
 export interface SituationFrontalierSuisse extends Situation {
 	_type: 'frontalier-suisse'
@@ -57,13 +62,28 @@ export const datesAffiliationCohérentes = (
 		O.getOrElse(() => true)
 	)
 
-export const estSituationValide = (
-	situation: SituationFrontalierSuisse
-): situation is SituationFrontalierSuisseValide =>
-	O.isSome(situation.salaires) &&
+const datesAffiliationValides = (situation: SituationFrontalierSuisse) =>
 	pipe(
 		situation.dateAffiliation,
 		O.map(dateAffiliationAdmise),
 		O.getOrElse(() => true)
-	) &&
-	datesAffiliationCohérentes(situation)
+	) && datesAffiliationCohérentes(situation)
+
+export const estSituationValide = (
+	situation: SituationFrontalierSuisse
+): situation is SituationFrontalierSuisseValide =>
+	O.isSome(situation.salaires) && datesAffiliationValides(situation)
+
+export const affiliationHorsDeLAnnée = (
+	situation: SituationFrontalierSuisse
+): O.Option<HorsDeLAnnée> =>
+	datesAffiliationValides(situation)
+		? pipe(
+				périodeAffiliéeDansAnnée(
+					situation.annéeCotisation,
+					O.getOrUndefined(situation.dateAffiliation),
+					O.getOrUndefined(situation.dateFinAffiliation)
+				),
+				O.liftPredicate(estHorsDeLAnnée)
+			)
+		: O.none()

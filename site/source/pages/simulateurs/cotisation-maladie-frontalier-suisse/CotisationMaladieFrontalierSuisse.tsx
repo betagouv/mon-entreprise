@@ -1,7 +1,9 @@
+import { Option } from 'effect'
 import { Route, Routes } from 'react-router-dom'
 
 import { Simulateur } from '@/components/Simulateur/Simulateur'
 import {
+	affiliationHorsDeLAnnée,
 	estSituationValide,
 	FrontalierSuisseProvider,
 	situationEstCommencée,
@@ -15,6 +17,7 @@ import { SimulateurPageLayout } from '@/simulateurs'
 
 import { DocumentationHub } from './documentation'
 import { cotisationMaladieFrontalierSuisseMetadata } from './metadata'
+import { AucuneCotisation } from './objectifs/AucuneCotisation'
 import { ObjectifAutresRevenus } from './objectifs/ObjectifAutresRevenus'
 import { ObjectifSalaires } from './objectifs/ObjectifSalaires'
 import { RésultatCotisation } from './objectifs/RésultatCotisation'
@@ -40,15 +43,23 @@ const PageSimulateur = () => {
 				metadata={metadata}
 				situation={situation}
 				questionsFourniesPrincipales={questionsPrincipales}
-				montantsÀSaisir={
-					<>
-						<ObjectifSalaires />
-						<ObjectifAutresRevenus />
-						{estSituationValide(situation) && (
-							<RésultatCotisation situation={situation} />
-						)}
-					</>
-				}
+				montantsÀSaisir={Option.match(affiliationHorsDeLAnnée(situation), {
+					onSome: (période) => (
+						<AucuneCotisation
+							période={période}
+							année={situation.annéeCotisation}
+						/>
+					),
+					onNone: () => (
+						<>
+							<ObjectifSalaires />
+							<ObjectifAutresRevenus />
+							{estSituationValide(situation) && (
+								<RésultatCotisation situation={situation} />
+							)}
+						</>
+					),
+				})}
 				simulationEstCommencée={situationEstCommencée(situation)}
 				onReset={set.reset}
 			/>

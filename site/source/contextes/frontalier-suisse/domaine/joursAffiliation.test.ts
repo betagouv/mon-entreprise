@@ -85,6 +85,16 @@ describe('périodeAffiliéeDansAnnée', () => {
 		})
 	})
 
+	it("couvre l'année entière pour une affiliation qui se termine au 31 décembre", () => {
+		expect(
+			périodeAffiliéeDansAnnée(
+				2026,
+				new Date(2024, 0, 1),
+				new Date(2026, 11, 31)
+			)
+		).toEqual({ _tag: 'AnnéeComplète' })
+	})
+
 	it("part du début d'affiliation quand elle commence dans l'année", () => {
 		expect(périodeAffiliéeDansAnnée(2026, mai)).toEqual({
 			_tag: 'Depuis',
@@ -106,19 +116,21 @@ describe('périodeAffiliéeDansAnnée', () => {
 		})
 	})
 
-	it("ne couvre aucun jour quand l'affiliation est terminée avant l'année", () => {
-		expect(
-			périodeAffiliéeDansAnnée(
-				2026,
-				new Date(2024, 0, 1),
-				new Date(2025, 11, 31)
-			)
-		).toEqual({ _tag: 'Aucune' })
+	it("ne couvre aucun jour quand l'affiliation est terminée avant l'année, et retient sa fin", () => {
+		const fin = new Date(2025, 11, 31)
+
+		expect(périodeAffiliéeDansAnnée(2026, new Date(2024, 0, 1), fin)).toEqual({
+			_tag: 'TerminéeAvant',
+			fin,
+		})
 	})
 
-	it("ne couvre aucun jour quand l'affiliation commence après l'année", () => {
-		expect(périodeAffiliéeDansAnnée(2026, new Date(2027, 0, 1))).toEqual({
-			_tag: 'Aucune',
+	it("ne couvre aucun jour quand l'affiliation commence après l'année, et retient son début", () => {
+		const début = new Date(2027, 0, 1)
+
+		expect(périodeAffiliéeDansAnnée(2026, début)).toEqual({
+			_tag: 'CommenceAprès',
+			début,
 		})
 	})
 })

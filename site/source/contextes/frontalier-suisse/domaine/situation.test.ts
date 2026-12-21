@@ -6,6 +6,7 @@ import { testerEn } from '@/test/testerEn'
 
 import { AnnéeDeCotisation } from './anneeDeCotisation'
 import {
+	affiliationHorsDeLAnnée,
 	dateAffiliationAdmise,
 	datesAffiliationCohérentes,
 	estSituationValide,
@@ -138,6 +139,54 @@ describe('datesAffiliationCohérentes', () => {
 		})
 
 		expect(datesAffiliationCohérentes(situation)).toBe(false)
+	})
+})
+
+describe('affiliationHorsDeLAnnée', () => {
+	const en2026 = (champs: Partial<SituationFrontalierSuisse>) =>
+		avec({ annéeCotisation: 2026 as AnnéeDeCotisation, ...champs })
+
+	it("retient la fin d'une affiliation terminée avant l'année de cotisation", () => {
+		const fin = new Date(2025, 11, 31)
+
+		expect(
+			affiliationHorsDeLAnnée(en2026({ dateFinAffiliation: O.some(fin) }))
+		).toEqual(O.some({ _tag: 'TerminéeAvant', fin }))
+	})
+
+	it("retient le début d'une affiliation qui commence après l'année de cotisation", () => {
+		const début = new Date(2027, 2, 1)
+
+		expect(
+			affiliationHorsDeLAnnée(en2026({ dateAffiliation: O.some(début) }))
+		).toEqual(O.some({ _tag: 'CommenceAprès', début }))
+	})
+
+	it("ne dit rien d'une affiliation qui couvre une partie de l'année", () => {
+		expect(
+			affiliationHorsDeLAnnée(
+				en2026({ dateAffiliation: O.some(new Date(2026, 4, 1)) })
+			)
+		).toEqual(O.none())
+	})
+
+	it('ne dit rien tant que les dates d’affiliation sont invalides', () => {
+		expect(
+			affiliationHorsDeLAnnée(
+				en2026({
+					dateAffiliation: O.some(new Date(2025, 5, 1)),
+					dateFinAffiliation: O.some(new Date(2025, 0, 1)),
+				})
+			)
+		).toEqual(O.none())
+		expect(
+			affiliationHorsDeLAnnée(
+				en2026({
+					dateAffiliation: O.some(new Date(2013, 0, 1)),
+					dateFinAffiliation: O.some(new Date(2013, 11, 31)),
+				})
+			)
+		).toEqual(O.none())
 	})
 })
 

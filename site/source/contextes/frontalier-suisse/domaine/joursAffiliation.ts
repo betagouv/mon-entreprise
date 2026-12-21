@@ -31,23 +31,39 @@ export type PériodeAffiliée =
 	| { _tag: 'Depuis'; début: Date }
 	| { _tag: 'JusquAu'; fin: Date }
 	| { _tag: 'Entre'; début: Date; fin: Date }
-	| { _tag: 'Aucune' }
+	| { _tag: 'TerminéeAvant'; fin: Date }
+	| { _tag: 'CommenceAprès'; début: Date }
+
+export type HorsDeLAnnée = Extract<
+	PériodeAffiliée,
+	{ _tag: 'TerminéeAvant' | 'CommenceAprès' }
+>
+
+export const estHorsDeLAnnée = (
+	période: PériodeAffiliée
+): période is HorsDeLAnnée =>
+	période._tag === 'TerminéeAvant' || période._tag === 'CommenceAprès'
 
 export const périodeAffiliéeDansAnnée = (
 	année: number,
 	dateAffiliation?: Date,
 	dateFinAffiliation?: Date
 ): PériodeAffiliée => {
-	if (
-		joursAffiliésDansAnnée(année, dateAffiliation, dateFinAffiliation) ===
-		joursDansAnnée(année)
-	) {
-		return { _tag: 'AnnéeComplète' }
+	if (dateFinAffiliation && dateFinAffiliation.getFullYear() < année) {
+		return { _tag: 'TerminéeAvant', fin: dateFinAffiliation }
+	}
+	if (dateAffiliation && dateAffiliation.getFullYear() > année) {
+		return { _tag: 'CommenceAprès', début: dateAffiliation }
 	}
 
-	const dansLAnnée = (date?: Date) => date?.getFullYear() === année
-	const début = dansLAnnée(dateAffiliation) ? dateAffiliation : undefined
-	const fin = dansLAnnée(dateFinAffiliation) ? dateFinAffiliation : undefined
+	const début =
+		dateAffiliation && dateAffiliation > new Date(année, 0, 1)
+			? dateAffiliation
+			: undefined
+	const fin =
+		dateFinAffiliation && dateFinAffiliation < new Date(année, 11, 31)
+			? dateFinAffiliation
+			: undefined
 
 	if (début && fin) {
 		return { _tag: 'Entre', début, fin }
@@ -59,5 +75,5 @@ export const périodeAffiliéeDansAnnée = (
 		return { _tag: 'JusquAu', fin }
 	}
 
-	return { _tag: 'Aucune' }
+	return { _tag: 'AnnéeComplète' }
 }

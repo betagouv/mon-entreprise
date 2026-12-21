@@ -68,10 +68,7 @@ export const RésultatCotisation = ({
 								)
 							)}
 							sousTitre={
-								<DescriptionPériode
-									période={cotisation.périodeAffiliée}
-									année={annéeCotisation}
-								/>
+								<DescriptionPériode période={cotisation.périodeAffiliée} />
 							}
 							valeur={Option.some(cotisationDeLAnnée)}
 						/>
@@ -104,13 +101,7 @@ export const RésultatCotisation = ({
 	)
 }
 
-const DescriptionPériode = ({
-	période,
-	année,
-}: {
-	période: PériodeAffiliée
-	année: number
-}) => {
+const DescriptionPériode = ({ période }: { période: PériodeAffiliée }) => {
 	const { t } = useTranslation()
 	const formatDeDate = useFormatDeDate()
 
@@ -143,13 +134,9 @@ const DescriptionPériode = ({
 					interpolation: { escapeValue: false },
 				}
 			)
-		case 'Aucune':
-			return t(
-				'pages.simulateurs.cotisation-maladie-frontalier-suisse.résultat.prorata.aucun-jour',
-				'aucun jour d’affiliation en {{année}}',
-				{ année }
-			)
 		case 'AnnéeComplète':
+		case 'TerminéeAvant':
+		case 'CommenceAprès':
 			return null
 	}
 }

@@ -1887,6 +1887,11 @@ pages:
         auto-entrepreneur: Vous allez <2>dépasser le plafond de la micro-entreprise</2>
           ({{montant}} de chiffre d’affaires).
     cotisation-maladie-frontalier-suisse:
+      aucune-cotisation:
+        autre-année: Pour estimer une autre année, changez l’année de cotisation.
+        terminée: Votre affiliation s’est terminée le {{date}}.
+        titre: Aucune cotisation maladie pour {{année}}.
+        à-venir: Votre affiliation commence le {{date}}.
       documentation:
         décomposition:
           abattement: Abattement
@@ -1926,7 +1931,6 @@ pages:
           cotisation maladie {{annéeCotisation}}.
         mensuel: Cotisation mensuelle
         prorata:
-          aucun-jour: aucun jour d’affiliation en {{année}}
           depuis: à partir du {{date}}
           jusquà: jusqu’au {{date}}
           période: du {{début}} au {{fin}}

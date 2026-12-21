@@ -6,12 +6,14 @@ export {
 	annéesDeCotisationProposées,
 } from './domaine/anneeDeCotisation'
 export {
+	type HorsDeLAnnée,
 	joursDansAnnée,
 	type PériodeAffiliée,
 } from './domaine/joursAffiliation'
 export { FrontalierSuisseProvider } from './hooks/FrontalierSuisseContext'
 export { useFrontalierSuisse } from './hooks/useFrontalierSuisse'
 export {
+	affiliationHorsDeLAnnée,
 	dateAffiliationAdmise,
 	datesAffiliationCohérentes,
 	PREMIÈRE_DATE_AFFILIATION_ADMISE,

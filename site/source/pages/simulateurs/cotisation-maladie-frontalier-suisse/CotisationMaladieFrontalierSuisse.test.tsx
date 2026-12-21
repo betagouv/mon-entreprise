@@ -183,17 +183,36 @@ describe('Simulateur cotisation maladie frontalier suisse', () => {
 		expect(screen.getByText(/Cotisation mensuelle/i)).toBeInTheDocument()
 	})
 
-	it("ramène la cotisation de l'année choisie à 0 € quand l'affiliation s'est terminée avant", async () => {
+	it("explique l'absence de cotisation, sans demander les revenus, quand l'affiliation s'est terminée avant l'année choisie", async () => {
 		const utilisateur = userEvent.setup()
 		afficherLeSimulateur()
 
-		await saisirSalaires(utilisateur)
 		await saisirDate(utilisateur, FIN, '31/12/2025')
 
 		expect(
-			await screen.findByText(/aucun jour d’affiliation en 2026/i)
+			await screen.findByText(/Aucune cotisation maladie pour 2026/i)
 		).toBeInTheDocument()
-		expect(screen.getByText(/^Cotisation 2026$/i)).toBeInTheDocument()
+		expect(
+			screen.getByText(/Votre affiliation s’est terminée le 31\/12\/2025/i)
+		).toBeInTheDocument()
+		expect(
+			screen.queryByLabelText(/Salaires perçus en/i)
+		).not.toBeInTheDocument()
+	})
+
+	it("explique l'absence de cotisation quand l'affiliation commence après l'année choisie", async () => {
+		const utilisateur = userEvent.setup()
+		afficherLeSimulateur()
+
+		await choisirAnnéeDeCotisation(utilisateur, '2025')
+		await saisirDate(utilisateur, DÉBUT, '01/03/2026')
+
+		expect(
+			await screen.findByText(/Aucune cotisation maladie pour 2025/i)
+		).toBeInTheDocument()
+		expect(
+			screen.getByText(/Votre affiliation commence le 01\/03\/2026/i)
+		).toBeInTheDocument()
 	})
 
 	it('refuse une date de début d’affiliation antérieure à 2014', async () => {
