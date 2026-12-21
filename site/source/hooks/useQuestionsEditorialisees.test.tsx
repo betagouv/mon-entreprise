@@ -3,7 +3,7 @@ import { Record } from 'effect'
 import { Predicate } from 'effect/Predicate'
 import { describe, expect, it } from 'vitest'
 
-import { ComposantQuestionFournie } from '@/components/Simulateur/Questions/ComposantQuestionFournie'
+import { QuestionFournieDePrécision } from '@/components/Simulateur/Questions/ComposantQuestionFournie'
 import { DottedName } from '@/domaine/publicodes/DottedName'
 import { QuestionPublicodes } from '@/domaine/questions'
 import { Situation } from '@/domaine/Situation'
@@ -26,7 +26,7 @@ const questionPublicodes = (
 const questionFournie = <S extends Situation>(
 	id: string,
 	applicable: Predicate<S | undefined> = () => true
-): ComposantQuestionFournie<S> => {
+): QuestionFournieDePrécision<S> => {
 	const Question = () => <div>Coucou</div>
 
 	Question._tag = 'QuestionFournie'
@@ -36,7 +36,7 @@ const questionFournie = <S extends Situation>(
 	Question.applicable = applicable
 	Question.Valeur = ValeurVide
 
-	return Question as ComposantQuestionFournie<S>
+	return Question as QuestionFournieDePrécision<S>
 }
 
 describe('useQuestionsÉditorialisées', () => {

@@ -23,7 +23,6 @@ type Props<S extends Situation> = {
 	questionsFourniesPrincipales?: ComposantQuestionFournie<S>[]
 	groupesDeQuestionsFournies?: Record<string, GroupeDeQuestionsFournies<S>>
 	situation?: S
-	questionsPrincipalesRépondues?: boolean
 	onReset: () => void
 }
 
@@ -34,7 +33,6 @@ export const ZoneDeSaisie = <S extends Situation = Situation>({
 	questionsFourniesPrincipales,
 	groupesDeQuestionsFournies,
 	situation,
-	questionsPrincipalesRépondues,
 	onReset,
 }: Props<S>) => {
 	const { t } = useTranslation()
@@ -57,7 +55,6 @@ export const ZoneDeSaisie = <S extends Situation = Situation>({
 						questionsFourniesPrincipales={questionsFourniesPrincipales}
 						groupesDeQuestionsFournies={groupesDeQuestionsFournies}
 						situation={situation}
-						questionsPrincipalesRépondues={questionsPrincipalesRépondues}
 						onReset={onReset}
 					/>
 				</LeftColumn>

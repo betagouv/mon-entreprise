@@ -37,7 +37,7 @@ export const RecettesDéclarées = () => {
 		<div>
 			{t(
 				'pages.simulateurs.location-de-logement-meublé.documentation.remplir-simulateur',
-				'Remplissez le simulateur pour plus d’information'
+				'Remplissez le simulateur pour plus d’informations.'
 			)}
 		</div>
 	)

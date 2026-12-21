@@ -2,7 +2,7 @@ import { pipe } from 'effect'
 import * as O from 'effect/Option'
 
 import { montantToNumber } from '@/domaine/Montant'
-import { eurosParAn, toEurosParAn } from '@/domaine/MontantRecurrent'
+import { parseEurosParAn, toEurosParAn } from '@/domaine/MontantRecurrent'
 import { pourcentage, quantité } from '@/domaine/Quantite'
 import {
 	encodeSituationSérialisée,
@@ -113,20 +113,19 @@ export const encodeSituation = (situation: SituationComparée): string => {
 export const decodeSituation = (chaîne: string): SituationComparée => {
 	const sérialisée = parseSituationSérialisée<SituationSérialisée>(chaîne)
 
-	const parsedCA = parseNombre(sérialisée.chiffreDAffaires)
-	const parsedCharges = parseNombre(sérialisée.charges)
 	const parsedTauxImposition = parseNombre(sérialisée.tauxImposition)
 	const parsedEnfants = parseNombre(sérialisée.enfants)
-	const parsedAutresRevenus = parseNombre(sérialisée.autresRevenus)
 
 	return {
 		...initialSituationComparée,
-		...(parsedCA !== undefined
-			? { chiffreDAffaires: O.some(eurosParAn(parsedCA)) }
-			: {}),
-		...(parsedCharges !== undefined
-			? { charges: O.some(eurosParAn(parsedCharges)) }
-			: {}),
+		chiffreDAffaires: O.orElse(
+			parseEurosParAn(sérialisée.chiffreDAffaires),
+			() => initialSituationComparée.chiffreDAffaires
+		),
+		charges: O.orElse(
+			parseEurosParAn(sérialisée.charges),
+			() => initialSituationComparée.charges
+		),
 		IRouIS: parseOption(
 			Impositions,
 			sérialisée.IRouIS,
@@ -172,9 +171,10 @@ export const decodeSituation = (chaîne: string): SituationComparée => {
 			sérialisée.parentIsolé,
 			initialSituationComparée.parentIsolé
 		),
-		...(parsedAutresRevenus !== undefined
-			? { autresRevenus: eurosParAn(parsedAutresRevenus) }
-			: {}),
+		autresRevenus: O.getOrElse(
+			parseEurosParAn(sérialisée.autresRevenus),
+			() => initialSituationComparée.autresRevenus
+		),
 	}
 }
 

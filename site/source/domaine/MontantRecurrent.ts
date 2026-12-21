@@ -1,4 +1,4 @@
-import { Either } from 'effect'
+import { Either, Option } from 'effect'
 import { dual, pipe } from 'effect/Function'
 
 import { DivisionParZéro, estZéro, montant, Montant } from './Montant'
@@ -92,6 +92,13 @@ export const eurosParMois = (valeur: number): Montant<'€/mois'> =>
 
 export const eurosParAn = (valeur: number): Montant<'€/an'> =>
 	montant(valeur, '€/an')
+
+export const parseEurosParAn = (
+	valeur: unknown
+): Option.Option<Montant<'€/an'>> =>
+	typeof valeur === 'number' && Number.isFinite(valeur) && valeur >= 0
+		? Option.some(eurosParAn(valeur))
+		: Option.none()
 
 export const eurosParJour = (valeur: number): Montant<'€/jour'> =>
 	montant(valeur, '€/jour')
