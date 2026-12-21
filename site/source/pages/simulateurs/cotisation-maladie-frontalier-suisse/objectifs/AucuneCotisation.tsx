@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 
-import { HorsDeLAnnée } from '@/contextes/frontalier-suisse'
+import { AnnéeDeCotisation, HorsDeLAnnée } from '@/contextes/frontalier-suisse'
 import {
 	Body,
 	CircledInfoIcon,
@@ -14,7 +14,7 @@ export const AucuneCotisation = ({
 	année,
 }: {
 	période: HorsDeLAnnée
-	année: number
+	année: AnnéeDeCotisation
 }) => {
 	const { t } = useTranslation()
 
