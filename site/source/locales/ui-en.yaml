@@ -1843,13 +1843,12 @@ pages:
           erreur: The affiliation end date must be later than the start date.
           libellé: Affiliation end date
       résultat:
-        annuel: Annual health contribution
-        année-partielle: Health contribution {{année}}
+        annuel: Annual contribution
+        année-partielle: Contribution {{année}}
         année-pleine: Full-year contribution
-        estimation: |-
-          Estimate based on your income {{annéeRevenus}},
-          applicable to your contribution {{annéeCotisation}}.
-        mensuel: Monthly health contribution
+        estimation: Estimate based on your income {{annéeRevenus}}, applicable to your
+          health contribution {{annéeCotisation}}.
+        mensuel: Monthly contribution
         prorata:
           aucun-jour: no days of affiliation in {{année}}
           depuis: starting on {{date}}

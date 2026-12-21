@@ -1919,13 +1919,12 @@ pages:
           erreur: La date de fin d’affiliation doit être postérieure à la date de début.
           libellé: Date de fin d’affiliation
       résultat:
-        annuel: Cotisation maladie annuelle
-        année-partielle: Cotisation maladie {{année}}
+        annuel: Cotisation annuelle
+        année-partielle: Cotisation {{année}}
         année-pleine: Cotisation en année pleine
-        estimation: |-
-          Estimation d’après vos revenus {{annéeRevenus}},
-          applicable à votre cotisation {{annéeCotisation}}.
-        mensuel: Cotisation maladie mensuelle
+        estimation: Estimation d’après vos revenus {{annéeRevenus}}, applicable à votre
+          cotisation maladie {{annéeCotisation}}.
+        mensuel: Cotisation mensuelle
         prorata:
           aucun-jour: aucun jour d’affiliation en {{année}}
           depuis: à partir du {{date}}

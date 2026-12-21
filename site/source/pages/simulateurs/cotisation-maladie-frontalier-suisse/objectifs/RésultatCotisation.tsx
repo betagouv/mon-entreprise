@@ -7,7 +7,12 @@ import {
 	PériodeAffiliée,
 	SituationFrontalierSuisseValide,
 } from '@/contextes/frontalier-suisse'
-import { Link, useFormatDeDate } from '@/design-system'
+import {
+	CircledInfoIcon,
+	Link,
+	Message,
+	useFormatDeDate,
+} from '@/design-system'
 import { useSitePaths } from '@/hooks/useSitePaths'
 
 export const RésultatCotisation = ({
@@ -27,72 +32,76 @@ export const RésultatCotisation = ({
 	const lienVersLaDocumentation = (libellé: string) => (
 		<Link to={documentationUrl}>{libellé}</Link>
 	)
-	const estimation = t(
-		'pages.simulateurs.cotisation-maladie-frontalier-suisse.résultat.estimation',
-		'Estimation d’après vos revenus {{annéeRevenus}},\napplicable à votre cotisation {{annéeCotisation}}.',
-		{ annéeRevenus, annéeCotisation }
-	)
+	const annéePartielle = Option.isSome(cotisation.prorataAnnéePartielle)
 
-	return Option.match(cotisation.prorataAnnéePartielle, {
-		onNone: () => (
-			<>
-				<ObjectifDeSimulation
-					id="frontalier-suisse-cotisation-annuelle"
-					titre={lienVersLaDocumentation(
-						t(
-							'pages.simulateurs.cotisation-maladie-frontalier-suisse.résultat.annuel',
-							'Cotisation maladie annuelle'
-						)
-					)}
-					sousTitre={estimation}
-					valeur={Option.some(cotisation.parAn)}
-				/>
-				<ObjectifDeSimulation
-					id="frontalier-suisse-cotisation-mensuelle"
-					titre={lienVersLaDocumentation(
-						t(
-							'pages.simulateurs.cotisation-maladie-frontalier-suisse.résultat.mensuel',
-							'Cotisation maladie mensuelle'
-						)
-					)}
-					valeur={Option.some(cotisation.parMois)}
-				/>
-			</>
-		),
-		onSome: (cotisationDeLAnnée) => (
-			<>
-				<ObjectifDeSimulation
-					id="frontalier-suisse-cotisation-annee-partielle"
-					titre={lienVersLaDocumentation(
-						t(
-							'pages.simulateurs.cotisation-maladie-frontalier-suisse.résultat.année-partielle',
-							'Cotisation maladie {{année}}',
-							{ année: annéeCotisation }
-						)
-					)}
-					sousTitre={
-						<DescriptionPériode
-							période={cotisation.périodeAffiliée}
-							année={annéeCotisation}
+	return (
+		<>
+			<Message type="primary" icon={<CircledInfoIcon />} mini>
+				{t(
+					'pages.simulateurs.cotisation-maladie-frontalier-suisse.résultat.estimation',
+					'Estimation d’après vos revenus {{annéeRevenus}}, applicable à votre cotisation maladie {{annéeCotisation}}.',
+					{ annéeRevenus, annéeCotisation }
+				)}
+			</Message>
+			{Option.match(cotisation.prorataAnnéePartielle, {
+				onNone: () => (
+					<ObjectifDeSimulation
+						id="frontalier-suisse-cotisation-annuelle"
+						titre={lienVersLaDocumentation(
+							t(
+								'pages.simulateurs.cotisation-maladie-frontalier-suisse.résultat.annuel',
+								'Cotisation annuelle'
+							)
+						)}
+						valeur={Option.some(cotisation.parAn)}
+					/>
+				),
+				onSome: (cotisationDeLAnnée) => (
+					<>
+						<ObjectifDeSimulation
+							id="frontalier-suisse-cotisation-annee-partielle"
+							titre={lienVersLaDocumentation(
+								t(
+									'pages.simulateurs.cotisation-maladie-frontalier-suisse.résultat.année-partielle',
+									'Cotisation {{année}}',
+									{ année: annéeCotisation }
+								)
+							)}
+							sousTitre={
+								<DescriptionPériode
+									période={cotisation.périodeAffiliée}
+									année={annéeCotisation}
+								/>
+							}
+							valeur={Option.some(cotisationDeLAnnée)}
 						/>
-					}
-					valeur={Option.some(cotisationDeLAnnée)}
-				/>
-				<ObjectifDeSimulation
-					id="frontalier-suisse-cotisation-annee-pleine"
-					titre={lienVersLaDocumentation(
-						t(
-							'pages.simulateurs.cotisation-maladie-frontalier-suisse.résultat.année-pleine',
-							'Cotisation en année pleine'
-						)
-					)}
-					sousTitre={estimation}
-					valeur={Option.some(cotisation.parAn)}
-					small
-				/>
-			</>
-		),
-	})
+						<ObjectifDeSimulation
+							id="frontalier-suisse-cotisation-annee-pleine"
+							titre={lienVersLaDocumentation(
+								t(
+									'pages.simulateurs.cotisation-maladie-frontalier-suisse.résultat.année-pleine',
+									'Cotisation en année pleine'
+								)
+							)}
+							valeur={Option.some(cotisation.parAn)}
+							small
+						/>
+					</>
+				),
+			})}
+			<ObjectifDeSimulation
+				id="frontalier-suisse-cotisation-mensuelle"
+				titre={lienVersLaDocumentation(
+					t(
+						'pages.simulateurs.cotisation-maladie-frontalier-suisse.résultat.mensuel',
+						'Cotisation mensuelle'
+					)
+				)}
+				valeur={Option.some(cotisation.parMois)}
+				small={annéePartielle}
+			/>
+		</>
+	)
 }
 
 const DescriptionPériode = ({

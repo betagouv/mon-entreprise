@@ -83,16 +83,14 @@ describe('Simulateur cotisation maladie frontalier suisse', () => {
 
 		await choisirAnnéeDeCotisation(utilisateur, '2025')
 		await saisirSalaires(utilisateur)
-		await screen.findByText(/Cotisation maladie annuelle/i)
+		await screen.findByText(/Cotisation annuelle/i)
 
 		await utilisateur.click(
 			screen.getByRole('button', { name: /valeurs par défaut/i })
 		)
 
 		await waitFor(() =>
-			expect(
-				screen.queryByText(/Cotisation maladie annuelle/i)
-			).not.toBeInTheDocument()
+			expect(screen.queryByText(/Cotisation annuelle/i)).not.toBeInTheDocument()
 		)
 		expect(await champAnnéeDeCotisation()).toHaveTextContent('2026')
 	})
@@ -113,9 +111,7 @@ describe('Simulateur cotisation maladie frontalier suisse', () => {
 
 		await champAnnéeDeCotisation()
 
-		expect(
-			screen.queryByText(/Cotisation maladie annuelle/i)
-		).not.toBeInTheDocument()
+		expect(screen.queryByText(/Cotisation annuelle/i)).not.toBeInTheDocument()
 	})
 
 	it('affiche les cotisations annuelle et mensuelle pour une année pleine', async () => {
@@ -126,13 +122,11 @@ describe('Simulateur cotisation maladie frontalier suisse', () => {
 
 		expect(
 			await screen.findByText(
-				/d’après vos revenus 2024,\s*applicable à votre cotisation 2026/i
+				/d’après vos revenus 2024,\s*applicable à votre cotisation maladie 2026/i
 			)
 		).toBeInTheDocument()
-		expect(screen.getByText(/Cotisation maladie annuelle/i)).toBeInTheDocument()
-		expect(
-			screen.getByText(/Cotisation maladie mensuelle/i)
-		).toBeInTheDocument()
+		expect(screen.getByText(/Cotisation annuelle/i)).toBeInTheDocument()
+		expect(screen.getByText(/Cotisation mensuelle/i)).toBeInTheDocument()
 		expect(
 			screen.queryByText(/Cotisation en année pleine/i)
 		).not.toBeInTheDocument()
@@ -144,16 +138,14 @@ describe('Simulateur cotisation maladie frontalier suisse', () => {
 
 		await choisirAnnéeDeCotisation(utilisateur, '2025')
 		await saisirSalaires(utilisateur)
-		await screen.findByText(/Cotisation maladie annuelle/i)
+		await screen.findByText(/Cotisation annuelle/i)
 
 		const recherche = window.location.search
 		unmount()
 		window.history.replaceState(null, '', `/${recherche}`)
 		afficherLeSimulateur()
 
-		expect(
-			await screen.findByText(/Cotisation maladie annuelle/i)
-		).toBeInTheDocument()
+		expect(await screen.findByText(/Cotisation annuelle/i)).toBeInTheDocument()
 		expect(await champAnnéeDeCotisation()).toHaveTextContent('2025')
 	})
 
@@ -173,21 +165,22 @@ describe('Simulateur cotisation maladie frontalier suisse', () => {
 		).toBeInTheDocument()
 	})
 
-	it("met en avant la cotisation de l'année proratisée, sans mensualité, quand l'affiliation commence dans l'année", async () => {
+	it("met en avant la cotisation de l'année proratisée, suivie de l'année pleine et de sa mensualité, quand l'affiliation commence dans l'année", async () => {
 		const utilisateur = userEvent.setup()
 		afficherLeSimulateur()
 
 		await saisirSalaires(utilisateur)
 		await saisirDate(utilisateur, DÉBUT, '01/07/2026')
 
-		expect(
-			await screen.findByText(/Cotisation maladie 2026/i)
-		).toBeInTheDocument()
+		expect(await screen.findByText(/^Cotisation 2026$/i)).toBeInTheDocument()
 		expect(screen.getByText(/à partir du 01\/07\/2026/i)).toBeInTheDocument()
-		expect(screen.getByText(/Cotisation en année pleine/i)).toBeInTheDocument()
 		expect(
-			screen.queryByText(/Cotisation maladie mensuelle/i)
-		).not.toBeInTheDocument()
+			screen.getByText(
+				/d’après vos revenus 2024,\s*applicable à votre cotisation maladie 2026/i
+			)
+		).toBeInTheDocument()
+		expect(screen.getByText(/Cotisation en année pleine/i)).toBeInTheDocument()
+		expect(screen.getByText(/Cotisation mensuelle/i)).toBeInTheDocument()
 	})
 
 	it("ramène la cotisation de l'année choisie à 0 € quand l'affiliation s'est terminée avant", async () => {
@@ -200,7 +193,7 @@ describe('Simulateur cotisation maladie frontalier suisse', () => {
 		expect(
 			await screen.findByText(/aucun jour d’affiliation en 2026/i)
 		).toBeInTheDocument()
-		expect(screen.getByText(/Cotisation maladie 2026/i)).toBeInTheDocument()
+		expect(screen.getByText(/^Cotisation 2026$/i)).toBeInTheDocument()
 	})
 
 	it('refuse une date de début d’affiliation antérieure à 2014', async () => {
