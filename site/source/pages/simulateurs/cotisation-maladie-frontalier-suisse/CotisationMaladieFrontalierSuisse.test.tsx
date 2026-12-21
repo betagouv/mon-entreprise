@@ -200,6 +200,20 @@ describe('Simulateur cotisation maladie frontalier suisse', () => {
 		).not.toBeInTheDocument()
 	})
 
+	it("annonce l'absence de cotisation dans une zone de statut présente avant la saisie", async () => {
+		const utilisateur = userEvent.setup()
+		afficherLeSimulateur()
+
+		const zoneDeStatut = await screen.findByRole('status')
+		await saisirDate(utilisateur, FIN, '31/12/2025')
+
+		await waitFor(() =>
+			expect(zoneDeStatut).toHaveTextContent(
+				/Aucune cotisation maladie pour 2026/i
+			)
+		)
+	})
+
 	it("explique l'absence de cotisation quand l'affiliation commence après l'année choisie", async () => {
 		const utilisateur = userEvent.setup()
 		afficherLeSimulateur()

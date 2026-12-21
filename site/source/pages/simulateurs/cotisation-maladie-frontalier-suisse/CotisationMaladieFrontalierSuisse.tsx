@@ -1,5 +1,6 @@
 import { Option } from 'effect'
 import { Route, Routes } from 'react-router-dom'
+import { styled } from 'styled-components'
 
 import { Simulateur } from '@/components/Simulateur/Simulateur'
 import {
@@ -7,6 +8,7 @@ import {
 	estSituationValide,
 	FrontalierSuisseProvider,
 	situationEstCommencée,
+	SituationFrontalierSuisse,
 	useFrontalierSuisse,
 } from '@/contextes/frontalier-suisse'
 import { docCotisationFrontalierSuisse } from '@/external-links/docCotisationFrontalierSuisse'
@@ -43,29 +45,48 @@ const PageSimulateur = () => {
 				metadata={metadata}
 				situation={situation}
 				questionsFourniesPrincipales={questionsPrincipales}
-				montantsÀSaisir={Option.match(affiliationHorsDeLAnnée(situation), {
-					onSome: (période) => (
-						<AucuneCotisation
-							période={période}
-							année={situation.annéeCotisation}
-						/>
-					),
-					onNone: () => (
-						<>
-							<ObjectifSalaires />
-							<ObjectifAutresRevenus />
-							{estSituationValide(situation) && (
-								<RésultatCotisation situation={situation} />
-							)}
-						</>
-					),
-				})}
+				montantsÀSaisir={<Montants situation={situation} />}
 				simulationEstCommencée={situationEstCommencée(situation)}
 				onReset={set.reset}
 			/>
 		</SimulateurPageLayout>
 	)
 }
+
+const Montants = ({ situation }: { situation: SituationFrontalierSuisse }) => {
+	const horsDeLAnnée = affiliationHorsDeLAnnée(situation)
+
+	return (
+		<>
+			<ZoneDeStatut role="status">
+				{Option.match(horsDeLAnnée, {
+					onSome: (période) => (
+						<AucuneCotisation
+							période={période}
+							année={situation.annéeCotisation}
+						/>
+					),
+					onNone: () => null,
+				})}
+			</ZoneDeStatut>
+			{Option.isNone(horsDeLAnnée) && (
+				<>
+					<ObjectifSalaires />
+					<ObjectifAutresRevenus />
+					{estSituationValide(situation) && (
+						<RésultatCotisation situation={situation} />
+					)}
+				</>
+			)}
+		</>
+	)
+}
+
+const ZoneDeStatut = styled.div`
+	&:empty {
+		position: absolute;
+	}
+`
 
 export default function CotisationMaladieFrontalierSuisse() {
 	return (
