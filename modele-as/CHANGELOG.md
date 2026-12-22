@@ -2,6 +2,9 @@
 
 ## next
 
+### Corrections
+- Corrige le taux AT/MP des journalistes, mannequins et artistes du spectacle, qui n'était pas calculé et rendait indéfini le total des cotisations employeur
+
 ## 1.0.0
 
 ### Breaking changes

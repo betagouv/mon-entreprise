@@ -147,8 +147,14 @@ assimilé salarié . régimes spécifiques . taux réduits . réduction de taux:
         - si: profession = 'VRP multicarte'
           alors: 0.96%
         - sinon:
-            valeur: cotisations . ATMP . taux * réduction de taux
+            valeur: taux ATMP sans réduction * réduction de taux
             arrondi: 2 décimale
+
+    # Évalué hors taux réduits, sinon le taux AT/MP dépend de lui-même et vaut `undefined`
+    taux ATMP sans réduction:
+      valeur: cotisations . ATMP . taux
+      contexte:
+        régimes spécifiques . taux réduits: non
 
     cotisations ATMP taux minimum:
       applicable si:
