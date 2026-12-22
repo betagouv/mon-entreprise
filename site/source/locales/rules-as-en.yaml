@@ -1218,6 +1218,9 @@ assimilé salarié . régimes spécifiques . taux réduits . réduction de taux:
     cotisations vieillesse salarié plafonnée taux:
       titre.en: '[automatic] capped employee pension contributions rate'
       titre.fr: cotisations vieillesse salarié plafonnée taux
+    taux ATMP sans réduction:
+      titre.en: ATMP rate without reduction
+      titre.fr: taux ATMP sans réduction
   titre.en: '[automatic] rate reduction'
   titre.fr: réduction de taux
 assimilé salarié . régimes spécifiques . taxe sur les salaires:
