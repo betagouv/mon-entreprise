@@ -92,3 +92,71 @@ describe('Les taux réduits de certaines professions', () => {
 		expect(engine).toEvaluate('salarié . cotisations . ATMP . taux', 0.39)
 	})
 })
+
+describe('Les taux réduits des artistes intermittents du spectacle', () => {
+	const situationIntermittent = (statut: string) => ({
+		...situationDeBase,
+		'salarié . contrat': "'CDD'",
+		'salarié . contrat . CDD . motif': "'classique . usage'",
+		'salarié . convention collective': "'SVP'",
+		'salarié . régimes spécifiques . intermittents du spectacle': `'${statut}'`,
+	})
+
+	let engine: Engine<RègleModèleSocial>
+	beforeEach(() => {
+		engine = new Engine(rules, { warn: false })
+	})
+
+	it('réduit les taux d’allocations familiales et de maladie', () => {
+		engine.setSituation(situationIntermittent('artiste'))
+
+		expect(engine).toEvaluate(
+			'salarié . cotisations . allocations familiales . taux',
+			3.675
+		)
+		expect(engine).toEvaluate(
+			'salarié . cotisations . maladie . employeur . taux',
+			9.1
+		)
+	})
+
+	it('ne réduit pas les taux pour une activité accessoire', () => {
+		engine.setSituation({
+			...situationIntermittent('artiste'),
+			'salarié . régimes spécifiques . intermittents du spectacle . artiste . activité accessoire':
+				'oui',
+		})
+
+		expect(engine).toEvaluate(
+			'salarié . cotisations . allocations familiales . taux',
+			5.25
+		)
+		expect(engine).toEvaluate(
+			'salarié . cotisations . maladie . employeur . taux',
+			13
+		)
+	})
+
+	it('calcule un coût total employeur inférieur à celui d’une activité accessoire, au-delà du plafond de la RGDU', () => {
+		const coûtTotalEmployeur = () =>
+			engine.evaluate({
+				valeur: 'salarié . coût total employeur',
+				unité: '€/mois',
+			}).nodeValue
+		const situation = {
+			...situationIntermittent('artiste'),
+			'salarié . contrat . salaire brut': '8000 €/mois',
+		}
+
+		engine.setSituation({
+			...situation,
+			'salarié . régimes spécifiques . intermittents du spectacle . artiste . activité accessoire':
+				'oui',
+		})
+		const coûtActivitéAccessoire = coûtTotalEmployeur() as number
+
+		engine.setSituation(situation)
+
+		expect(coûtTotalEmployeur()).toBeLessThan(coûtActivitéAccessoire)
+	})
+})
