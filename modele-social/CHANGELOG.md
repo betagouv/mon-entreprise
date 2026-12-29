@@ -2,6 +2,9 @@
 
 ## next
 
+### Corrections
+- Corrige les taux d'allocations familiales et de maladie des journalistes, mannequins et artistes du spectacle, qui n'étaient pas calculés et rendaient indéfini le coût total employeur
+
 ## 12.0.0
 
 ### Breaking changes
