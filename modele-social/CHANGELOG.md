@@ -4,6 +4,7 @@
 
 ### Corrections
 - Corrige les taux d'allocations familiales et de maladie des journalistes, mannequins et artistes du spectacle, qui n'étaient pas calculés et rendaient indéfini le coût total employeur
+- N'applique qu'une fois au taux minimum AT/MP la réduction dont bénéficient ces professions
 
 ## 12.0.0
 

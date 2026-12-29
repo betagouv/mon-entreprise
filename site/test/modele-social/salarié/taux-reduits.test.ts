@@ -82,4 +82,13 @@ describe('Les taux réduits de certaines professions', () => {
 			4.9
 		)
 	})
+
+	it('n’applique qu’une fois la réduction au taux minimum AT/MP', () => {
+		engine.setSituation({
+			...situationAvecProfession('journaliste'),
+			'établissement . taux ATMP': '0.1%',
+		})
+
+		expect(engine).toEvaluate('salarié . cotisations . ATMP . taux', 0.39)
+	})
 })
