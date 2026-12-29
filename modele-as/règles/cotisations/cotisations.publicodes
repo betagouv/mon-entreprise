@@ -316,6 +316,8 @@ assimilé salarié . cotisations . ATMP:
       description: >-
         Le taux minimum existant pour la cotisation ATMP.
       variations:
+        - si: date >= 01/2026
+          alors: 0.49%
         - si: date >= 05/2025
           alors: 0.5%
         - si: date >= 01/2024

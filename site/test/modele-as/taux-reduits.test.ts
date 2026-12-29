@@ -88,6 +88,6 @@ describe('Les taux réduits de certaines professions', () => {
 			'établissement . taux ATMP': '0.1%',
 		})
 
-		expect(tauxATMP()).toEqual(0.4)
+		expect(tauxATMP()).toEqual(0.39)
 	})
 })

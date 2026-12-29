@@ -2,6 +2,9 @@
 
 ## next
 
+### Mises à jour
+- Taux minimum pour la cotisation ATMP applicable depuis le 1er janvier 2026
+
 ### Corrections
 - Corrige le taux AT/MP des journalistes, mannequins et artistes du spectacle, qui n'était pas calculé et rendait indéfini le total des cotisations employeur
 
