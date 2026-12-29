@@ -250,12 +250,6 @@ components:
   select-commune:
     no-result: This municipality does not exist
     no-result-in-zone: This municipality does not exist within the company's geographic area
-  select-taux-risque:
-    aria-label:
-      card: "{{nature}} ({{taux}}), select this rate"
-      field: Your field of activity
-    no-result: No results
-    placeholder: Enter your industry
   simulateur:
     conseillers-entreprise:
       bouton: Talk to an advisor
@@ -312,6 +306,12 @@ design-system:
     open-selector: Open date selector
     prev-month: Previous month
     year: Year
+  search-choice-group:
+    aria-label:
+      option: "{{label}}, select"
+      option-avec-détail: "{{label}} ({{detail}}), select"
+    no-result: No results
+    placeholder: Search
 error:
   back: Back to home page
   body0: <0>If you would like to help us correct this problem, please describe the
