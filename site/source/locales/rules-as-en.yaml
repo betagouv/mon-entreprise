@@ -1188,9 +1188,6 @@ assimilé salarié . régimes spécifiques . taux réduits . réduction de taux:
     cotisations ATMP taux:
       titre.en: '[automatic] ATMP contributions rates'
       titre.fr: cotisations ATMP taux
-    cotisations ATMP taux minimum:
-      titre.en: '[automatic] ATMP contributions minimum rate'
-      titre.fr: cotisations ATMP taux minimum
     cotisations FNAL taux:
       titre.en: '[automatic] FNAL contributions rate'
       titre.fr: cotisations FNAL taux

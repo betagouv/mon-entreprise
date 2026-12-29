@@ -156,16 +156,6 @@ assimilé salarié . régimes spécifiques . taux réduits . réduction de taux:
       contexte:
         régimes spécifiques . taux réduits: non
 
-    cotisations ATMP taux minimum:
-      applicable si:
-        une de ces conditions:
-          - profession = 'artiste du spectacle'
-          - profession = 'mannequin'
-          - profession = 'journaliste'
-      remplace: cotisations . ATMP . taux minimum
-      valeur: cotisations . ATMP . taux minimum * réduction de taux
-      arrondi: 2 décimale
-
     cotisations allocations familiales taux:
       applicable si:
         une de ces conditions:

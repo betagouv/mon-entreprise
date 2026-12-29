@@ -90,4 +90,13 @@ describe('Les taux réduits de certaines professions', () => {
 
 		expect(tauxATMP()).toEqual(0.39)
 	})
+
+	it('ne réduit pas le taux minimum de l’établissement', () => {
+		engine.setSituation({
+			...situationAvecProfession('journaliste'),
+			'établissement . taux ATMP': '0.1%',
+		})
+
+		expect(engine).toEvaluate('établissement . taux ATMP', 0.49)
+	})
 })
