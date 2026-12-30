@@ -1,0 +1,17 @@
+[[headers]]
+for = "/*"
+[headers.values]
+Content-Security-Policy = "default-src 'self'; style-src 'unsafe-inline'"
+Cache-Control = "no-cache"
+
+[[redirects]]
+from = "/api/*"
+to = "/api-unavailable.json"
+status = 503
+
+# Pas de fichier index.html : il serait servi en 200 sur « / », sans passer par cette règle.
+# Le 503 évite que les moteurs de recherche désindexent le site.
+[[redirects]]
+from = "/*"
+to = "/maintenance.html"
+status = 503

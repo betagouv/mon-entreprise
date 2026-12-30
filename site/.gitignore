@@ -8,6 +8,7 @@ cypress/downloads
 .deps.json
 netlify*.toml
 !mon-entreprise.fr/netlify.toml
+!/maintenance/netlify.toml
 source/public/sitemap.*.txt
 source/public/simulation-data*.json
 dev-dist
