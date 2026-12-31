@@ -30,6 +30,7 @@ export const Visualiseur = ({
 		<BrowserOnly>
 			<FromBottom>
 				<DocumentationPageBody
+					key={nomModèle}
 					engine={engine}
 					documentationPath={documentationPath}
 					nomModèle={nomModèle}
