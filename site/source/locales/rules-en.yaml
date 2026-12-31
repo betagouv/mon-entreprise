@@ -14330,6 +14330,12 @@ salarié . régimes spécifiques . intermittents du spectacle . artiste . réduc
     cotisations vieillesse salarié plafonnée taux:
       titre.en: '[automatic] capped employee pension contributions rate'
       titre.fr: cotisations vieillesse salarié plafonnée taux
+    taux allocations familiales sans réduction:
+      titre.en: family allowance contribution rate without reduction
+      titre.fr: taux allocations familiales sans réduction
+    taux maladie employeur sans réduction:
+      titre.en: employer health contribution rate without reduction
+      titre.fr: taux maladie employeur sans réduction
   titre.en: '[automatic] rate reduction'
   titre.fr: réduction de taux
 salarié . régimes spécifiques . intermittents du spectacle . artiste . réduction de taux . ATMP:
@@ -14503,6 +14509,15 @@ salarié . régimes spécifiques . taux réduits . réduction de taux:
     cotisations vieillesse salarié plafonnée taux:
       titre.en: '[automatic] capped employee pension contributions rate'
       titre.fr: cotisations vieillesse salarié plafonnée taux
+    taux ATMP sans réduction:
+      titre.en: ATMP rate without reduction
+      titre.fr: taux ATMP sans réduction
+    taux allocations familiales sans réduction:
+      titre.en: family allowance contribution rate without reduction
+      titre.fr: taux allocations familiales sans réduction
+    taux maladie employeur sans réduction:
+      titre.en: employer health contribution rate without reduction
+      titre.fr: taux maladie employeur sans réduction
   titre.en: '[automatic] rate reduction'
   titre.fr: réduction de taux
 salarié . régimes spécifiques . taxe sur les salaires:

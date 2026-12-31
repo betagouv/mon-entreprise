@@ -441,8 +441,14 @@ salarié . régimes spécifiques . taux réduits . réduction de taux:
         - si: profession = 'VRP multicarte'
           alors: 0.96%
         - sinon:
-            valeur: cotisations . ATMP . taux * réduction de taux
+            valeur: taux ATMP sans réduction * réduction de taux
             arrondi: 2 décimale
+
+    # Évalué hors taux réduits, sinon la réduction s'applique aussi au taux minimum
+    taux ATMP sans réduction:
+      valeur: cotisations . ATMP . taux
+      contexte:
+        régimes spécifiques . taux réduits: non
 
     cotisations ATMP taux minimum:
       applicable si:
@@ -461,7 +467,13 @@ salarié . régimes spécifiques . taux réduits . réduction de taux:
           - profession = 'mannequin'
           - profession = 'journaliste'
       remplace: cotisations . allocations familiales . taux
-      valeur: cotisations . allocations familiales . taux * réduction de taux
+      valeur: taux allocations familiales sans réduction * réduction de taux
+
+    # Évalué hors taux réduits, sinon le taux dépend de lui-même et vaut `undefined`
+    taux allocations familiales sans réduction:
+      valeur: cotisations . allocations familiales . taux
+      contexte:
+        régimes spécifiques . taux réduits: non
 
     cotisations versement mobilité:
       applicable si:
@@ -494,7 +506,13 @@ salarié . régimes spécifiques . taux réduits . réduction de taux:
           - profession = 'artiste du spectacle'
           - profession = 'mannequin'
       remplace: cotisations . maladie . employeur . taux
-      valeur: cotisations . maladie . employeur . taux * réduction de taux
+      valeur: taux maladie employeur sans réduction * réduction de taux
+
+    # Évalué hors taux réduits, sinon le taux dépend de lui-même et vaut `undefined`
+    taux maladie employeur sans réduction:
+      valeur: cotisations . maladie . employeur . taux
+      contexte:
+        régimes spécifiques . taux réduits: non
 
     cotisations FNAL taux:
       applicable si:
