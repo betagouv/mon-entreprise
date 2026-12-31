@@ -18,3 +18,23 @@ export const chargeModèle = (
 const chargeModèleSocial = () => import('modele-social')
 const chargeModèleAssimiléSalarié = () => import('modele-as')
 const chargeModèleTravailleurIndépendant = () => import('modele-ti')
+
+/**
+ * Télécharge les modèles une fois la page affichée, pour que les simulateurs
+ * s’ouvrent sans attente et restent disponibles hors connexion.
+ */
+export const préchargeLesModèles = () => {
+	const auReposDuNavigateur =
+		window.requestIdleCallback ??
+		((tâche: () => void) => window.setTimeout(tâche, 1000))
+
+	auReposDuNavigateur(() => {
+		Promise.all([
+			chargeModèleSocial(),
+			chargeModèleAssimiléSalarié(),
+			chargeModèleTravailleurIndépendant(),
+		]).catch(() => {
+			// Le modèle sera redemandé par la page qui en a besoin.
+		})
+	})
+}

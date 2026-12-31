@@ -1,3 +1,4 @@
+import { Suspense } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import { Hit as AlgoliaHit } from 'react-instantsearch-core'
 import { connectInfiniteHits } from 'react-instantsearch-dom'
@@ -5,6 +6,7 @@ import { styled } from 'styled-components'
 
 import RuleLink from '@/components/RuleLink'
 import { FromTop } from '@/components/ui/animate'
+import Loader from '@/components/utils/Loader'
 import { Body, Button, H3, SmallBody } from '@/design-system'
 import { DottedName } from '@/domaine/publicodes/DottedName'
 import { NomModèle } from '@/domaine/PublicodesSimulationConfig'
@@ -139,7 +141,9 @@ export const RulesInfiniteHits = () => {
 			<H3 as="h2">
 				<Trans>Documentation des simulateurs</Trans>
 			</H3>
-			<Hits />
+			<Suspense fallback={<Loader />}>
+				<Hits />
+			</Suspense>
 		</>
 	)
 }
