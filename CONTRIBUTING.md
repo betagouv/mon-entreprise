@@ -58,6 +58,7 @@ Nous utilisons :
 
 Ce que le lint impose n'est pas répété ici : `yarn lint:fix` corrige ou signale. Restent les conventions qu'aucun outil ne vérifie :
 
+-   Fichiers de code nommés en camelCase (`situationQueryString.ts`), ou en PascalCase pour un composant React ou un module qui porte un type du domaine (`RésultatCotisation.tsx`, `MontantRecurrent.ts`) ; les dossiers restent en kebab-case (`frontalier-suisse`)
 -   Exports nommés plutôt que `export default`
 -   Composants fonctionnels avec hooks
 -   Un module s'importe par son index public (`@/design-system`, `@/contextes/<nom>`), jamais par un chemin interne : voir l'[ADR sur les frontières de modules](./adr/ADR-2025-05-29-module-boundaries.md)

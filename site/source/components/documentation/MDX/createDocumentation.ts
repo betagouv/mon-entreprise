@@ -66,19 +66,6 @@ export interface MDXDocumentationResult {
 	indexMetadata?: MDXModule['metadata']
 }
 
-/**
- * Crée automatiquement la documentation à partir de tous les fichiers .mdx
- * d'un dossier en utilisant Vite glob imports
- *
- * @param globModules - Le résultat de import.meta.glob('*.mdx', { eager: true })
- * @returns Un objet contenant les documentations et un composant index
- *
- * @example
- * ```typescript
- * const modules = import.meta.glob('./*.mdx', { eager: true })
- * const { documentations, indexComponent } = createMDXDocumentationFromGlob(modules)
- * ```
- */
 export function createDocumentationFromGlob(
 	globModules: Record<string, unknown>,
 	langue: AvailableLang = 'fr'

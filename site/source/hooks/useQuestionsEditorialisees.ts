@@ -9,6 +9,7 @@ import { useMemo, useState } from 'react'
 import {
 	ComposantQuestionFournie,
 	GroupeDeQuestionsFournies,
+	QuestionFournieDePrécision,
 } from '@/components/Simulateur/Questions/ComposantQuestionFournie'
 import {
 	GroupeDeQuestionsPublicodes,
@@ -16,9 +17,12 @@ import {
 } from '@/domaine/questions'
 import { Situation } from '@/domaine/Situation'
 
-const adapteUneQuestionFournie = <S extends Situation>(
-	q: ComposantQuestionFournie<S>
-): ComposantQuestionFournie<S> => {
+const adapteUneQuestionFournie = <
+	S extends Situation,
+	Q extends ComposantQuestionFournie<S>,
+>(
+	q: Q
+): Q => {
 	const originalApplicable = q.applicable
 
 	return Object.assign(q, {
@@ -31,7 +35,9 @@ const adapteLesQuestionsFourniesDansLeGroupe = <S extends Situation>(
 	groupeDeQuestionsFournies: GroupeDeQuestionsFournies<S>
 ): GroupeDeQuestions<S> => ({
 	...groupeDeQuestionsFournies,
-	liste: groupeDeQuestionsFournies.liste.map(adapteUneQuestionFournie),
+	liste: groupeDeQuestionsFournies.liste.map(
+		adapteUneQuestionFournie<S, QuestionFournieDePrécision<S>>
+	),
 })
 
 const estApplicableDansLaSituation =
@@ -56,11 +62,15 @@ export type Question<S extends Situation> =
 	| ComposantQuestionFournie<S>
 	| QuestionPublicodes
 
+export type QuestionDePrécision<S extends Situation> =
+	| QuestionFournieDePrécision<S>
+	| QuestionPublicodes
+
 export type GroupeDeQuestions<S extends Situation> = {
 	titre: (t: TFunction) => string
 	réponse?: (engine: Engine, t: TFunction) => string
 	Réponse?: React.FunctionComponent
-	liste: Array<Question<S>>
+	liste: Array<QuestionDePrécision<S>>
 }
 
 export interface UseQuestionsProps<S extends Situation = Situation> {
@@ -82,7 +92,7 @@ export function useQuestionsÉditorialisées<S extends Situation = Situation>({
 		() =>
 			pipe(
 				questionsFourniesPrincipales,
-				A.map(adapteUneQuestionFournie),
+				A.map(adapteUneQuestionFournie<S, ComposantQuestionFournie<S>>),
 				A.union(questionsPublicodesPrincipales),
 				A.filter(estApplicableDansLaSituation(situation))
 			),

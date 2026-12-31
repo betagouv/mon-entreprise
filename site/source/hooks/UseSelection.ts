@@ -1,5 +1,5 @@
 import { Equal } from 'effect'
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 export interface SelectionProps<T> {
 	value: T
@@ -15,19 +15,27 @@ export function useSelection<T>({ value, onChange }: SelectionProps<T>) {
 		setCurrentSelection(value)
 	}
 
-	const debounce = useRef<NodeJS.Timeout | undefined>(undefined)
+	const minuteur = useRef<NodeJS.Timeout | undefined>(undefined)
+	const transmissionEnAttente = useRef<(() => void) | undefined>(undefined)
+
+	const transmettre = useCallback(() => {
+		clearTimeout(minuteur.current)
+		const transmission = transmissionEnAttente.current
+		transmissionEnAttente.current = undefined
+		transmission?.()
+	}, [])
+
+	useEffect(() => transmettre, [transmettre])
+
 	const handleChange = useCallback(
 		(val: T) => {
 			setCurrentSelection(val)
 
-			debounce.current != null && clearTimeout(debounce.current)
-			debounce.current = setTimeout(() => {
-				onChange(val)
-			}, 300)
-
-			// TODO: cleanup needed
+			transmissionEnAttente.current = () => onChange(val)
+			clearTimeout(minuteur.current)
+			minuteur.current = setTimeout(transmettre, 300)
 		},
-		[onChange]
+		[onChange, transmettre]
 	)
 
 	return {

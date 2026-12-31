@@ -1,12 +1,12 @@
 import { useCallback } from 'react'
 
-import { ComposantQuestionFournie } from '@/components/Simulateur/Questions/ComposantQuestionFournie'
+import { QuestionFournieDePrécision } from '@/components/Simulateur/Questions/ComposantQuestionFournie'
 import { SituationComparée, useComparateur } from '@/contextes/comparateur'
 import { MontantField } from '@/design-system'
 import { Montant, montantToString } from '@/domaine/Montant'
 import { eurosParAn } from '@/domaine/MontantRecurrent'
 
-export const AutresRevenusQuestion: ComposantQuestionFournie<
+export const AutresRevenusQuestion: QuestionFournieDePrécision<
 	SituationComparée
 > = () => {
 	const { situation, set } = useComparateur()

@@ -29,7 +29,6 @@ type Props<S extends Situation> = {
 	questionsFourniesPrincipales?: ComposantQuestionFournie<S>[]
 	groupesDeQuestionsFournies?: Record<string, GroupeDeQuestionsFournies<S>>
 	situation?: S
-	questionsPrincipalesRépondues?: boolean
 	onReset: () => void
 	avertissement?: React.ReactNode
 	conseillersEntreprisesVariant?: ConseillersEntreprisesVariant
@@ -45,7 +44,6 @@ export const Simulateur = <S extends Situation = Situation>({
 	questionsFourniesPrincipales,
 	groupesDeQuestionsFournies,
 	situation,
-	questionsPrincipalesRépondues,
 	onReset,
 	avertissement,
 	conseillersEntreprisesVariant,
@@ -75,7 +73,6 @@ export const Simulateur = <S extends Situation = Situation>({
 					questionsFourniesPrincipales={questionsFourniesPrincipales}
 					groupesDeQuestionsFournies={groupesDeQuestionsFournies}
 					situation={situation}
-					questionsPrincipalesRépondues={questionsPrincipalesRépondues}
 					onReset={onReset}
 					montants={montantsÀSaisir}
 				/>

@@ -25,7 +25,6 @@ type Props<S extends Situation> = {
 	questionsFourniesPrincipales?: ComposantQuestionFournie<S>[]
 	groupesDeQuestionsFournies?: Record<string, GroupeDeQuestionsFournies<S>>
 	situation?: S
-	questionsPrincipalesRépondues?: boolean
 	onReset: () => void
 }
 
@@ -35,7 +34,6 @@ export const BlocSituation = <S extends Situation = Situation>({
 	questionsFourniesPrincipales,
 	groupesDeQuestionsFournies,
 	situation,
-	questionsPrincipalesRépondues,
 	onReset,
 }: Props<S>) => {
 	const { t } = useTranslation()
@@ -52,6 +50,8 @@ export const BlocSituation = <S extends Situation = Situation>({
 		situation,
 	})
 
+	const aDesPrécisions = Object.keys(groupesDeQuestions).length > 0
+
 	const { setAutoScrollToQuestions } = useAutoScrollToQuestions()
 
 	const [afficherQuestionsPrincipales, setAfficherQuestionsPrincipales] =
@@ -66,11 +66,15 @@ export const BlocSituation = <S extends Situation = Situation>({
 			{afficherQuestionsPrincipales ? (
 				<QuestionsPrincipales
 					questions={questionsPrincipales}
-					onClose={() => {
-						setAfficherQuestionsPrincipales(false)
-						setAutoScrollToQuestions(true)
-					}}
-					questionsPrincipalesRépondues={questionsPrincipalesRépondues}
+					onPréciser={
+						aDesPrécisions
+							? () => {
+									setAfficherQuestionsPrincipales(false)
+									setAutoScrollToQuestions(true)
+								}
+							: undefined
+					}
+					onReset={onReset}
 				/>
 			) : questionCourante ? (
 				<Container>

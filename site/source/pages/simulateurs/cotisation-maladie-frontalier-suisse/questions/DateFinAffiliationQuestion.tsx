@@ -8,7 +8,7 @@ import {
 	SituationFrontalierSuisse,
 	useFrontalierSuisse,
 } from '@/contextes/frontalier-suisse'
-import { DateField, ValeurDate } from '@/design-system'
+import { DateField } from '@/design-system'
 
 export const DateFinAffiliationQuestion: ComposantQuestionFournie<
 	SituationFrontalierSuisse
@@ -36,7 +36,7 @@ export const DateFinAffiliationQuestion: ComposantQuestionFournie<
 					: O.some(
 							t(
 								'pages.simulateurs.cotisation-maladie-frontalier-suisse.questions.date-fin-affiliation.erreur',
-								'La date de fin d’affiliation ne peut pas être antérieure à la date de début.'
+								'La date de fin d’affiliation doit être postérieure à la date de début.'
 							)
 						)
 			}
@@ -52,11 +52,4 @@ DateFinAffiliationQuestion.libellé = (t) =>
 		'Date de fin d’affiliation'
 	)
 DateFinAffiliationQuestion.typeRadioGroup = false
-const ValeurDateFinAffiliation = () => {
-	const { situation } = useFrontalierSuisse()
-
-	return <ValeurDate date={O.getOrUndefined(situation.dateFinAffiliation)} />
-}
-
 DateFinAffiliationQuestion.applicable = () => true
-DateFinAffiliationQuestion.Valeur = ValeurDateFinAffiliation

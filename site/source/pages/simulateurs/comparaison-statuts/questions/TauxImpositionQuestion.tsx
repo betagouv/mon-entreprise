@@ -2,12 +2,12 @@ import { Option } from 'effect'
 import { useCallback } from 'react'
 
 import { MDXDoc } from '@/components/documentation'
-import { ComposantQuestionFournie } from '@/components/Simulateur/Questions/ComposantQuestionFournie'
+import { QuestionFournieDePrécision } from '@/components/Simulateur/Questions/ComposantQuestionFournie'
 import { SituationComparée, useComparateur } from '@/contextes/comparateur'
 import { QuantitéField } from '@/design-system'
 import { Quantité, quantitéToString } from '@/domaine/Quantite'
 
-export const TauxImpositionQuestion: ComposantQuestionFournie<
+export const TauxImpositionQuestion: QuestionFournieDePrécision<
 	SituationComparée
 > = () => {
 	const { situation, set } = useComparateur()

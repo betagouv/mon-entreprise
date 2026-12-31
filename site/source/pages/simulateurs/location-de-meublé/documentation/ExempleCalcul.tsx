@@ -1,4 +1,4 @@
-import { Trans } from 'react-i18next'
+import { Trans, useTranslation } from 'react-i18next'
 
 import { ABATTEMENT_REGIME_GENERAL } from '@/contextes/économie-collaborative'
 import { DarkLi, ExemplePratique, Ul } from '@/design-system'
@@ -6,6 +6,7 @@ import { montantToString } from '@/domaine/Montant'
 import { eurosParAn } from '@/domaine/MontantRecurrent'
 
 export const ExempleCalcul = () => {
+	const { t } = useTranslation()
 	const taux = ABATTEMENT_REGIME_GENERAL
 	const recettes = montantToString(eurosParAn(20_000))
 	const abattement = montantToString(eurosParAn(20_000 * taux))
@@ -14,13 +15,11 @@ export const ExempleCalcul = () => {
 
 	return (
 		<ExemplePratique>
-			<Trans
-				i18nKey="pages.simulateurs.location-de-logement-meublé.documentation.exemple.recettes"
-				shouldUnescape
-			>
-				Pour des recettes de {{ recettes } as unknown as string} en location
-				classique :
-			</Trans>
+			{t(
+				'pages.simulateurs.location-de-logement-meublé.documentation.exemple.recettes',
+				'Pour des recettes de {{recettes}} en location classique :',
+				{ recettes, interpolation: { escapeValue: false } }
+			)}
 			<Ul>
 				<DarkLi>
 					<Trans

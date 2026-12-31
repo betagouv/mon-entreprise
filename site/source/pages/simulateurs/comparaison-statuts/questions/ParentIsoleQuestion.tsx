@@ -1,11 +1,11 @@
 import { useCallback } from 'react'
 
 import { OuiNonInput } from '@/components/conversation/OuiNonInput'
-import { ComposantQuestionFournie } from '@/components/Simulateur/Questions/ComposantQuestionFournie'
+import { QuestionFournieDePrécision } from '@/components/Simulateur/Questions/ComposantQuestionFournie'
 import { SituationComparée, useComparateur } from '@/contextes/comparateur'
 import { fromOuiNon, OuiNon, toOuiNon } from '@/domaine/OuiNon'
 
-export const ParentIsoléQuestion: ComposantQuestionFournie<
+export const ParentIsoléQuestion: QuestionFournieDePrécision<
 	SituationComparée
 > = () => {
 	const { situation, set } = useComparateur()

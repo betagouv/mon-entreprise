@@ -1,7 +1,7 @@
 import { Key, useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { ComposantQuestionFournie } from '@/components/Simulateur/Questions/ComposantQuestionFournie'
+import { QuestionFournieDePrécision } from '@/components/Simulateur/Questions/ComposantQuestionFournie'
 import {
 	SituationComparée,
 	SituationFamiliale,
@@ -9,7 +9,7 @@ import {
 } from '@/contextes/comparateur'
 import { RadioChoiceGroup } from '@/design-system'
 
-export const SituationFamilialeQuestion: ComposantQuestionFournie<
+export const SituationFamilialeQuestion: QuestionFournieDePrécision<
 	SituationComparée
 > = () => {
 	const { situation, set } = useComparateur()

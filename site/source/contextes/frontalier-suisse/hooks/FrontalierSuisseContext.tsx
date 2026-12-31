@@ -11,14 +11,14 @@ import { PARAMÈTRE_SITUATION } from '@/domaine/parametresUrl'
 import { useNavigation } from '@/lib/navigation'
 
 import {
-	initialSituationFrontalierSuisse,
 	situationEstCommencée,
 	SituationFrontalierSuisse,
+	situationInitiale,
 } from '../domaine/situation'
 import {
 	decodeSituation,
 	encodeSituation,
-} from '../domaine/situation-query-string'
+} from '../domaine/situationQueryString'
 
 type SituationContextType = {
 	situation: SituationFrontalierSuisse
@@ -37,7 +37,7 @@ export const FrontalierSuisseProvider: React.FC<{
 	const [situation, setSituation] = useState<SituationFrontalierSuisse>(() => {
 		const encodée = searchParams.get(PARAMÈTRE_SITUATION)
 
-		return encodée ? decodeSituation(encodée) : initialSituationFrontalierSuisse
+		return encodée ? decodeSituation(encodée) : situationInitiale()
 	})
 
 	useEffect(() => {
