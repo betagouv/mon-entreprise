@@ -231,4 +231,57 @@ describe('Indépendant', () => {
 			})
 		})
 	})
+
+	describe('avec d’autres revenus dans le foyer fiscal', () => {
+		it.each(['IR', 'IS'])(
+			'ne retire que la part d’impôt de l’activité (%s)',
+			(imposition) => {
+				const situation = {
+					'entreprise . imposition': `'${imposition}'`,
+					"entreprise . chiffre d'affaires": `${CA} €/an`,
+				}
+				const rémunérationNette = engine
+					.setSituation(situation)
+					.evaluate('indépendant . rémunération . nette').nodeValue as number
+
+				const e = engine.setSituation({
+					...situation,
+					'impôt . foyer fiscal . autres revenus imposables': '1000000 €/an',
+				})
+				const aprèsImpôt = e.evaluate(
+					'indépendant . rémunération . nette . après impôt'
+				).nodeValue as number
+
+				// Le taux marginal maximal est de 49 % (45 % + 4 % de CEHR).
+				expect(aprèsImpôt).toBeGreaterThan(rémunérationNette / 2)
+				expect(aprèsImpôt).toBeLessThan(rémunérationNette)
+			}
+		)
+
+		it('retrouve la rémunération nette à partir du revenu après impôt', () => {
+			const foyer = {
+				'entreprise . imposition': "'IR'",
+				'impôt . foyer fiscal . autres revenus imposables': '30000 €/an',
+			}
+			const e = engine.setSituation({
+				...foyer,
+				'indépendant . rémunération . nette': `${RÉMUNÉRATION_NETTE} €/an`,
+			})
+			const aprèsImpôt = e.evaluate(
+				'indépendant . rémunération . nette . après impôt'
+			).nodeValue as number
+
+			const inverse = engine.setSituation({
+				...foyer,
+				'indépendant . rémunération . nette . après impôt': `${aprèsImpôt} €/an`,
+			})
+			const rémunérationNette = inverse.evaluate(
+				'indépendant . rémunération . nette'
+			).nodeValue as number
+
+			expect(
+				Math.abs(rémunérationNette - RÉMUNÉRATION_NETTE)
+			).toBeLessThanOrEqual(2)
+		})
+	})
 })

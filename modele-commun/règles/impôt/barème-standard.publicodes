@@ -151,6 +151,48 @@ impôt . barème standard . impôt net:
     - impôt net . après décote
     - CEHR
 
+impôt . barème standard . part de l'activité:
+  titre: Part de l’activité
+  description: |
+    Part de l’impôt du foyer fiscal qui correspond aux revenus de l’activité.
+
+    Le taux moyen d’imposition du foyer, calculé sur l’ensemble de ses revenus, est
+    appliqué aux seuls revenus de l’activité.
+  somme:
+    - produit:
+        - impôt net . après décote
+        - part du revenu net imposable
+    - produit:
+        - CEHR
+        - part du revenu fiscal de référence
+  unité: €/an
+  références:
+    Comment gérer votre taux de prélèvement à la source ?: https://www.economie.gouv.fr/particuliers/impots-et-fiscalite/gerer-mon-impot-sur-le-revenu/comment-gerer-votre-taux-de-prelevement-la-source
+
+impôt . barème standard . part de l'activité . part du revenu net imposable:
+  titre: Part de l’activité dans le revenu net imposable
+  description: |
+    Part des revenus de l’activité (rémunération, bénéfices, dividendes imposés au
+    barème) dans le revenu net imposable du foyer fiscal.
+  unité: '%'
+  variations:
+    - si: revenu . net imposable = 0 €/an
+      alors: 0%
+    - sinon: (revenu . net imposable - foyer fiscal . autres revenus imposables) / revenu . net imposable
+  plancher: 0%
+
+impôt . barème standard . part de l'activité . part du revenu fiscal de référence:
+  titre: Part de l’activité dans le revenu fiscal de référence
+  description: |
+    Part des revenus de l’activité dans le revenu fiscal de référence du foyer,
+    qui inclut les dividendes soumis au PFU. Elle sert à répartir la CEHR.
+  unité: '%'
+  variations:
+    - si: revenu . fiscal de référence = 0 €/an
+      alors: 0%
+    - sinon: (revenu . fiscal de référence - foyer fiscal . autres revenus imposables) / revenu . fiscal de référence
+  plancher: 0%
+
 impôt . barème standard . impôt net . après plafonnement effets quotient familial:
   produit:
     - impôt brut

@@ -1283,6 +1283,39 @@ impôt . barème standard . impôt net . après décote:
 impôt . barème standard . impôt net . après plafonnement effets quotient familial:
   titre.en: '[automatic] after capping family allowance effects'
   titre.fr: après plafonnement effets quotient familial
+impôt . barème standard . part de l'activité:
+  description.en: |
+    [automatic] Share of the household tax that corresponds to the business income.
+
+    The household's average tax rate, calculated on all of its income, is applied
+    to the business income only.
+  description.fr: |
+    Part de l’impôt du foyer fiscal qui correspond aux revenus de l’activité.
+
+    Le taux moyen d’imposition du foyer, calculé sur l’ensemble de ses revenus, est
+    appliqué aux seuls revenus de l’activité.
+  titre.en: '[automatic] Share of the business'
+  titre.fr: Part de l’activité
+impôt . barème standard . part de l'activité . part du revenu fiscal de référence:
+  description.en: |
+    [automatic] Share of the business income in the reference tax income of the
+    household, which includes dividends subject to the flat tax (PFU). It is used
+    to split the CEHR.
+  description.fr: |
+    Part des revenus de l’activité dans le revenu fiscal de référence du foyer,
+    qui inclut les dividendes soumis au PFU. Elle sert à répartir la CEHR.
+  titre.en: '[automatic] Share of the business in the reference tax income'
+  titre.fr: Part de l’activité dans le revenu fiscal de référence
+impôt . barème standard . part de l'activité . part du revenu net imposable:
+  description.en: |
+    [automatic] Share of the business income (remuneration, profits, dividends
+    taxed on the progressive scale) in the net taxable income of the tax
+    household.
+  description.fr: |
+    Part des revenus de l’activité (rémunération, bénéfices, dividendes imposés au
+    barème) dans le revenu net imposable du foyer fiscal.
+  titre.en: '[automatic] Share of the business in the net taxable income'
+  titre.fr: Part de l’activité dans le revenu net imposable
 impôt . barème standard . quotient familial:
   titre.en: '[automatic] family quotient'
   titre.fr: quotient familial
@@ -1415,9 +1448,17 @@ impôt . montant:
   description.en: |
     [automatic] Calculation of income tax based on taxable income and
     taxable income and any earned income.
+
+    With the standard tax scale, the other income of the tax household is used to
+    determine the tax rate, but only the share of the tax corresponding to the
+    business income is kept.
   description.fr: |
     Calcul du montant de l’impôt sur le revenu à partir d’un
     revenu imposable et d’un éventuel revenu d’activité.
+
+    Avec le barème standard, les autres revenus du foyer fiscal sont pris en
+    compte pour déterminer le taux d’imposition, mais seule la part de l’impôt
+    correspondant aux revenus de l’activité est retenue.
   titre.en: '[automatic] Income tax'
   titre.fr: Impôt sur le revenu
 impôt . méthode de calcul:
@@ -5651,10 +5692,18 @@ indépendant . rémunération . impôt:
     [automatic] Amount of income tax on :
     - executive remuneration for companies subject to corporate income tax,
     - profits of sole proprietorships subject to income tax.
+
+    When calculated using the standard tax scale, the other taxable income of the
+    tax household is used to determine the tax rate, but the tax corresponding to
+    that income is not included.
   description.fr: |
     Montant de l’impôt sur le revenu concernant :
     - les rémunérations de dirigeant des entreprises à l’impôt sur les sociétés,
     - les bénéfices des entreprises individuelles à l’impôt sur le revenu.
+
+    Dans le cas du calcul avec le barème standard, les autres revenus imposables
+    du foyer fiscal sont pris en compte pour déterminer le taux d’imposition, mais
+    l’impôt correspondant à ces revenus n’est pas inclus.
   titre.en: '[automatic] Income tax'
   titre.fr: Impôt sur le revenu
 indépendant . rémunération . impôt . avec dividendes:
