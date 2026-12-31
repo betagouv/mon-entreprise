@@ -1,6 +1,7 @@
-import { render, screen } from '@testing-library/react'
+import { act, render, screen } from '@testing-library/react'
 import rules from 'modele-social'
-import { Route, Routes } from 'react-router-dom'
+import rulesTI from 'modele-ti'
+import { Route, Routes, useNavigate } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
 
 import { TestProvider } from '@/test/TestProvider'
@@ -55,6 +56,67 @@ describe('Documentation', () => {
 				await screen.findByRole(
 					'heading',
 					{ name: /Salaire brut/ },
+					{ timeout: TIMEOUT }
+				)
+			).toBeInTheDocument()
+		},
+		TIMEOUT
+	)
+
+	it(
+		"passe d'une règle d'un modèle à une règle d'un autre modèle",
+		async () => {
+			const moteurTI = engineFactory(rulesTI, 'modele-ti')
+			let navigue: ReturnType<typeof useNavigate>
+
+			const ExposeLaNavigation = () => {
+				navigue = useNavigate()
+
+				return null
+			}
+
+			window.history.replaceState(
+				null,
+				'',
+				`${BASE_PATH}/modele-ti/indépendant/rémunération`
+			)
+
+			render(
+				<TestProvider>
+					<ExposeLaNavigation />
+					<Routes>
+						<Route
+							path={`${BASE_PATH}/modele-ti/*`}
+							element={
+								<Documentation
+									documentationPath={`${BASE_PATH}/modele-ti`}
+									engine={moteurTI}
+									nomModèle="modele-ti"
+								/>
+							}
+						/>
+						<Route
+							path={`${BASE_PATH}/*`}
+							element={
+								<Documentation
+									documentationPath={BASE_PATH}
+									engine={moteur}
+									nomModèle="modele-social"
+								/>
+							}
+						/>
+					</Routes>
+				</TestProvider>
+			)
+
+			act(() => {
+				navigue(`${BASE_PATH}/salarié/rémunération`)
+			})
+
+			expect(
+				await screen.findByRole(
+					'heading',
+					{ level: 1, name: /Rémunération/ },
 					{ timeout: TIMEOUT }
 				)
 			).toBeInTheDocument()
