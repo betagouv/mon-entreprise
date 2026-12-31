@@ -2,6 +2,8 @@
 
 ## next
 
+- Corrige `impôt . taux personnalisé`, qui n'était pas demandé tant que la question sur le versement libératoire de l'auto-entrepreneur n'avait pas reçu de réponse
+
 ## 12.0.0
 
 ### Breaking changes

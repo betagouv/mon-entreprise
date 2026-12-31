@@ -67,6 +67,7 @@ impôt . méthode de calcul . taux neutre:
     correspond à une imposition pour un célibataire sans enfant et sans autres
     revenus / charges.
   valeur: impôt . méthode de calcul = 'taux neutre'
+  rend non applicable: impôt . taux personnalisé
 
 impôt . méthode de calcul . taux personnalisé:
   titre: avec un taux personnalisé
@@ -82,6 +83,7 @@ impôt . méthode de calcul . barème standard:
     Le calcul "officiel" de l’impôt, celui sur lequel l’administration
     fiscale se base pour calculer votre taux d’imposition.
   valeur: impôt . méthode de calcul = 'barème standard'
+  rend non applicable: impôt . taux personnalisé
 
 impôt . méthode de calcul . PFU:
   titre: avec prélèvement forfaitaire unique
@@ -953,7 +955,6 @@ impôt . taux personnalisé:
       - une fiche de paie
       - un avis d’imposition
       - votre espace personnel [impots.gouv.fr](https://impots.gouv.fr)
-  applicable si: méthode de calcul . taux personnalisé
   question: Quel est votre taux de prélèvement à la source ?
   unité: '%'
 
