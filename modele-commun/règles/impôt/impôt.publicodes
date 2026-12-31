@@ -6,9 +6,13 @@ impôt . montant:
   description: |
     Calcul du montant de l’impôt sur le revenu à partir d’un
     revenu imposable et d’un éventuel revenu d’activité.
+
+    Avec le barème standard, les autres revenus du foyer fiscal sont pris en
+    compte pour déterminer le taux d’imposition, mais seule la part de l’impôt
+    correspondant aux revenus de l’activité est retenue.
   variations:
     - si: méthode de calcul . barème standard
-      alors: barème standard . impôt net
+      alors: barème standard . part de l'activité
     - si: méthode de calcul . taux personnalisé
       alors:
         produit:

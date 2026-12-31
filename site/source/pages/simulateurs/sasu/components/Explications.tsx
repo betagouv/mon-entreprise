@@ -27,7 +27,7 @@ export default function Explications() {
 					),
 				},
 				impôt: {
-					dottedName: 'impôt . montant',
+					dottedName: 'assimilé salarié . rémunération . impôt',
 					title: t(
 						'pages.simulateurs.assimilé-salarié.explications.répartition.impôt',
 						'Impôt'

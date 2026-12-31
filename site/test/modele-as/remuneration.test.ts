@@ -61,4 +61,34 @@ describe('Assimilé salarié', () => {
 
 		expect(salaireBrut ?? 0).toBeGreaterThanOrEqual(0)
 	})
+
+	it('ne retire que la part d’impôt de l’activité quand le foyer a d’autres revenus', () => {
+		const situation = {
+			'assimilé salarié . rémunération . totale': '50000 €/an',
+		}
+		const enEurosParAn = (dottedName: string) => ({
+			valeur: dottedName,
+			unité: '€/an',
+		})
+		const avantImpôt = engine
+			.setSituation(situation)
+			.evaluate(
+				enEurosParAn(
+					'assimilé salarié . rémunération . nette . à payer avant impôt'
+				)
+			).nodeValue as number
+
+		const aprèsImpôt = engine
+			.setSituation({
+				...situation,
+				'impôt . foyer fiscal . autres revenus imposables': '1000000 €/an',
+			})
+			.evaluate(
+				enEurosParAn('assimilé salarié . rémunération . nette . après impôt')
+			).nodeValue as number
+
+		// Le taux marginal maximal est de 49 % (45 % + 4 % de CEHR).
+		expect(aprèsImpôt).toBeGreaterThan(avantImpôt / 2)
+		expect(aprèsImpôt).toBeLessThan(avantImpôt)
+	})
 })

@@ -68,6 +68,10 @@ indépendant . rémunération . impôt:
     Montant de l’impôt sur le revenu concernant :
     - les rémunérations de dirigeant des entreprises à l’impôt sur les sociétés,
     - les bénéfices des entreprises individuelles à l’impôt sur le revenu.
+
+    Dans le cas du calcul avec le barème standard, les autres revenus imposables
+    du foyer fiscal sont pris en compte pour déterminer le taux d’imposition, mais
+    l’impôt correspondant à ces revenus n’est pas inclus.
   valeur: impôt . montant
   contexte:
     paramètres . impôt . bénéfices imposables:
