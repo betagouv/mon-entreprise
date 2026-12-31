@@ -1,6 +1,11 @@
 import { pipe } from 'effect'
 import * as O from 'effect/Option'
-import { EvaluatedNode, PublicodesExpression, serializeUnit } from 'publicodes'
+import {
+	Evaluation,
+	PublicodesExpression,
+	serializeUnit,
+	Unit,
+} from 'publicodes'
 
 import { Montant } from '@/domaine/Montant'
 import { euros, eurosParTitreRestaurant } from '@/domaine/MontantPonctuel'
@@ -12,25 +17,18 @@ import {
 } from '@/domaine/MontantRecurrent'
 
 export const MontantAdapter = {
-	decode: (node: EvaluatedNode): O.Option<Montant> => {
-		if (
-			node.nodeValue === null ||
-			node.nodeValue === undefined ||
-			typeof node.nodeValue === 'boolean'
-		) {
+	decode: (value: Evaluation, unit?: Unit): O.Option<Montant> => {
+		if (value === null || value === undefined || typeof value === 'boolean') {
 			return O.none()
 		}
 
-		const numberValue =
-			typeof node.nodeValue === 'string'
-				? parseFloat(node.nodeValue)
-				: node.nodeValue
+		const numberValue = typeof value === 'string' ? parseFloat(value) : value
 
 		if (isNaN(numberValue)) return O.none()
 
-		if (!node.unit) return O.some(euros(numberValue))
+		if (!unit) return O.some(euros(numberValue))
 
-		const formattedUnit = serializeUnit(node.unit)
+		const formattedUnit = serializeUnit(unit)
 
 		switch (formattedUnit) {
 			case '€':
@@ -46,6 +44,7 @@ export const MontantAdapter = {
 			case '€/titre-restaurant':
 				return O.some(eurosParTitreRestaurant(numberValue))
 			default:
+				// eslint-disable-next-line no-console
 				console.warn(
 					`Le montant ${numberValue} est en ${formattedUnit}, ce n’est pas pris en charge.`
 				)

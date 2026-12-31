@@ -26,8 +26,7 @@ export const useFeedback = () => {
 				absoluteSitePaths.budget,
 				absoluteSitePaths.assistants.index,
 				absoluteSitePaths.assistants['choix-du-statut'].index,
-				absoluteSitePaths.assistants['choix-du-statut']['recherche-activité'],
-				absoluteSitePaths.assistants['choix-du-statut']['détails-activité'],
+				absoluteSitePaths.assistants['choix-du-statut'].activité,
 				absoluteSitePaths.accessibilité,
 			].includes(currentPathDecoded) &&
 			// Exclure les pages et sous-pages

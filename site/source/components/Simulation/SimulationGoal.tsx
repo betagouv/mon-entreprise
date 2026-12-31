@@ -147,7 +147,10 @@ export function SimulationGoal({
 		language,
 	}) as string
 
-	const valeurMontant = MontantAdapter.decode(evaluation)
+	const valeurMontant = MontantAdapter.decode(
+		evaluation.nodeValue,
+		evaluation.unit
+	)
 
 	// Pour les cas où la valeur n'est pas un nombre, on utilise le format texte
 	const valeur = isTypeBoolean ? valeurFormatee : valeurMontant

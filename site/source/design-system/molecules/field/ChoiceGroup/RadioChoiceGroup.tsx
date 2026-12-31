@@ -1,4 +1,4 @@
-import React, { Key, useEffect } from 'react'
+import React, { Key } from 'react'
 import { AriaRadioGroupProps, useRadioGroup } from 'react-aria'
 import { useRadioGroupState } from 'react-stately'
 import { css, styled } from 'styled-components'
@@ -98,15 +98,12 @@ type RadioGroupProps = AriaRadioGroupProps & {
 }
 function RadioGroup(props: RadioGroupProps) {
 	const { children, label, description, isSubRadioGroup } = props
-	const state = useRadioGroupState(props)
+	const state = useRadioGroupState({
+		...props,
+		value: props.value ?? '',
+	})
 	// Code mysteriously crashes if this hook is removed:
 	useRadioGroup(props, state)
-
-	useEffect(() => {
-		if (!props.value) {
-			state.setSelectedValue('')
-		}
-	}, [props.value, state])
 
 	return (
 		<>

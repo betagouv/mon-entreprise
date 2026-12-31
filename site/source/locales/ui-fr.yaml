@@ -40,7 +40,6 @@ Donner votre avis: Donner votre avis
 "Détail du montant :": "Détail du montant :"
 Effacer mes réponses: Effacer mes réponses
 En savoir plus: En savoir plus
-"En savoir plus sur ": "En savoir plus sur "
 Enregistrer et continuer: Enregistrer et continuer
 Enregistrer et voir le résultat: Enregistrer et voir le résultat
 ExportSimulation:
@@ -72,7 +71,6 @@ Ma situation: Ma situation
 Message à caractère informatif: Message à caractère informatif
 "Mettre la valeur :": "Mettre la valeur :"
 Modifier mes réponses: Modifier mes réponses
-Mots-clés définissants l'activité: Mots-clés définissants l'activité
 Nombres: Nombres
 Nouveau contenu disponible, cliquez sur recharger pour mettre à jour la page.: Nouveau contenu disponible, cliquez sur recharger pour mettre à jour la page.
 Nouveautés: Nouveautés
@@ -81,7 +79,6 @@ Options: Options
 Outils pour les développeurs: Outils pour les développeurs
 PFU (<1>"flat tax"</1>): PFU (<1>"flat tax"</1>)
 Page d'accueil: Page d'accueil
-"Par exemple : coiffure, boulangerie ou restauration": "Par exemple : coiffure, boulangerie ou restauration"
 Passer: Passer
 Personnalisez l'intégration: Personnalisez l'intégration
 Plan du site: Plan du site
@@ -93,7 +90,6 @@ Quel est l’effectif de votre entreprise ?: Quel est l’effectif de votre entr
 Recharger: Recharger
 Rechercher un simulateur ou une règle: Rechercher un simulateur ou une règle
 Rechercher une règle dans la documentation: Rechercher une règle dans la documentation
-Replier: Replier
 Revenu après impôt: Revenu après impôt
 Revenu avant impôt: Revenu avant impôt
 Règles de calculs: Règles de calculs
@@ -550,22 +546,8 @@ pages:
     07</2><3>Contacter le D&eacute;fenseur des droits par
     t&eacute;l&eacute;phone : <2>+33 9 69 39 00 00</2></3></43>"
   assistants:
-    activité-détails:
-      next1: Continuer avec cette activité
     choix-statut:
       accordion-title: Comparer…
-      activité:
-        help:
-          subject: l’activité principale
-          title: Le choix du statut, un choix adapté à votre situation
-        title: Mon activité principale est…<1><0>Le choix du statut et les cotisations
-          diffèrent en fonction de l'activité professionnelle que vous exercez.
-          Renseigner votre métier vous donnera de la visibilité sur les statuts
-          possibles et permettra de simuler vos revenus de manière plus
-          précise.</0><1><0>Vous cumulez plusieurs activités ?</0><1>Votre
-          entreprise doit tout de même déclarer une activité principale à
-          l'administration. Pour savoir comment la déterminer, <2>voir ce
-          guide</2>.</1></1></1>
       association:
         help:
           subject: l’association ou organisation à but non lucratif
@@ -631,21 +613,6 @@ pages:
           (Alsace-Moselle, exonération DOM, etc).</0><1>Par ailleurs, certaines
           communes ont des dispositifs d'aide à la création d'entreprise (ZRR,
           ZFU, etc).</1></1>
-      détails-activité:
-        aide-bnc-bic: <0>Le choix entre exercer une activité à titre <2>commercial</2>
-          (avec des revenus de type BIC) ou à titre <4>indépendant</4> (avec des
-          revenus de type BNC) dépend principalement de la nature de votre
-          travail :</0><1><0>Si vous vendez des biens ou des services de manière
-          régulière et que vous agissez comme un commerçant, il est probable que
-          vous releviez du <1>régime BIC.</1></0><1>En revanche, si votre
-          activité est basée sur des compétences professionnelles,
-          intellectuelles ou artistiques, comme la médecine, la consultation ou
-          l'écriture, vous serez probablement sous le <1>régime
-          BNC.</1></1></1><2>Pour en savoir plus, vous pouvez consulter le site
-          de <2>l'URSSAF</2>.</2>
-        aide-cci-cma: Si vous hésitez entre une activité artisanale ou commerciale, vous
-          pouvez consulter les sites de la <2>CCI</2> ou de la <5>CMA</5>.
-        title: Précisions sur votre activité
       home:
         estimated-duration: "Durée estimée : 10 minutes."
         find-statut: Trouver le bon statut
@@ -803,6 +770,23 @@ pages:
         title: Modifier mes options
         versement-libératoire:
           label: Activer le versement libératoire dans la simulation
+      questions:
+        activité-nature:
+          artisanale:
+            label: Artisanale
+          commerciale:
+            label: Commerciale
+          libellé: Activité principale
+          libérale:
+            label: Libérale
+        activité-réglementée:
+          libellé: Activité réglementée
+        activité-type:
+          libellé: Type d’activité
+          service:
+            label: Prestation de service (BIC prestations)
+          vente:
+            label: Vente de biens, restauration ou hébergement (BIC ventes)
       revenu-table:
         net: Tableau affichant le détail du calcul du revenu net pour chaque statut
         net-après-impôt: Tableau affichant le détail du calcul du revenu net après impôt
@@ -892,15 +876,12 @@ pages:
       avons donc décidé de le retirer du site. En effet, il était trop difficile
       de maintenir à jour les informations et les calculs.
     recherche-code-ape:
-      alternative: Vous pouvez essayer "{{proposal}}" au lieu de "{{match}}"
       indisponible: <0>Cet assistant n'est plus disponible.</0><1>Retrouvez plus
         d'informations sur le code APE sur <2>entreprendre.service-public.fr</2>
         et <6>economie.gouv.fr</6>.</1>
       meta:
         description: L'assistant de recherche de code APE n'est plus disponible.
         title: Recherche de code APE
-      radio-card-group:
-        aria-label: Liste des activités
       shortname: Recherche de code APE
       title: "Quel code APE pour mon activité ? "
     économie-collaborative:

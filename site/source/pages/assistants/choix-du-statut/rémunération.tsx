@@ -35,8 +35,8 @@ function RémunérationEntrepriseUnipersonnelle() {
 
 	return (
 		<>
-			<Layout
-				title={
+			<Layout>
+				<H3 as="h2">
 					<Trans i18nKey="pages.assistants.choix-statut.rémunération.CA.title">
 						La première année, j'estime mon chiffre d'affaires à…
 						<InfoButton
@@ -57,8 +57,7 @@ function RémunérationEntrepriseUnipersonnelle() {
 							</Body>
 						</InfoButton>
 					</Trans>
-				}
-			>
+				</H3>
 				<MontantField
 					value={CA}
 					unité="€/an"
@@ -120,8 +119,8 @@ function RémunérationSociétéAssociésMultiples() {
 
 	return (
 		<>
-			<Layout
-				title={
+			<Layout>
+				<H3 as="h2">
 					<Trans i18nKey="pages.assistants.choix-statut.rémunération.totale.title">
 						En tant que dirigeant, je souhaite que l'entreprise me rémunère en
 						dépensant au total…
@@ -139,8 +138,7 @@ function RémunérationSociétéAssociésMultiples() {
 							</Body>
 						</InfoButton>
 					</Trans>
-				}
-			>
+				</H3>
 				<MontantField
 					value={
 						rémunérationTotale !== undefined

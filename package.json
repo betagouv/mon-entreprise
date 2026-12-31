@@ -13,7 +13,6 @@
 		"exoneration-covid",
 		"api",
 		"site",
-		"site/scripts/NAFAndGuichetData",
 		"server"
 	],
 	"scripts": {

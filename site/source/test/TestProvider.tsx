@@ -1,4 +1,4 @@
-import { ReactNode, useEffect, useMemo, useRef, useState } from 'react'
+import { ReactNode, useEffect, useMemo, useRef } from 'react'
 import { HelmetProvider } from 'react-helmet-async'
 import { I18nextProvider } from 'react-i18next'
 import { Provider as ReduxProvider } from 'react-redux'
@@ -18,9 +18,11 @@ import { makeStore } from '@/store/store'
 export const TestProvider = ({
 	children,
 	language = 'fr',
+	store: providedStore,
 }: {
 	children: ReactNode
 	language?: AvailableLang
+	store?: ReturnType<typeof makeStore>
 }) => {
 	const languageBefore = useRef(applicationLanguage())
 	const i18n = useMemo(() => {
@@ -30,7 +32,7 @@ export const TestProvider = ({
 			catalog: language === 'en' ? englishCatalog : undefined,
 		})
 	}, [language])
-	const [store] = useState(() => makeStore())
+	const store = useMemo(() => providedStore ?? makeStore(), [providedStore])
 
 	useEffect(() => () => declareLanguage(languageBefore.current), [])
 

@@ -2,29 +2,26 @@ import { pipe } from 'effect'
 import { join, map } from 'effect/Array'
 import * as O from 'effect/Option'
 import { split } from 'effect/String'
-import { EvaluatedNode, PublicodesExpression, serializeUnit } from 'publicodes'
+import {
+	Evaluation,
+	PublicodesExpression,
+	serializeUnit,
+	Unit,
+} from 'publicodes'
 
 import { quantité, Quantité } from '@/domaine/Quantite'
 
 export const QuantitéAdapter = {
-	decode: (node: EvaluatedNode): O.Option<Quantité> => {
-		if (
-			node.nodeValue === null ||
-			node.nodeValue === undefined ||
-			typeof node.nodeValue === 'boolean'
-		) {
+	decode: (value: Evaluation, unit?: Unit): O.Option<Quantité> => {
+		if (value === null || value === undefined || typeof value === 'boolean') {
 			return O.none()
 		}
 
-		const numberValue =
-			typeof node.nodeValue === 'string'
-				? parseFloat(node.nodeValue)
-				: node.nodeValue
+		const numberValue = typeof value === 'string' ? parseFloat(value) : value
 
 		if (isNaN(numberValue)) return O.none()
 
-		const formattedUnit =
-			node.unit && serializeUnit(node.unit, 2, unitFormatter)
+		const formattedUnit = unit && serializeUnit(unit, 2, unitFormatter)
 
 		if (!formattedUnit) {
 			return O.none()

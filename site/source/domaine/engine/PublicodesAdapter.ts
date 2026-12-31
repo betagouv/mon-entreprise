@@ -6,6 +6,7 @@ import * as R from 'effect/Record'
 import Engine, {
 	ASTNode,
 	EvaluatedNode,
+	Evaluation,
 	PublicodesExpression,
 } from 'publicodes'
 
@@ -25,44 +26,48 @@ import { QuantitéAdapter } from './QuantitéAdapter'
 
 export type ValeurPublicodes = string | Montant | Quantité | number
 
-const decode = (node: EvaluatedNode): O.Option<ValeurPublicodes> => {
-	if (node.nodeValue === null || node.nodeValue === undefined) {
+const decode = (node: EvaluatedNode): O.Option<ValeurPublicodes> =>
+	decodeValue(node.nodeValue, node.unit)
+
+export const decodeValue = (
+	value: Evaluation,
+	unit?: EvaluatedNode['unit']
+): O.Option<ValeurPublicodes> => {
+	if (value === null || value === undefined) {
 		return O.none()
 	}
 
-	if (isBoolean(node.nodeValue)) {
-		return OuiNonAdapter.decode(node.nodeValue)
+	if (isBoolean(value)) {
+		return OuiNonAdapter.decode(value)
 	}
 
-	if (typeof node.nodeValue === 'string') {
-		if (isPublicodesStandardDate(node.nodeValue)) {
-			const date = publicodesDateToIsoDate(node.nodeValue)
-
-			return O.some(date)
+	if (typeof value === 'string') {
+		if (isPublicodesStandardDate(value)) {
+			return O.some(publicodesDateToIsoDate(value))
 		}
 
-		const match = node.nodeValue.match(/'(.*)'/)
-		if (match?.length) {
+		const match = value.match(/^'(.*)'$/)
+		if (match) {
 			return O.some(match[1])
 		}
 
-		return O.some(node.nodeValue)
+		return O.some(value)
 	}
 
-	if (typeof node.nodeValue === 'number') {
-		if (node.unit?.numerators.includes('€')) {
-			return MontantAdapter.decode(node)
+	if (typeof value === 'number') {
+		if (unit?.numerators.includes('€')) {
+			return MontantAdapter.decode(value, unit)
 		}
 
-		if (node.unit?.denominators.length || node.unit?.numerators.length) {
-			return QuantitéAdapter.decode(node)
-		} else {
-			return O.some(node.nodeValue)
+		if (unit?.denominators.length || unit?.numerators.length) {
+			return QuantitéAdapter.decode(value, unit)
 		}
+
+		return O.some(value)
 	}
 
 	// eslint-disable-next-line no-console
-	console.warn('Incapable de décoder', node.nodeValue)
+	console.warn('Incapable de décoder', value)
 
 	return O.none()
 }

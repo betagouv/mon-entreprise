@@ -10,14 +10,13 @@ import { SimulateurPageLayout } from '@/simulateurs'
 import { EngineProvider } from '@/utils/publicodes/EngineContext'
 
 import { useCurrentStep } from './_components/useSteps'
+import { Activité } from './Activite'
 import Association from './association'
 import Associé from './associé'
 import Commune from './commune'
 import Comparateur from './comparateur'
-import DétailsActivité from './détails-activité'
 import AccueilChoixStatut from './home'
 import { choixDuStatutMetadata } from './metadata'
-import RechercheActivité from './recherche-activité'
 import Rémunération from './rémunération'
 import Résultat from './résultat'
 import { SeoExplanations } from './SeoExplanations'
@@ -49,14 +48,7 @@ export default function ChoixDuStatut() {
 				>
 					<Routes>
 						<Route index element={<AccueilChoixStatut />} />
-						<Route
-							path={childrenPaths['recherche-activité']}
-							element={<RechercheActivité />}
-						/>
-						<Route
-							path={childrenPaths['détails-activité']}
-							element={<DétailsActivité />}
-						/>
+						<Route path={childrenPaths.activité} element={<Activité />} />
 						<Route path={`${childrenPaths.commune}/*`} element={<Commune />} />
 						<Route path={`${childrenPaths.associé}/*`} element={<Associé />} />
 						<Route

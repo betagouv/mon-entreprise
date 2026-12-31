@@ -84,12 +84,18 @@ const CalloutDiv = styled.div.withConfig({
 	}
 `
 
-export const Conseil = ({ children }: { children: React.ReactNode }) => {
+export const Conseil = ({
+	titre,
+	children,
+}: {
+	titre?: string
+	children: React.ReactNode
+}) => {
 	const { t } = useTranslation()
 
 	return (
 		<Callout
-			titre={t('components.callout.conseil', 'Conseil')}
+			titre={titre ?? t('components.callout.conseil', 'Conseil')}
 			type="tip"
 			icon="💡"
 		>
