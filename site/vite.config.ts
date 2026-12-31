@@ -12,6 +12,7 @@ import react from '@vitejs/plugin-react-swc'
 import { defineConfig, loadEnv } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
+import { estChargéAuDémarrage } from './build/chunk-vendor'
 import { multipleSPA } from './build/multiple-SPA'
 import { vérifieLesVariablesRequises } from './build/variables-requises.mjs'
 import { pwaOptions } from './build/vite-pwa-options'
@@ -40,7 +41,7 @@ export default defineConfig(({ command, mode }) => ({
 		rollupOptions: {
 			output: {
 				hoistTransitiveImports: false,
-				manualChunks: (id) => {
+				manualChunks: (id, { getModuleInfo }) => {
 					if (id.includes('modele-social')) {
 						return 'modele-social'
 					}
@@ -50,7 +51,10 @@ export default defineConfig(({ command, mode }) => ({
 					if (id.includes('modele-ti')) {
 						return 'modele-ti'
 					}
-					if (id.includes('node_modules')) {
+					if (
+						id.includes('node_modules') &&
+						estChargéAuDémarrage(id, getModuleInfo)
+					) {
 						return 'vendor'
 					}
 				},
