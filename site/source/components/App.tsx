@@ -1,5 +1,5 @@
 import { ErrorBoundary } from '@sentry/react'
-import { StrictMode } from 'react'
+import { StrictMode, useEffect } from 'react'
 import { Route, Routes } from 'react-router-dom'
 import { styled } from 'styled-components'
 
@@ -7,6 +7,7 @@ import Footer from '@/components/layout/Footer/Footer'
 import Header from '@/components/layout/Header'
 import { Page404 } from '@/components/Page404'
 import { Container } from '@/design-system'
+import { NomModèle } from '@/domaine/PublicodesSimulationConfig'
 import { useAxeCoreAnalysis } from '@/hooks/useAxeCoreAnalysis'
 import { useDocumentationPath } from '@/hooks/useDocumentationIndexPath'
 import { useEngineFromModèle } from '@/hooks/useEngineFromModèle'
@@ -27,6 +28,7 @@ import Plan from '@/pages/Plan'
 import Simulateurs from '@/pages/simulateurs'
 import SimulateursEtAssistants from '@/pages/simulateurs-et-assistants'
 import Stats from '@/pages/statistiques'
+import { préchargeLesModèles } from '@/utils/chargeModele'
 
 import Provider, { ProviderProps } from './Provider'
 import Redirections from './Redirections'
@@ -63,18 +65,12 @@ const App = () => {
 
 	useSaveAndRestoreScrollPosition()
 	usePlausibleTracking()
+	useEffect(préchargeLesModèles, [])
 
 	if (!import.meta.env.PROD && import.meta.env.VITE_AXE_CORE_ENABLED) {
 		// eslint-disable-next-line react-hooks/rules-of-hooks
 		useAxeCoreAnalysis()
 	}
-
-	const documentationPathModèleSocial = useDocumentationPath('modele-social')
-	const engineModèleSocial = useEngineFromModèle('modele-social')
-	const documentationPathModèleTI = useDocumentationPath('modele-ti')
-	const engineModèleTI = useEngineFromModèle('modele-ti')
-	const documentationPathModèleAS = useDocumentationPath('modele-as')
-	const engineModèleAS = useEngineFromModèle('modele-as')
 
 	return (
 		<StyledLayout>
@@ -107,33 +103,15 @@ const App = () => {
 						/>
 						<Route
 							path={relativeSitePaths.documentation.index + '/modele-ti/*'}
-							element={
-								<Documentation
-									documentationPath={documentationPathModèleTI}
-									engine={engineModèleTI}
-									nomModèle="modele-ti"
-								/>
-							}
+							element={<PagesDeDocumentation nomModèle="modele-ti" />}
 						/>
 						<Route
 							path={relativeSitePaths.documentation.index + '/modele-as/*'}
-							element={
-								<Documentation
-									documentationPath={documentationPathModèleAS}
-									engine={engineModèleAS}
-									nomModèle="modele-as"
-								/>
-							}
+							element={<PagesDeDocumentation nomModèle="modele-as" />}
 						/>
 						<Route
 							path={relativeSitePaths.documentation.index + '/*'}
-							element={
-								<Documentation
-									documentationPath={documentationPathModèleSocial}
-									engine={engineModèleSocial}
-									nomModèle="modele-social"
-								/>
-							}
+							element={<PagesDeDocumentation nomModèle="modele-social" />}
 						/>
 						<Route
 							path={relativeSitePaths.développeur.index + '/*'}
@@ -161,6 +139,19 @@ const App = () => {
 
 			<Footer />
 		</StyledLayout>
+	)
+}
+
+const PagesDeDocumentation = ({ nomModèle }: { nomModèle: NomModèle }) => {
+	const documentationPath = useDocumentationPath(nomModèle)
+	const engine = useEngineFromModèle(nomModèle)
+
+	return (
+		<Documentation
+			documentationPath={documentationPath}
+			engine={engine}
+			nomModèle={nomModèle}
+		/>
 	)
 }
 

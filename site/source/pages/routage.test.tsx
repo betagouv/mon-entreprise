@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react'
 import { TFunction } from 'i18next'
 import { ReactElement } from 'react'
 import { Route, Routes } from 'react-router-dom'
-import { describe, expect, it } from 'vitest'
+import { beforeAll, describe, expect, it } from 'vitest'
 
 import { Page404 } from '@/components/Page404'
 import Assistants from '@/pages/assistants'
@@ -11,10 +11,22 @@ import Simulateurs from '@/pages/simulateurs'
 import getMetadataSrc from '@/pages/simulateurs-et-assistants/metadata-src'
 import { absoluteSitePaths } from '@/sitePaths'
 import { TestProvider } from '@/test/TestProvider'
+import { chargeModèle } from '@/utils/chargeModele'
 
 const t = ((_clé: string, défaut: string) => défaut) as unknown as TFunction
 
 const pageRenderTimeout = 30_000
+
+// Les simulateurs affichés par ces tests partagent l’état du middleware des
+// questions : s’ils attendaient ensemble le même modèle, leurs calculs se
+// relanceraient mutuellement.
+beforeAll(() =>
+	Promise.all([
+		chargeModèle('modele-social'),
+		chargeModèle('modele-ti'),
+		chargeModèle('modele-as'),
+	])
+)
 
 const renderAt = (path: string, ui: ReactElement) => {
 	window.history.replaceState(null, '', path)

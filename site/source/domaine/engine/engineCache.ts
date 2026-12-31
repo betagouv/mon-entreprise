@@ -9,6 +9,7 @@ import { NomModèle } from '../PublicodesSimulationConfig'
 type EngineCacheEntry = {
 	engine?: Engine<DottedName>
 	promise?: Promise<Engine<DottedName>>
+	erreur?: Error
 }
 
 const cache = new Map<NomModèle, EngineCacheEntry>()
@@ -38,23 +39,40 @@ export const getOrCreateEnginePromise = (
 		return existing.promise
 	}
 
-	const promise = chargeModèle(nomModèle).then((modèle) => {
-		const engine = engineFactory(modèle.default, nomModèle)
-		cache.set(nomModèle, {
-			engine,
+	const promise = chargeModèle(nomModèle)
+		.then((modèle) => {
+			const engine = engineFactory(modèle.default, nomModèle)
+			cache.set(nomModèle, {
+				engine,
+			})
+
+			return engine
+		})
+		.catch((erreur: Error) => {
+			cache.set(nomModèle, {
+				erreur,
+			})
+
+			throw erreur
 		})
 
-		return engine
-	})
-
+	// L’erreur précédente reste connue jusqu’au succès : sans elle, la page qui a
+	// échoué redemanderait le modèle sans fin.
 	cache.set(nomModèle, {
 		promise,
+		erreur: existing?.erreur,
 	})
 
 	return promise
 }
 
 export const loadEngine = (nomModèle: NomModèle) => {
+	const erreurDeChargement = cache.get(nomModèle)?.erreur
+
+	if (erreurDeChargement) {
+		throw erreurDeChargement
+	}
+
 	let status: 'pending' | 'success' | 'error' = 'pending'
 	let result: Engine<DottedName>
 	let errorMessage: string | undefined
