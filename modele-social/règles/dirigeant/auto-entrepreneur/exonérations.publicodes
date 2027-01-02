@@ -147,6 +147,8 @@ dirigeant . auto-entrepreneur . Acre:
       applicable si: Cipav
       remplace: cotisations et contributions . cotisations . service BNC Cipav . taux
       variations:
+        - si: entreprise . date de création >= 01/07/2026
+          alors: 17.40%
         - si: entreprise . date de création >= 01/04/2020
           alors:
             variations:
