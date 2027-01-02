@@ -240,5 +240,19 @@ describe('Le simulateur auto-entrepreneur', () => {
 			expect(cotisations).toEqual(serviceBNCCipav)
 			expect(Math.round(cotisations)).toEqual(558)
 		})
+
+		it('pour les PLR dont l’entreprise est créée à partir du 1er juillet 2026', () => {
+			const e = engine.setSituation({
+				...situationParDéfaut,
+				'entreprise . activité . nature . libérale . réglementée': 'oui',
+				'entreprise . date de création': '01/07/2026',
+				'dirigeant . exonérations . ACRE': 'oui',
+			})
+
+			expect(e).toEvaluate(
+				'dirigeant . auto-entrepreneur . cotisations et contributions . cotisations . service BNC Cipav . taux',
+				17.4
+			)
+		})
 	})
 })
