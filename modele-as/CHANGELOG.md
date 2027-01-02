@@ -2,6 +2,15 @@
 
 ## next
 
+### Breaking changes
+- Supprime la règle `assimilé salarié . régimes spécifiques . taux réduits . réduction de taux . cotisations ATMP taux minimum` : la réduction s'applique au taux AT/MP, pas au taux minimum de l'établissement
+
+### Mises à jour
+- Taux minimum pour la cotisation ATMP applicable depuis le 1er janvier 2026
+
+### Corrections
+- Corrige le taux AT/MP des journalistes, mannequins et artistes du spectacle, qui n'était pas calculé et rendait indéfini le total des cotisations employeur
+
 ## 1.0.0
 
 ### Breaking changes
